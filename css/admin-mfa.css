@@ -1,7 +1,7 @@
 /* Zentrix administrator MFA onboarding */
 body.auth-mfa-page{min-height:100svh;margin:0;color:#f4f2fa;background:#101014;font-family:Inter,Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
 body.auth-mfa-page *{box-sizing:border-box}
-body.auth-mfa-page .mfa-shell{min-height:100svh;display:grid;place-items:center;padding:42px 22px;background:radial-gradient(ellipse at 50% 0%,rgba(126,108,207,.13),transparent 48%),#101014}
+body.auth-mfa-page .mfa-shell{min-height:100svh;display:grid;place-items:center;padding:42px 22px;background:#101014}
 body.auth-mfa-page .mfa-card{width:min(100%,720px);padding:clamp(24px,4.5vw,48px);background:#181820;border:1px solid rgba(190,181,229,.13);border-radius:22px;box-shadow:0 28px 90px rgba(0,0,0,.38)}
 body.auth-mfa-page .mfa-brand{display:flex;align-items:center;gap:11px;color:#f7f5fc;font-size:17px;font-weight:750;letter-spacing:-.035em;margin-bottom:38px}
 body.auth-mfa-page .mfa-brand-mark{display:grid;place-items:center;width:30px;height:30px;border-radius:9px;color:#fff;background:#796bd0;font-size:16px;font-weight:800}
@@ -37,7 +37,7 @@ body.auth-mfa-page .mfa-account-row span{color:#898597;font-size:9px;font-weight
 body.auth-mfa-page .mfa-account-row strong{color:#e2dfeb;font-size:12px;font-weight:600;overflow-wrap:anywhere;text-align:right}
 body.auth-mfa-page .mfa-secret-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:13px;padding:12px 13px;border:1px solid #454052;border-radius:10px;background:#14141c}
 body.auth-mfa-page .mfa-secret-row code{color:#e1dcff;font:700 13px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.07em;overflow-wrap:anywhere}
-body.auth-mfa-page .mfa-copy-button,body.auth-mfa-page .mfa-secondary-button{min-height:38px;padding:0 12px;border:1px solid #4a465b;border-radius:8px;color:#e2def2;background:#262531;font:650 11px/1.2 inherit;cursor:pointer;white-space:nowrap}
+body.auth-mfa-page .mfa-copy-button,body.auth-mfa-page .mfa-secondary-button{min-height:38px;padding:0 12px;border:1px solid #4a465b;border-radius:8px;color:#e2def2;background:#262531;font-family:inherit;font-size:11px;font-weight:650;line-height:1.2;cursor:pointer;white-space:nowrap}
 body.auth-mfa-page .mfa-copy-button:hover,body.auth-mfa-page .mfa-secondary-button:hover{border-color:#887bd7;background:#302d40}
 body.auth-mfa-page .mfa-copy-button.is-copied{color:#a8e3c3;border-color:#4e866d}
 body.auth-mfa-page .mfa-key-meta{display:flex;gap:18px;flex-wrap:wrap;margin-top:13px;color:#898698;font-size:10px}
@@ -50,7 +50,7 @@ body.auth-mfa-page .mfa-code-label{display:block;margin:19px 0 8px;color:#b9b5c6
 body.auth-mfa-page .mfa-code-input{width:100%;min-height:54px;padding:12px 16px;border:1px solid #454253;border-radius:10px;outline:none;background:#13131b;color:#f4f1ff;font:700 20px/1.2 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.32em;text-align:center;transition:border-color .18s,box-shadow .18s}
 body.auth-mfa-page .mfa-code-input::placeholder{color:#625e70}
 body.auth-mfa-page .mfa-code-input:focus{border-color:#9284e7;box-shadow:0 0 0 3px rgba(130,116,217,.16)}
-body.auth-mfa-page .mfa-primary-button{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:49px;margin-top:15px;padding:0 18px;border:1px solid #8c7de1;border-radius:10px;color:#fff;background:#7869ce;box-shadow:0 8px 22px rgba(93,78,174,.18);font:700 13px/1.2 inherit;cursor:pointer;transition:background .18s,transform .18s,opacity .18s}
+body.auth-mfa-page .mfa-primary-button{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:49px;margin-top:15px;padding:0 18px;border:1px solid #8c7de1;border-radius:10px;color:#fff;background:#7869ce;box-shadow:0 8px 22px rgba(93,78,174,.18);font-family:inherit;font-size:13px;font-weight:700;line-height:1.2;cursor:pointer;transition:background .18s,transform .18s,opacity .18s}
 body.auth-mfa-page .mfa-primary-button:hover:not(:disabled){background:#8879df;transform:translateY(-1px)}
 body.auth-mfa-page .mfa-primary-button:disabled{opacity:.42;cursor:not-allowed;box-shadow:none}
 body.auth-mfa-page .mfa-security-note{display:flex;gap:8px;align-items:center;margin:18px 0 0;color:#888597;font-size:10px;line-height:1.6}
