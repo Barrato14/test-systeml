@@ -43,6 +43,10 @@
     var incoming = doc.querySelector('.participant-page-topbar');
     if (current && incoming) {
       current.innerHTML = incoming.innerHTML;
+    } else if (!current && incoming) {
+      var dashboardShell = document.querySelector('.participant-dashboard-shell');
+      var anchor = dashboardShell || document.querySelector('body.participant-page main');
+      if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(document.importNode(incoming, true), anchor);
     }
   }
 
@@ -98,7 +102,10 @@
     }
 
     var currentMain = document.querySelector('body.participant-page main');
-    if (!currentMain) {
+    var currentView = routeName(new URL(window.location.href)) === 'dashboard.php'
+      ? (document.querySelector('.participant-dashboard-shell') || currentMain)
+      : currentMain;
+    if (!currentMain || !currentView) {
       window.location.assign(url.href);
       return;
     }
@@ -140,7 +147,7 @@
 
       nextMain.setAttribute('data-zentrix-view', '');
       nextMain.setAttribute('aria-busy', 'false');
-      currentMain.replaceWith(nextMain);
+      currentView.replaceWith(nextMain);
 
       routeExtras.forEach(function (id) {
         var currentExtra = document.getElementById(id);
