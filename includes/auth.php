@@ -48,6 +48,7 @@ function verifyCsrfToken($submittedToken, $key = 'zentrix_csrf') {
 function zentrixEstablishAuthenticatedSession($rememberMe = false) {
     session_regenerate_id(true);
     $now = time();
+    unset($_SESSION['session_expired']);
     $_SESSION['auth_started_at'] = $now;
     $_SESSION['last_activity_at'] = $now;
     $_SESSION['remember_me'] = (bool)$rememberMe;
