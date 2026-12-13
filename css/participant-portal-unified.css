@@ -14,8 +14,8 @@ body.participant-page *{box-sizing:border-box}
 body.participant-page main,body.participant-page main.container,body.participant-page .container{
  color:var(--zp-text)!important;
 }
-body.participant-page main:not(.zentrix-dashboard main){
- width:min(100% - 56px,1240px)!important;max-width:1240px!important;
+body.participant-page:not(.zentrix-dashboard) main{
+ width:calc(100% - 56px)!important;max-width:1240px!important;
  margin:0 auto!important;padding:34px 0 56px!important;
 }
 body.participant-page main h1,body.participant-page main h2,body.participant-page main h3,
@@ -145,7 +145,7 @@ body.participant-page .participant-page-user>span{width:36px;height:36px;display
 body.participant-page .participant-mobile-topbar{display:none!important}
 
 /* Browse events */
-body.participant-page .browse-events-main{width:min(100% - 56px,1240px)!important;margin:0 auto!important;padding:34px 0 56px!important}
+body.participant-page .browse-events-main{width:calc(100% - 56px)!important;max-width:1240px!important;margin:0 auto!important;padding:34px 0 56px!important}
 body.participant-page .portal-page-heading h1,body.participant-page .my-events-heading h1,
 body.participant-page .borrowings-page-intro h1,body.participant-page .attendance-heading h1{color:var(--zp-text)!important;font-size:clamp(25px,3vw,32px);font-weight:780}
 body.participant-page .portal-page-eyebrow,body.participant-page .browse-section-kicker,
@@ -303,7 +303,7 @@ html[data-participant-theme="light"] body.participant-page .my-event-map-header 
  body.participant-page .participant-mobile-topbar{display:flex!important;position:sticky!important;top:0!important;z-index:1030!important;background:#11101a!important;border-color:#292335!important}
  body.participant-page .participant-mobile-topbar .participant-brand-copy{opacity:1!important}
  body.participant-page .participant-page-topbar{min-height:76px;padding:14px 18px}
- body.participant-page main:not(.zentrix-dashboard main){width:calc(100% - 36px)!important;padding:25px 0 42px!important}
+ body.participant-page:not(.zentrix-dashboard) main{width:calc(100% - 36px)!important;padding:25px 0 42px!important}
 }
 @media(max-width:600px){
  body.participant-page .participant-page-topbar{align-items:flex-start;gap:12px;padding:13px 15px}
@@ -311,7 +311,7 @@ html[data-participant-theme="light"] body.participant-page .my-event-map-header 
  body.participant-page .participant-page-topbar-copy p{max-width:42ch;font-size:10px}
  body.participant-page .participant-page-topbar-actions{gap:6px}
  body.participant-page .participant-page-user strong{display:none}
- body.participant-page main:not(.zentrix-dashboard main){width:calc(100% - 26px)!important;padding:20px 0 34px!important}
+ body.participant-page:not(.zentrix-dashboard) main{width:calc(100% - 26px)!important;padding:20px 0 34px!important}
  body.participant-page .face-registration-card,body.participant-page .scanner-container{padding:18px!important;margin:18px auto!important}
  body.participant-page .attendance-table-wrap{padding-inline:8px}
 }
