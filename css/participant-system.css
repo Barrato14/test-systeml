@@ -1277,3 +1277,46 @@ body.participant-page .participant-router-progress::after{
   body.participant-page main[data-zentrix-view]{transition:none!important}
   body.participant-page .participant-router-progress::after{animation:none!important}
 }
+
+
+/* Dashboard's legacy selectors are more specific; explicitly normalize them here. */
+body.participant-page.zentrix-dashboard .participant-sidebar,
+body.participant-page.zentrix-dashboard .participant-sidebar:hover,
+body.participant-page.zentrix-dashboard .participant-sidebar:focus-within{
+  width:72px!important;min-width:72px!important;max-width:72px!important;
+  overflow:hidden!important;transition:width .24s cubic-bezier(.2,.75,.25,1)!important;
+}
+body.participant-page.zentrix-dashboard .participant-sidebar:hover,
+body.participant-page.zentrix-dashboard .participant-sidebar:focus-within{
+  width:252px!important;min-width:252px!important;max-width:252px!important;overflow:visible!important;
+}
+body.participant-page.zentrix-dashboard .participant-sidebar-inner{
+  width:252px!important;min-width:252px!important;
+}
+body.participant-page.zentrix-dashboard .participant-sidebar-link:hover{
+  background:rgba(166,138,230,.11)!important;
+  border-color:rgba(166,138,230,.16)!important;color:#fff!important;box-shadow:none!important;
+}
+body.participant-page.zentrix-dashboard .participant-sidebar-link.is-active:not(:hover){
+  background:rgba(166,138,230,.13)!important;
+  border-color:rgba(166,138,230,.18)!important;color:#f4edff!important;
+  box-shadow:inset 3px 0 #a68ae6!important;
+}
+body.participant-page.zentrix-dashboard .participant-sidebar-link.is-active:hover{
+  background:rgba(166,138,230,.2)!important;
+  border-color:rgba(166,138,230,.25)!important;color:#fff!important;
+  box-shadow:inset 3px 0 #b99af5!important;
+}
+body.participant-page.zentrix-dashboard .participant-sidebar-link:hover>i,
+body.participant-page.zentrix-dashboard .participant-sidebar-link.is-active>i{color:#eee5ff!important}
+body.participant-page .browse-event-card,
+body.participant-page .my-event-card,
+body.participant-page .borrowing-card,
+body.participant-page .attendance-event,
+body.participant-page .attendance-summary,
+body.participant-page .attendance-guide,
+body.participant-page .face-registration-card,
+body.participant-page .scanner-container{
+  background:linear-gradient(148deg,rgba(39,29,63,.97),rgba(20,16,31,.99))!important;
+  border-color:rgba(190,174,238,.16)!important;
+}
