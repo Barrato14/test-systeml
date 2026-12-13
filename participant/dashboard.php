@@ -519,7 +519,7 @@ $calendarJson = json_encode(
 <link rel="stylesheet" href="../css/participant-dashboard.css?v=20261113-1">
 <link rel="stylesheet" href="../css/participant-content-refresh.css?v=20261118-premium1">
 </head>
-<body class="bg-light participant-page">
+<body class="bg-light participant-page participant-reference-dashboard">
 
 <?php $showParticipantNotifications = true; include '../includes/participant-nav.php'; ?>
 
