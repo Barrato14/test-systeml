@@ -102,7 +102,7 @@ usort($myEvents, function($a, $b) {
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
 <link rel="stylesheet" href="../css/style.css?v=20261117-5">
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-<link rel="stylesheet" href="../css/participant-system.css?v=20261213-spa1">
+<link rel="stylesheet" href="../css/participant-system.css?v=20261213-stage2">
 </head>
 <body class="bg-light participant-page">
 <?php include '../includes/participant-nav.php'; ?>
@@ -186,80 +186,7 @@ usort($myEvents, function($a, $b) {
   </div>
  </section>
 </div>
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@turf/turf@6/turf.min.js"></script>
-<script>
-(function () {
- const overlay = document.getElementById('myEventMapOverlay');
- const mapElement = document.getElementById('myEventMapFrame');
- let venueMap = null;
- const title = document.getElementById('myEventMapTitle');
- const coordinates = document.getElementById('myEventMapCoordinates');
- const externalLink = document.getElementById('myEventGoogleMaps');
 
- function closeMap() {
-  overlay.classList.remove('is-open');
-  overlay.setAttribute('aria-hidden', 'true');
-  if (venueMap) { venueMap.remove(); venueMap = null; }
-  mapElement.innerHTML = '';
- }
-
- document.querySelectorAll('[data-my-event-map]').forEach(function (button) {
-  button.addEventListener('click', function () {
-   const lat = Number(button.dataset.mapLat);
-   const lng = Number(button.dataset.mapLng);
-   if (!Number.isFinite(lat) || !Number.isFinite(lng) || lat < -90 || lat > 90 || lng < -180 || lng > 180) return;
-   const point = lat + ',' + lng;
-   title.textContent = button.dataset.mapTitle || 'Event location';
-   coordinates.textContent = 'Coordinates: ' + point;
-if (venueMap) venueMap.remove();
-            mapElement.innerHTML = '';
-            overlay.classList.add('is-open');
-    overlay.setAttribute('aria-hidden', 'false');
-    if (typeof L === 'undefined') {
-     mapElement.textContent = 'Map library could not load. Please check your internet connection and try again.';
-     return;
-    }
-    venueMap = L.map(mapElement).setView([lat, lng], 17);
-            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 20, attribution: '&copy; OpenStreetMap contributors' }).addTo(venueMap);
-            L.marker([lat, lng]).addTo(venueMap).bindPopup('Event location');
-            let boundary = null;
-            try { boundary = JSON.parse(button.dataset.mapBoundary || 'null'); } catch (error) {}
-            if (Array.isArray(boundary) && boundary.length >= 3) {
-                const ring = boundary.map(p => [Number(p[1]), Number(p[0])]);
-                if (ring.every(p => Number.isFinite(p[0]) && Number.isFinite(p[1]))) {
-                    if (ring[0][0] !== ring[ring.length - 1][0] || ring[0][1] !== ring[ring.length - 1][1]) ring.push(ring[0]);
-                    const venueLayer = L.polygon(boundary, { color: '#4ade80', weight: 3, fillColor: '#22c55e', fillOpacity: .22 }).addTo(venueMap).bindPopup('Organizer-marked venue');
-                    const mapBounds = L.latLngBounds([[lat, lng]]);
-                    mapBounds.extend(venueLayer.getBounds());
-                    if (typeof turf !== 'undefined') {
-                        const feature = turf.polygon([ring]);
-                        const allowedArea = turf.buffer(feature, 0.05, { units: 'kilometers' });
-                        const allowedLayer = L.geoJSON(allowedArea, { style: { color: '#a78bfa', weight: 2, dashArray: '7 5', fillColor: '#8b5cf6', fillOpacity: .13 } }).addTo(venueMap);
-                        mapBounds.extend(allowedLayer.getBounds());
-                    }
-                    venueMap.fitBounds(mapBounds, { padding: [20, 20] });
-                }
-            }
-   const googleMapsUrl = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(point);
-            externalLink.href = googleMapsUrl;
-   requestAnimationFrame(function () {
-    if (venueMap) venueMap.invalidateSize(true);
-   });
-  });
- });
-
- overlay.querySelectorAll('[data-close-event-map]').forEach(function (button) {
-  button.addEventListener('click', closeMap);
- });
- overlay.addEventListener('click', function (event) {
-  if (event.target === overlay) closeMap();
- });
- document.addEventListener('keydown', function (event) {
-  if (event.key === 'Escape' && overlay.classList.contains('is-open')) closeMap();
- });
-})();
-</script>
 <style>
 .my-event-venue { display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
 .my-event-map-link { display:inline-flex; align-items:center; gap:5px; padding:3px 9px; border:1px solid #72509a; border-radius:7px; background:#251a32; color:#d9b9ff; font-size:11px; font-weight:700; cursor:pointer; }

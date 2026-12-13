@@ -6,7 +6,9 @@
 (function () {
   'use strict';
 
-  var safeRoutes = new Set(['attendance.php', 'my-borrowings.php']);
+  var safeRoutes = new Set(['attendance.php', 'my-borrowings.php', 'browse-events.php', 'my-events.php', 'equipment.php']);
+  var softNavigationSources = new Set(['dashboard.php', 'attendance.php', 'my-borrowings.php', 'browse-events.php', 'my-events.php', 'equipment.php']);
+  var routeExtras = ['browseEventMapOverlay', 'myEventMapOverlay', 'borrowModal'];
   var activeRouteStyles = [];
   var systemStylesheet = '../css/participant-system.css';
 
@@ -20,8 +22,8 @@
       safeRoutes.has(routeName(url));
   }
 
-  function currentPageIsSafe() {
-    return safeRoutes.has(routeName(new URL(window.location.href)));
+  function currentPageCanNavigate() {
+    return softNavigationSources.has(routeName(new URL(window.location.href)));
   }
 
   function updateActiveNavigation(url) {
@@ -41,6 +43,10 @@
     var incoming = doc.querySelector('.participant-page-topbar');
     if (current && incoming) {
       current.innerHTML = incoming.innerHTML;
+    } else if (!current && incoming) {
+      var dashboardShell = document.querySelector('.participant-dashboard-shell');
+      var anchor = dashboardShell || document.querySelector('body.participant-page main');
+      if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(document.importNode(incoming, true), anchor);
     }
   }
 
@@ -68,7 +74,7 @@
       }
     });
 
-    doc.head.querySelectorAll('style').forEach(function (incoming) {
+    doc.querySelectorAll('style').forEach(function (incoming) {
       var copy = document.createElement('style');
       copy.dataset.zentrixRouteStyle = 'true';
       copy.textContent = incoming.textContent;
@@ -90,13 +96,16 @@
 
   async function navigate(url, options) {
     options = options || {};
-    if (!isSafeUrl(url) || !currentPageIsSafe()) {
+    if (!isSafeUrl(url) || !currentPageCanNavigate()) {
       window.location.assign(url.href);
       return;
     }
 
     var currentMain = document.querySelector('body.participant-page main');
-    if (!currentMain) {
+    var currentView = routeName(new URL(window.location.href)) === 'dashboard.php'
+      ? (document.querySelector('.participant-dashboard-shell') || currentMain)
+      : currentMain;
+    if (!currentMain || !currentView) {
       window.location.assign(url.href);
       return;
     }
@@ -135,10 +144,21 @@
       updatePageBanner(doc);
       document.title = doc.title || 'Zentrix Participant Portal';
       document.body.className = doc.body.className;
+      document.body.dataset.zentrixSpaPage = routeName(url);
 
       nextMain.setAttribute('data-zentrix-view', '');
       nextMain.setAttribute('aria-busy', 'false');
-      currentMain.replaceWith(nextMain);
+      currentView.replaceWith(nextMain);
+
+      routeExtras.forEach(function (id) {
+        var currentExtra = document.getElementById(id);
+        var incomingExtra = doc.getElementById(id);
+        if (currentExtra) currentExtra.remove();
+        if (incomingExtra) {
+          var importedExtra = document.importNode(incomingExtra, true);
+          document.body.appendChild(importedExtra);
+        }
+      });
 
       if (options.push !== false) {
         window.history.pushState({ zentrixParticipant: true }, '', url.href);
@@ -165,7 +185,7 @@
 
     var url;
     try { url = new URL(link.href, window.location.href); } catch (error) { return; }
-    if (!isSafeUrl(url) || !currentPageIsSafe()) return;
+    if (!isSafeUrl(url) || !currentPageCanNavigate()) return;
     if (url.pathname === window.location.pathname && url.search === window.location.search) return;
 
     event.preventDefault();
@@ -174,7 +194,7 @@
 
   window.addEventListener('popstate', function () {
     var url = new URL(window.location.href);
-    if (isSafeUrl(url) && currentPageIsSafe()) navigate(url, { push: false });
+    if (isSafeUrl(url) && currentPageCanNavigate()) navigate(url, { push: false });
     else window.location.reload();
   });
 

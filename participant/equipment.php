@@ -171,7 +171,7 @@ try {
         .equipment-placeholder { height:210px; display:flex; align-items:center; justify-content:center; background:#edf1f6; color:#94a3b8; font-size:3rem; }
     </style>
 <link rel="stylesheet" href="../css/style.css?v=20261117-5">
-<link rel="stylesheet" href="../css/participant-system.css?v=20261213-spa1">
+<link rel="stylesheet" href="../css/participant-system.css?v=20261213-stage2">
 </head>
 <body class="participant-page">
 <?php include '../includes/participant-nav.php'; ?>
@@ -226,7 +226,7 @@ try {
                                 <strong><?= $qty ?> / <?= (int)($item['quantity'] ?? 0) ?></strong>
                             </div>
                             <button type="button" class="btn btn-primary w-100" <?= $canBorrow ? '' : 'disabled' ?>
-                                data-bs-toggle="modal" data-bs-target="#borrowModal"
+                                data-bs-target="#borrowModal"
                                 data-equipment-id="<?= h($id) ?>"
                                 data-equipment-name="<?= h($item['name'] ?? '') ?>"
                                 data-available="<?= $qty ?>">
@@ -274,17 +274,6 @@ try {
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-<script>
-const borrowModal = document.getElementById('borrowModal');
-borrowModal.addEventListener('show.bs.modal', function (event) {
-    const button = event.relatedTarget;
-    const available = parseInt(button.dataset.available || '0', 10);
-    document.getElementById('borrowEquipmentId').value = button.dataset.equipmentId || '';
-    document.getElementById('selectedEquipmentLabel').textContent = button.dataset.equipmentName || '';
-    document.getElementById('borrowQuantity').max = available;
-    document.getElementById('borrowQuantity').value = 1;
-    document.getElementById('availableQuantityHelp').textContent = available + ' unit(s) currently available.';
-});
-</script>
+
 </body>
 </html>

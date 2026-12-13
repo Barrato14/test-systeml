@@ -268,28 +268,15 @@ $participantPageDescription = $participantPageMeta[$currentParticipantPage][1] ?
         closeSettingsOutside(event.target);
     });
 
-    document.addEventListener('pointermove', function (event) {
-        if (window.matchMedia('(min-width: 821px)').matches) {
-            settingsMenus.forEach(function (settings) {
-                if (!settings.open) return;
-
-                const summary = settings.querySelector('summary');
-                const panel = settings.querySelector('.participant-settings-panel');
-                const x = event.clientX;
-                const y = event.clientY;
-
-                function isInside(element) {
-                    if (!element) return false;
-                    const rect = element.getBoundingClientRect();
-                    return x >= rect.left && x <= rect.right && y >= rect.top && y <= rect.bottom;
-                }
-
-                if (!isInside(summary) && !isInside(panel)) {
-                    settings.open = false;
-                }
-            });
-        }
+    const participantSidebar = document.querySelector('.participant-sidebar');
+    function syncSettingsSidebarState() {
+        if (!participantSidebar) return;
+        participantSidebar.classList.toggle('has-open-settings', settingsMenus.some(function (settings) { return settings.open; }));
+    }
+    settingsMenus.forEach(function (settings) {
+        settings.addEventListener('toggle', syncSettingsSidebarState);
     });
+    syncSettingsSidebarState();
 })();
 </script>
 
@@ -315,4 +302,5 @@ $participantPageDescription = $participantPageMeta[$currentParticipantPage][1] ?
     });
 })();
 </script>
-<script src="../js/participant-router.js?v=20261213-spa1"></script>
+<script src="../js/participant-page-modules.js?v=20261213-stage2"></script>
+<script src="../js/participant-router.js?v=20261213-stage2"></script>
