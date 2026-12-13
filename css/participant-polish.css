@@ -503,7 +503,7 @@ body.participant-page *{box-sizing:border-box}
 body.participant-page .participant-sidebar{
  display:block!important;position:fixed!important;inset:0 auto 0 0!important;
  z-index:1040!important;width:72px!important;min-width:72px!important;max-width:240px!important;
- height:100vh!important;overflow:hidden!important;
+ height:100vh!important;overflow:visible!important;
  background:linear-gradient(180deg,#11101d 0%,#21152f 55%,#2b1735 100%)!important;
  border-right:1px solid rgba(190,174,238,.18)!important;
  box-shadow:8px 0 28px rgba(0,0,0,.2)!important;
