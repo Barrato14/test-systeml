@@ -4,6 +4,7 @@
 require_once 'config/database.php';
 require_once 'includes/auth.php';
 require_once 'includes/mail.php';
+require_once 'includes/rate-limit.php';
 
 // These variables control the feedback shown after the form is submitted.
 $message = '';
@@ -27,6 +28,19 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         // Always show the same response so account existence is not disclosed.
         $message = 'If an account exists for that email, a password reset link will be sent shortly.';
 
+        $rateAllowed = zentrixRateLimitPair(
+            'password_reset',
+            $email,
+            zentrixClientNetworkIdentifier(),
+            3,
+            10,
+            900
+        );
+
+        if (!$rateAllowed) {
+            // Keep the same public response regardless of account existence.
+            error_log('Zentrix password reset request was throttled.');
+        } else {
         // Look up the profile by email. The public response stays generic to protect account privacy.
         $lookup = supabaseServiceRequest(
             'profiles?select=id,email,first_name,last_name&email=eq.' . rawurlencode($email),
@@ -75,8 +89,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         } elseif (($lookup['code'] ?? 500) >= 400) {
             error_log('Zentrix password reset lookup failed: ' . json_encode($lookup['data'] ?? []));
         }
+        }
     }
 }
+header('Cache-Control: no-store, no-cache, must-revalidate, max-age=0');
+header('Pragma: no-cache');
+header('Referrer-Policy: no-referrer');
 ?>
 <!-- The form below collects the registered email and displays request feedback. -->
 <!DOCTYPE html>
