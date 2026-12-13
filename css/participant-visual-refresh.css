@@ -84,64 +84,6 @@ body.participant-page .participant-icon-button{background:#192332!important;bord
 body.participant-page .participant-mobile-menu-panel a{color:#c3c7d3!important}
 body.participant-page .participant-mobile-menu-panel a.is-active{background:rgba(154,136,232,.14)!important;color:#eeeaff!important}
 
-/* Dashboard hierarchy and surfaces. */
-body.participant-page .participant-dashboard-shell{max-width:1540px}
-body.participant-page .participant-dashboard-utilitybar{
- border-bottom:1px solid var(--p-border)!important;background:rgba(12,17,26,.82)!important;
-}
-html[data-participant-theme="light"] body.participant-page .participant-dashboard-utilitybar{background:rgba(245,244,248,.88)!important}
-body.participant-page .participant-dashboard-utility-context span{color:var(--p-text)!important;font-weight:700}
-body.participant-page .participant-dashboard-utility-context small{color:var(--p-muted)!important}
-body.participant-page .participant-dashboard-topline{align-items:center!important}
-body.participant-page .participant-dashboard-kicker{color:#b9a9ff!important;letter-spacing:.16em!important}
-body.participant-page .participant-dashboard-topline h1{color:var(--p-text)!important;font-weight:780!important;letter-spacing:-.04em!important}
-body.participant-page .participant-dashboard-topline h1 span{color:#a99be9!important}
-body.participant-page .participant-dashboard-topline p{color:var(--p-muted)!important}
-body.participant-page .participant-dashboard-primary-link{
- background:#7562c5!important;border:1px solid #8d7bd8!important;border-radius:10px!important;
- box-shadow:none!important;color:#fff!important;
-}
-body.participant-page .participant-dashboard-primary-link:hover{background:#6653b5!important}
-body.participant-page .participant-dashboard-stat,body.participant-page .participant-dashboard-panel,
-body.participant-page .calendar-launch-card{
- background:var(--p-surface)!important;border:1px solid var(--p-border)!important;
- border-radius:15px!important;box-shadow:0 8px 22px rgba(0,0,0,.09)!important;
-}
-body.participant-page .participant-dashboard-stat-icon,body.participant-page .participant-dashboard-announcement-icon,
-body.participant-page .participant-dashboard-activity-icon{
- background:var(--p-accent-soft)!important;border-color:rgba(154,136,232,.22)!important;color:#b9a9ff!important;border-radius:11px!important;
-}
-body.participant-page .participant-dashboard-panel-heading h2,body.participant-page .participant-dashboard-quick-links h2,
-body.participant-page .participant-dashboard-next-event h3,body.participant-page .participant-dashboard-stat strong,
-body.participant-page .participant-dashboard-announcement strong,body.participant-page .participant-dashboard-activity strong{color:var(--p-text)!important}
-body.participant-page .participant-dashboard-panel-heading>i,
-body.participant-page .participant-dashboard-event-details i,
-body.participant-page .participant-dashboard-action-grid a>i:first-child,
-body.participant-page .participant-dashboard-action-grid button>i:first-child{color:#b9a9ff!important}
-body.participant-page .participant-dashboard-progress-track{background:var(--p-soft)!important}
-body.participant-page .participant-dashboard-progress-track span{background:#8976db!important}
-body.participant-page .participant-dashboard-announcement,body.participant-page .participant-dashboard-activity{border-color:var(--p-border)!important}
-body.participant-page .participant-dashboard-action-grid a,body.participant-page .participant-dashboard-action-grid button{
- background:var(--p-surface)!important;border:1px solid var(--p-border)!important;border-radius:12px!important;
-}
-body.participant-page .participant-dashboard-action-grid a:hover,body.participant-page .participant-dashboard-action-grid button:hover{
- border-color:rgba(154,136,232,.45)!important;background:var(--p-accent-soft)!important;
-}
-body.participant-page .calendar-launch-card{color:var(--p-text)!important}
-body.participant-page .calendar-launch-card h5{color:var(--p-text)!important}
-body.participant-page .calendar-launch-card p{color:var(--p-muted)!important}
-body.participant-page #participantCalendar{background:var(--p-raised)!important;border:1px solid var(--p-border)!important;border-radius:12px!important;color:var(--p-text)!important}
-body.participant-page #participantCalendar .fc-toolbar-title,
-body.participant-page #participantCalendar .fc-col-header-cell-cushion,
-body.participant-page #participantCalendar .fc-daygrid-day-number{color:var(--p-text)!important}
-body.participant-page #participantCalendar .fc-scrollgrid,
-body.participant-page #participantCalendar td,body.participant-page #participantCalendar th{border-color:var(--p-border)!important}
-body.participant-page #participantCalendar .fc-button-primary{background:var(--p-soft)!important;border-color:var(--p-border)!important;color:var(--p-text)!important}
-body.participant-page #participantEventDetailsModal .modal-content,
-body.participant-page #participantEventDetailsModal .modal-body,
-body.participant-page #participantEventDetailsModal .modal-footer{background:var(--p-surface)!important;color:var(--p-text)!important}
-body.participant-page #participantEventDetailsModal .modal-header{background:var(--p-raised)!important;border-color:var(--p-border)!important}
-
 /* Shared content pages: events, borrowing, attendance, face registration and maps. */
 body.participant-page .portal-page-eyebrow,body.participant-page .browse-section-kicker,
 body.participant-page .attendance-kicker,body.participant-page .checkin-kicker{color:#b9a9ff!important;letter-spacing:.14em!important}
@@ -173,8 +115,6 @@ body.participant-page .participant-notifications-dialog{background:var(--p-surfa
 body.participant-page .participant-notifications-header{border-color:var(--p-border)!important}
 body.participant-page .participant-notifications-header h2{color:var(--p-text)!important}
 body.participant-page .participant-notifications-header p,body.participant-page .participant-notification-copy p{color:var(--p-muted)!important}
-html[data-participant-theme="light"] body.participant-page .participant-dashboard-utilitybar{background:rgba(245,244,248,.9)!important}
-html[data-participant-theme="light"] body.participant-page .participant-dashboard-kicker,
 html[data-participant-theme="light"] body.participant-page .portal-page-eyebrow,
 html[data-participant-theme="light"] body.participant-page .browse-section-kicker,
 html[data-participant-theme="light"] body.participant-page .attendance-kicker{color:#6552b2!important}
@@ -186,19 +126,4 @@ html[data-participant-theme="light"] body.participant-page .participant-sidebar-
 html[data-participant-theme="light"] body.participant-page .participant-mobile-topbar{background:#fff!important;border-color:#e5e1ed!important}
 html[data-participant-theme="light"] body.participant-page .participant-mobile-topbar .participant-brand{color:#282638!important}
 html[data-participant-theme="light"] body.participant-page .participant-icon-button{background:#f7f5fb!important;border-color:#e5e1ed!important;color:#6552b2!important}
-@media(max-width:820px){
- body.participant-page .participant-dashboard-shell{padding-left:16px!important;padding-right:16px!important}
- body.participant-page .participant-dashboard-utilitybar{gap:12px!important}
- body.participant-page .participant-dashboard-stats{grid-template-columns:repeat(2,minmax(0,1fr))!important}
-}
-@media(max-width:520px){
- body.participant-page .participant-dashboard-topline{align-items:flex-start!important;gap:14px!important}
- body.participant-page .participant-dashboard-topline h1{font-size:26px!important}
- body.participant-page .participant-dashboard-primary-link{min-height:42px}
- body.participant-page .participant-dashboard-stats{gap:9px!important}
- body.participant-page .participant-dashboard-stat{padding:14px!important}
- body.participant-page .participant-dashboard-panel{padding:17px!important}
- body.participant-page .participant-dashboard-action-grid{grid-template-columns:1fr!important}
- body.participant-page .participant-dashboard-utility-profile{gap:8px!important}
-}
 @media(prefers-reduced-motion:reduce){body.participant-page *,body.participant-page *::before,body.participant-page *::after{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}}

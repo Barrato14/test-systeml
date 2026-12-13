@@ -726,7 +726,6 @@ body.participant-page {
 .participant-page .equipment-photo,.participant-page .equipment-placeholder{height:210px;width:100%;object-fit:cover;background:#120e1d}
 .participant-page .equipment-placeholder{color:#827895}
 .participant-page .item-thumb{background:#120e1d;border:1px solid var(--emis-border)}
-.participant-page .calendar-launch-card{padding:22px;border:1px solid var(--emis-border);border-radius:16px;background:var(--emis-surface);box-shadow:0 12px 32px rgba(0,0,0,.16)}
 .participant-page #participantCalendar{padding:16px;border:1px solid var(--emis-border);border-radius:14px;background:#120e1d;color:var(--emis-text)}
 .participant-page #participantCalendar .fc-toolbar-title{color:var(--emis-text)}
 .participant-page #participantCalendar .fc-button-primary{background:var(--emis-raised);border-color:var(--emis-border);color:var(--emis-text)}
@@ -762,7 +761,6 @@ body.participant-page {
  .participant-page .scanner-container{margin:22px auto;padding:20px 16px}
  .participant-page .table-responsive{overflow-x:auto}
  .participant-page .table{min-width:680px}
- .participant-page .calendar-launch-card{padding:16px}
  .participant-page #participantCalendar{padding:5px}
  .participant-page #participantCalendar .fc-toolbar{flex-direction:column;gap:8px}
  .participant-page #participantCalendar .fc-toolbar-title{font-size:1.05rem}
@@ -792,7 +790,6 @@ body.participant-page {
 .participant-page .event-card-img{height:205px}
 .participant-page .equipment-photo,.participant-page .equipment-placeholder{height:220px}
 .participant-page .scanner-container{border-radius:22px;background:#191326}
-.participant-page .calendar-launch-card{background:#191326;border-color:#352747}
 .participant-page .modal-header{padding:18px 22px}
 .participant-page .modal-body{padding:22px}
 .participant-page .modal-footer{padding:14px 22px}
@@ -967,8 +964,7 @@ html[data-participant-theme="light"] .participant-mobile-menu-panel a:hover,
 html[data-participant-theme="light"] .participant-mobile-menu-panel a.is-active{background:#f1eafa;color:#4c2d70}
 html[data-participant-theme="light"] .participant-page .card,
 html[data-participant-theme="light"] .participant-page .modal-content,
-html[data-participant-theme="light"] .participant-page .scanner-container,
-html[data-participant-theme="light"] .participant-page .calendar-launch-card{border-color:#e5ddec!important;background:#fff!important;color:#30283a}
+html[data-participant-theme="light"] .participant-page .scanner-container{border-color:#e5ddec!important;background:#fff!important;color:#30283a}
 html[data-participant-theme="light"] .participant-page .card-title,
 html[data-participant-theme="light"] .participant-page h1,
 html[data-participant-theme="light"] .participant-page h2,
