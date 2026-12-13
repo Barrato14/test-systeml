@@ -48,6 +48,10 @@ begin
                 then 1 else current_limit.attempts + 1 end
     returning attempts into v_attempts;
 
+    -- Bound storage growth from arbitrary email addresses and network keys.
+    delete from public.zentrix_auth_rate_limits
+    where window_started_at < v_now - interval '1 day';
+
     return v_attempts <= p_limit;
 end;
 $$;
