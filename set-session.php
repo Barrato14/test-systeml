@@ -1,6 +1,8 @@
 <?php
 require_once 'includes/session.php';
 require_once 'config/database.php';
+require_once 'includes/auth.php';
+require_once 'includes/rate-limit.php';
 
 function socialLoginFailure($message) {
     http_response_code(401);
@@ -15,6 +17,10 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 
 $accessToken = trim($_POST['access_token'] ?? '');
 $authSource = (($_POST['auth_source'] ?? 'login') === 'register') ? 'register' : 'login';
+if (!zentrixConsumeRateLimit('google_oauth_network', zentrixClientNetworkIdentifier(), 20, 900)) {
+    socialLoginFailure('Too many sign-in attempts. Please wait before trying again.');
+}
+
 if ($accessToken === '') {
     socialLoginFailure('The identity provider did not return an access token. Please try again.');
 }
@@ -129,7 +135,7 @@ if (!$profileExists && $authSource === 'register') {
     exit;
 }
 
-session_regenerate_id(true);
+zentrixEstablishAuthenticatedSession(false);
 $userRole = $profile['role'] ?? 'Participant';
 $_SESSION['user_id'] = $profile['id'];
 $_SESSION['user_email'] = $email;
