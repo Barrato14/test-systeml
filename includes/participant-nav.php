@@ -28,8 +28,7 @@ $participantNavItems = [
     // My Borrowings is intentionally omitted from the shared navigation.
 ];
 ?>
-<link rel="stylesheet" href="../css/participant-visual-refresh.css?v=20261213-1">
-<link rel="stylesheet" href="../css/participant-portal-unified.css?v=20261213-2">
+<link rel="stylesheet" href="../css/participant-polish.css?v=20261213-4">
 <?php if (basename($_SERVER["PHP_SELF"] ?? "") === "dashboard.php"): ?><link rel="stylesheet" href="../css/participant-dashboard.css?v=20261213-3"><?php endif; ?>
 <aside class="participant-sidebar" aria-label="Participant sidebar">
  <div class="participant-sidebar-inner">
@@ -82,8 +81,6 @@ $participantPageDescription = $participantPageMeta[$currentParticipantPage][1] ?
   <p><?= htmlspecialchars($participantPageDescription) ?></p>
  </div>
  <div class="participant-page-topbar-actions">
-  <button type="button" class="participant-icon-button" data-open-notifications aria-label="Open notifications"><i class="bi bi-bell"></i><span class="participant-notification-count" data-unread-count hidden></span></button>
-  <button type="button" class="participant-icon-button" data-theme-toggle aria-pressed="false" aria-label="Toggle appearance"><i class="bi bi-moon-stars"></i></button>
   <div class="participant-page-user"><span><?= htmlspecialchars(strtoupper(substr((string)$participantName, 0, 1))) ?></span><strong><?= htmlspecialchars((string)$participantName) ?></strong></div>
  </div>
 </header>
