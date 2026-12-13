@@ -29,6 +29,7 @@ $participantNavItems = [
 ];
 ?>
 <link rel="stylesheet" href="../css/participant-visual-refresh.css?v=20261213-1">
+<link rel="stylesheet" href="../css/participant-portal-unified.css?v=20261213-2">
 <?php if (basename($_SERVER["PHP_SELF"] ?? "") === "dashboard.php"): ?><link rel="stylesheet" href="../css/participant-dashboard.css?v=20261213-3"><?php endif; ?>
 <aside class="participant-sidebar" aria-label="Participant sidebar">
  <div class="participant-sidebar-inner">
@@ -58,6 +59,35 @@ $participantNavItems = [
   </div>
  </div>
 </aside>
+
+<?php
+$participantPageMeta = [
+ 'browse-events.php' => ['Browse events', 'Discover campus events and explore what is coming up.'],
+ 'my-events.php' => ['My events', 'Your registrations and event participation.'],
+ 'equipment.php' => ['Equipment', 'Explore equipment available for participant use.'],
+ 'my-borrowings.php' => ['My borrowings', 'Track your equipment requests and returns.'],
+ 'attendance.php' => ['Attendance', 'Review your recorded event attendance.'],
+ 'face-registration.php' => ['Face registration', 'Manage the face profile used for attendance verification.'],
+ 'check-in.php' => ['Event check-in', 'Complete your attendance verification.'],
+ 'time-out.php' => ['Event time-out', 'Complete your end-of-event attendance verification.'],
+];
+$participantPageTitle = $participantPageMeta[$currentParticipantPage][0] ?? 'Participant portal';
+$participantPageDescription = $participantPageMeta[$currentParticipantPage][1] ?? 'Your campus activities, events and attendance.';
+?>
+<?php if ($currentParticipantPage !== 'dashboard.php'): ?>
+<header class="participant-page-topbar">
+ <div class="participant-page-topbar-copy">
+  <span>ZENTRIX <i class="bi bi-chevron-right"></i> WORKSPACE</span>
+  <h1><?= htmlspecialchars($participantPageTitle) ?></h1>
+  <p><?= htmlspecialchars($participantPageDescription) ?></p>
+ </div>
+ <div class="participant-page-topbar-actions">
+  <button type="button" class="participant-icon-button" data-open-notifications aria-label="Open notifications"><i class="bi bi-bell"></i><span class="participant-notification-count" data-unread-count hidden></span></button>
+  <button type="button" class="participant-icon-button" data-theme-toggle aria-pressed="false" aria-label="Toggle appearance"><i class="bi bi-moon-stars"></i></button>
+  <div class="participant-page-user"><span><?= htmlspecialchars(strtoupper(substr((string)$participantName, 0, 1))) ?></span><strong><?= htmlspecialchars((string)$participantName) ?></strong></div>
+ </div>
+</header>
+<?php endif; ?>
 
 <header class="participant-mobile-topbar">
  <a class="participant-brand" href="dashboard.php" aria-label="Zentrix Participant Dashboard">

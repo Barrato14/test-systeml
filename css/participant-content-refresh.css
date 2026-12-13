@@ -265,43 +265,7 @@ html[data-participant-theme="light"] body.participant-page main .btn-close{filte
 @media(prefers-reduced-motion:reduce){body.participant-page main *,body.participant-page .participant-notifications-dialog *{transition:none!important;animation:none!important}}
 
 
-/* Dark participant palette matched to the Zentrix auth showcase reference. */
-html[data-participant-theme="dark"] body.participant-page{
- --p-bg:#342B46;
- --p-surface:#443955;
- --p-raised:#4B405C;
- --p-soft:#514562;
- --p-text:#F8F5FC;
- --p-muted:#D0C8DC;
- --p-border:#61556E;
- --p-accent:#C9C7EA;
- --p-accent-strong:#AFA6D5;
- --p-accent-soft:rgba(201,199,234,.14);
- --emis-bg:var(--p-bg);--emis-surface:var(--p-surface);--emis-raised:var(--p-raised);--emis-soft:var(--p-soft);
- --emis-purple:var(--p-accent-strong);--emis-violet:var(--p-accent);--emis-lavender:#D8D3F2;
- --emis-text:var(--p-text);--emis-muted:var(--p-muted);--emis-border:var(--p-border);
- background:var(--p-bg)!important;color:var(--p-text)!important;
-}
-html[data-participant-theme="dark"] body.participant-page main .card,
-html[data-participant-theme="dark"] body.participant-page main .modal-content,
-html[data-participant-theme="dark"] body.participant-page .browse-event-card,
-html[data-participant-theme="dark"] body.participant-page .my-event-card,
-html[data-participant-theme="dark"] body.participant-page .borrowing-card,
-html[data-participant-theme="dark"] body.participant-page .attendance-event,
-html[data-participant-theme="dark"] body.participant-page .face-registration-card,
-html[data-participant-theme="dark"] body.participant-page .scanner-container{
- background:var(--p-surface)!important;border-color:var(--p-border)!important;color:var(--p-text)!important;
-}
-html[data-participant-theme="dark"] body.participant-page main .form-control,
-html[data-participant-theme="dark"] body.participant-page main .form-select{
- background:#3D334F!important;border-color:#695D78!important;color:#F8F5FC!important;
-}
-html[data-participant-theme="dark"] body.participant-page main .form-control::placeholder{color:#C0B7CE!important}
-html[data-participant-theme="dark"] body.participant-page main .table{
- --bs-table-bg:var(--p-surface);--bs-table-color:var(--p-text);--bs-table-border-color:var(--p-border);
-}
-html[data-participant-theme="dark"] body.participant-page main .table thead th{background:#514562!important;color:#F8F5FC!important}
-
+/* Legacy lavender dark-mode overrides removed; participant-portal-unified.css owns both themes. */
 
 /* =========================================================
    ZENTRIX PARTICIPANT — PREMIUM WORKSPACE SYSTEM
