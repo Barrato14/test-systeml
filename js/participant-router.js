@@ -44,7 +44,7 @@
     }
   }
 
-  function addPageStyles(doc) {
+  function addPageStyles(doc, baseUrl) {
     activeRouteStyles.forEach(function (node) { node.remove(); });
     activeRouteStyles = [];
 
@@ -53,7 +53,7 @@
     });
 
     doc.head.querySelectorAll('link[rel="stylesheet"]').forEach(function (incoming) {
-      var absolute = new URL(incoming.getAttribute('href'), doc.URL).href;
+      var absolute = new URL(incoming.getAttribute('href'), baseUrl.href).href;
       var exists = Array.from(document.querySelectorAll('link[rel="stylesheet"]')).some(function (link) {
         return link.href === absolute;
       });
@@ -131,7 +131,7 @@
         return;
       }
 
-      addPageStyles(doc);
+      addPageStyles(doc, nextUrl);
       updatePageBanner(doc);
       document.title = doc.title || 'Zentrix Participant Portal';
       document.body.className = doc.body.className;
