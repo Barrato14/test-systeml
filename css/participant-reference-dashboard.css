@@ -1,0 +1,204 @@
+/* Zentrix participant dashboard — visual treatment based on the approved reference. */
+body.participant-reference-dashboard {
+  background: #090711 !important;
+  color: #f5f0ff;
+}
+body.participant-reference-dashboard .participant-dashboard-shell {
+  width: auto !important;
+  max-width: none !important;
+  margin-left: 244px !important;
+  margin-right: 286px !important;
+  padding: 18px 22px 40px !important;
+}
+body.participant-reference-dashboard .participant-sidebar {
+  width: 220px !important;
+  background: linear-gradient(180deg,#171126 0%,#211331 55%,#28132d 100%) !important;
+  border-right: 1px solid rgba(205,181,255,.18) !important;
+  box-shadow: 12px 0 40px rgba(0,0,0,.24);
+}
+body.participant-reference-dashboard .participant-sidebar-inner { padding: 24px 14px 18px !important; }
+body.participant-reference-dashboard .participant-brand { padding: 10px 12px 26px !important; }
+body.participant-reference-dashboard .participant-brand-mark {
+  background: linear-gradient(145deg,#8d6be8,#5138a5) !important;
+  color: #fff !important;
+  box-shadow: 0 8px 24px rgba(123,87,220,.3);
+}
+body.participant-reference-dashboard .participant-brand-copy strong { color:#fff !important; letter-spacing:.02em; }
+body.participant-reference-dashboard .participant-brand-copy small,
+body.participant-reference-dashboard .participant-sidebar-caption { color:#a99abf !important; }
+body.participant-reference-dashboard .participant-sidebar-link {
+  min-height: 43px !important;
+  margin: 4px 0 !important;
+  padding: 0 13px !important;
+  border-radius: 10px !important;
+  color: #d6cce5 !important;
+  font-size: .88rem !important;
+}
+body.participant-reference-dashboard .participant-sidebar-link i { color:#c5b6df !important; }
+body.participant-reference-dashboard .participant-sidebar-link.is-active {
+  color:#fff !important;
+  background: linear-gradient(90deg,#6f57dc,#547fe5) !important;
+  box-shadow: 0 7px 20px rgba(86,91,216,.24);
+}
+body.participant-reference-dashboard .participant-sidebar-link.is-active i { color:#fff !important; }
+body.participant-reference-dashboard .participant-sidebar-profile { border-color:rgba(205,181,255,.16) !important; color:#d8cde8 !important; }
+body.participant-reference-dashboard .participant-dashboard-utilitybar {
+  min-height:56px !important;
+  margin:0 0 22px !important;
+  padding:0 2px 14px !important;
+  border-bottom:1px solid rgba(205,181,255,.16) !important;
+}
+body.participant-reference-dashboard .participant-dashboard-utility-context span { color:#f7f2ff !important; font-weight:750; }
+body.participant-reference-dashboard .participant-dashboard-utility-context small,
+body.participant-reference-dashboard .participant-dashboard-utility-profile small { color:#a99db9 !important; }
+body.participant-reference-dashboard .participant-dashboard-utility-profile strong { color:#f5efff !important; }
+body.participant-reference-dashboard .participant-dashboard-avatar {
+  background:#38265a !important;
+  border:1px solid rgba(206,181,255,.24);
+  color:#e9ddff !important;
+}
+body.participant-reference-dashboard .participant-dashboard-topline {
+  margin:0 0 20px !important;
+  align-items:center !important;
+}
+body.participant-reference-dashboard .participant-dashboard-kicker {
+  color:#b9a1ff !important;
+  letter-spacing:.08em !important;
+}
+body.participant-reference-dashboard .participant-dashboard-topline h1 {
+  color:#fff !important;
+  font-size:clamp(1.65rem,2.3vw,2.15rem) !important;
+  letter-spacing:-.035em;
+}
+body.participant-reference-dashboard .participant-dashboard-topline p { color:#b5a9c6 !important; }
+body.participant-reference-dashboard .participant-dashboard-primary-link {
+  background:#6e56d9 !important;
+  border:1px solid #8c77ef !important;
+  border-radius:10px !important;
+  box-shadow:0 8px 24px rgba(104,78,220,.22);
+}
+body.participant-reference-dashboard .participant-dashboard-stats {
+  grid-template-columns:repeat(4,minmax(0,1fr)) !important;
+  gap:11px !important;
+  margin-bottom:22px !important;
+}
+body.participant-reference-dashboard .participant-dashboard-stat,
+body.participant-reference-dashboard .participant-dashboard-panel,
+body.participant-reference-dashboard .calendar-launch-card {
+  background:linear-gradient(145deg,rgba(48,37,78,.96),rgba(29,23,52,.98)) !important;
+  border:1px solid rgba(190,166,235,.2) !important;
+  border-radius:13px !important;
+  box-shadow:0 12px 30px rgba(0,0,0,.17) !important;
+}
+body.participant-reference-dashboard .participant-dashboard-stat {
+  min-height:86px;
+  padding:14px !important;
+  gap:11px !important;
+}
+body.participant-reference-dashboard .participant-dashboard-stat-icon {
+  width:35px !important;height:35px !important;border-radius:9px !important;
+  background:rgba(155,124,239,.16) !important;color:#d6c4ff !important;border-color:rgba(192,165,255,.18) !important;
+}
+body.participant-reference-dashboard .participant-dashboard-stat strong { color:#fff !important;font-size:1.45rem !important; }
+body.participant-reference-dashboard .participant-dashboard-stat div span,
+body.participant-reference-dashboard .participant-dashboard-stat div small { color:#bdb1cf !important; }
+body.participant-reference-dashboard .participant-dashboard-main-grid,
+body.participant-reference-dashboard .participant-dashboard-lower-grid { gap:13px !important; }
+body.participant-reference-dashboard .participant-dashboard-panel { padding:17px !important; }
+body.participant-reference-dashboard .participant-dashboard-panel-heading { margin-bottom:14px !important; }
+body.participant-reference-dashboard .participant-dashboard-panel-heading h2,
+body.participant-reference-dashboard .participant-dashboard-quick-links h2,
+body.participant-reference-dashboard .participant-dashboard-next-event h3 { color:#fff !important; }
+body.participant-reference-dashboard .participant-dashboard-panel-heading p,
+body.participant-reference-dashboard .participant-dashboard-event-description,
+body.participant-reference-dashboard .participant-dashboard-event-details span,
+body.participant-reference-dashboard .participant-dashboard-announcement p,
+body.participant-reference-dashboard .participant-dashboard-activity p { color:#b9aec9 !important; }
+body.participant-reference-dashboard .participant-dashboard-date-tile {
+  background:linear-gradient(145deg,#765ce0,#4b3d9b) !important;
+  border:1px solid rgba(214,198,255,.24) !important;
+}
+body.participant-reference-dashboard .participant-dashboard-text-link,
+body.participant-reference-dashboard .participant-dashboard-text-button,
+body.participant-reference-dashboard .participant-dashboard-view-link { color:#c7b5ff !important; }
+body.participant-reference-dashboard .participant-dashboard-announcement,
+body.participant-reference-dashboard .participant-dashboard-activity { border-color:rgba(190,166,235,.15) !important; }
+body.participant-reference-dashboard .participant-dashboard-announcement-icon,
+body.participant-reference-dashboard .participant-dashboard-activity-icon {
+  background:rgba(133,103,221,.18) !important;color:#d2c1ff !important;border-color:rgba(190,166,235,.18) !important;
+}
+body.participant-reference-dashboard .participant-dashboard-profile-actions a,
+body.participant-reference-dashboard .participant-dashboard-action-grid a,
+body.participant-reference-dashboard .participant-dashboard-action-grid button {
+  background:rgba(111,83,174,.14) !important;
+  border:1px solid rgba(190,166,235,.18) !important;
+  color:#f1eaff !important;
+}
+body.participant-reference-dashboard .participant-dashboard-action-grid small { color:#b8abc9 !important; }
+body.participant-reference-dashboard .calendar-launch-card {
+  position:fixed !important;
+  z-index:20;
+  top:82px !important;
+  right:18px !important;
+  width:252px !important;
+  min-height:245px;
+  padding:18px !important;
+  margin:0 !important;
+  color:#f5efff !important;
+}
+body.participant-reference-dashboard .calendar-launch-card h5 { color:#fff !important;font-size:1rem; }
+body.participant-reference-dashboard .calendar-launch-card p { color:#b9aec9 !important; }
+body.participant-reference-dashboard .calendar-launch-card .rounded-3 {
+  background:rgba(137,107,223,.2) !important;color:#d8c8ff !important;
+}
+body.participant-reference-dashboard .calendar-launch-button {
+  width:100%;
+  margin-top:8px;
+  background:#6e56d9 !important;
+  border-color:#8c77ef !important;
+}
+body.participant-reference-dashboard .participant-dashboard-empty { color:#b9aec9 !important; }
+body.participant-reference-dashboard .participant-dashboard-empty strong { color:#fff !important; }
+body.participant-reference-dashboard .weather-widget,
+body.participant-reference-dashboard .weather-card { max-width:100%; }
+body.participant-reference-dashboard .alert { border-radius:10px; }
+html[data-participant-theme="light"] body.participant-reference-dashboard {
+  background:#f5f2fb !important;color:#302743;
+}
+html[data-participant-theme="light"] body.participant-reference-dashboard .participant-sidebar {
+  background:linear-gradient(180deg,#fff,#f2edf9) !important;border-color:#e5dced !important;
+}
+html[data-participant-theme="light"] body.participant-reference-dashboard .participant-brand-copy strong,
+html[data-participant-theme="light"] body.participant-reference-dashboard .participant-dashboard-topline h1,
+html[data-participant-theme="light"] body.participant-reference-dashboard .participant-dashboard-utility-context span,
+html[data-participant-theme="light"] body.participant-reference-dashboard .participant-dashboard-utility-profile strong { color:#302743 !important; }
+html[data-participant-theme="light"] body.participant-reference-dashboard .participant-dashboard-stat,
+html[data-participant-theme="light"] body.participant-reference-dashboard .participant-dashboard-panel,
+html[data-participant-theme="light"] body.participant-reference-dashboard .calendar-launch-card {
+  background:#fff !important;border-color:#e7dff0 !important;box-shadow:0 8px 24px rgba(49,31,73,.06) !important;
+}
+html[data-participant-theme="light"] body.participant-reference-dashboard .participant-dashboard-stat strong,
+html[data-participant-theme="light"] body.participant-reference-dashboard .participant-dashboard-panel-heading h2,
+html[data-participant-theme="light"] body.participant-reference-dashboard .participant-dashboard-next-event h3,
+html[data-participant-theme="light"] body.participant-reference-dashboard .calendar-launch-card h5 { color:#302743 !important; }
+html[data-participant-theme="light"] body.participant-reference-dashboard .participant-dashboard-stat div span,
+html[data-participant-theme="light"] body.participant-reference-dashboard .participant-dashboard-stat div small,
+html[data-participant-theme="light"] body.participant-reference-dashboard .participant-dashboard-panel-heading p,
+html[data-participant-theme="light"] body.participant-reference-dashboard .calendar-launch-card p { color:#786b88 !important; }
+@media(max-width:1200px) {
+  body.participant-reference-dashboard .participant-dashboard-shell { margin-right:18px !important; }
+  body.participant-reference-dashboard .calendar-launch-card { position:static !important;width:auto !important;min-height:0;margin:0 0 18px !important; }
+}
+@media(max-width:820px) {
+  body.participant-reference-dashboard .participant-dashboard-shell { margin:0 !important;padding:18px 16px 32px !important; }
+  body.participant-reference-dashboard .participant-sidebar { display:none !important; }
+  body.participant-reference-dashboard .participant-mobile-topbar { display:flex !important; }
+  body.participant-reference-dashboard .participant-dashboard-stats { grid-template-columns:repeat(2,minmax(0,1fr)) !important; }
+}
+@media(max-width:520px) {
+  body.participant-reference-dashboard .participant-dashboard-topline { flex-direction:column;align-items:flex-start !important; }
+  body.participant-reference-dashboard .participant-dashboard-stats { gap:9px !important; }
+  body.participant-reference-dashboard .participant-dashboard-stat { padding:12px !important; }
+  body.participant-reference-dashboard .participant-dashboard-main-grid,
+  body.participant-reference-dashboard .participant-dashboard-lower-grid { grid-template-columns:1fr !important; }
+}
