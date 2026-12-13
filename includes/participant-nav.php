@@ -28,7 +28,6 @@ $participantNavItems = [
     // My Borrowings is intentionally omitted from the shared navigation.
 ];
 ?>
-<?php if (basename($_SERVER["PHP_SELF"] ?? "") === "dashboard.php"): ?><link rel="stylesheet" href="../css/participant-dashboard.css?v=20261213-3"><?php endif; ?>
 <aside class="participant-sidebar" aria-label="Participant sidebar">
  <div class="participant-sidebar-inner">
   <a class="participant-brand" href="dashboard.php" aria-label="Zentrix Participant Dashboard">
@@ -316,3 +315,4 @@ $participantPageDescription = $participantPageMeta[$currentParticipantPage][1] ?
     });
 })();
 </script>
+<script src="../js/participant-router.js?v=20261213-spa1"></script>

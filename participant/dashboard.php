@@ -390,7 +390,8 @@ $calendarJson = json_encode(
 <script src="https://cdn.jsdelivr.net/npm/@turf/turf@6/turf.min.js"></script>
 <link rel="stylesheet" href="../css/style.css?v=20261117-5">
 <link rel="stylesheet" href="../css/weather-widget.css?v=20261113-2">
-<link rel="stylesheet" href="../css/participant-content-refresh.css?v=20261118-premium1">
+<link rel="stylesheet" href="../css/participant-dashboard.css?v=20261213-spa1">
+<link rel="stylesheet" href="../css/participant-system.css?v=20261213-spa1">
 </head>
 <body class="bg-light participant-page zentrix-dashboard">
 

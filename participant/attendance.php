@@ -92,6 +92,7 @@ $totalRecordedRemainder = $totalRecordedMinutes % 60;
 .attendance-empty{padding:22px;color:#bba9cc;text-align:center;font-size:13px}
 @media(max-width:650px){.attendance-page{margin:24px auto;padding:0 13px}.attendance-heading{align-items:start;flex-direction:column}.attendance-summary{width:100%;text-align:left}.attendance-summary strong,.attendance-summary span{display:inline;margin-right:5px}}
 </style>
+<link rel="stylesheet" href="../css/participant-system.css?v=20261213-spa1">
 </head>
 <body class="participant-page">
 <?php include '../includes/participant-nav.php'; ?>
@@ -138,6 +139,4 @@ if (!empty($row['check_in_time']) && !empty($row['time_out'])) {
 </section>
 <?php endforeach; endif; ?>
 </main>
-<link rel="stylesheet" href="../css/participant-content-refresh.css?v=20261118-premium1">
-<link rel="stylesheet" href="../css/participant-polish.css?v=20261213-4">
 </body></html>

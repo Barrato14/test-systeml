@@ -102,6 +102,7 @@ usort($myEvents, function($a, $b) {
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
 <link rel="stylesheet" href="../css/style.css?v=20261117-5">
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="../css/participant-system.css?v=20261213-spa1">
 </head>
 <body class="bg-light participant-page">
 <?php include '../includes/participant-nav.php'; ?>
@@ -281,7 +282,5 @@ if (venueMap) venueMap.remove();
 .my-event-map-actions a:hover { background:#30203f; color:#fff; }
 @media(max-width:600px) { .my-event-map-overlay { padding:10px; } .my-event-map-body { padding:12px; } .participant-venue-map { min-height:230px; } }
 </style>
-<link rel="stylesheet" href="../css/participant-content-refresh.css?v=20261118-premium1">
-<link rel="stylesheet" href="../css/participant-polish.css?v=20261213-4">
 </body>
 </html>

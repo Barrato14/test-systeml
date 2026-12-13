@@ -1,0 +1,191 @@
+/* Zentrix participant soft-navigation pilot.
+ * Only pages with a single main region and no page-specific inline JS are routed here.
+ * Complex maps, camera, geolocation and form workflows retain normal PHP navigation
+ * until their scripts have explicit mount/unmount lifecycles.
+ */
+(function () {
+  'use strict';
+
+  var safeRoutes = new Set(['attendance.php', 'my-borrowings.php']);
+  var activeRouteStyles = [];
+  var systemStylesheet = '../css/participant-system.css';
+
+  function routeName(url) {
+    return url.pathname.split('/').pop() || '';
+  }
+
+  function isSafeUrl(url) {
+    return url.origin === window.location.origin &&
+      url.pathname.indexOf('/participant/') !== -1 &&
+      safeRoutes.has(routeName(url));
+  }
+
+  function currentPageIsSafe() {
+    return safeRoutes.has(routeName(new URL(window.location.href)));
+  }
+
+  function updateActiveNavigation(url) {
+    var links = document.querySelectorAll('.participant-sidebar-nav a, .participant-mobile-menu-panel a');
+    links.forEach(function (link) {
+      var linkUrl;
+      try { linkUrl = new URL(link.href, window.location.href); } catch (error) { return; }
+      var active = linkUrl.pathname === url.pathname;
+      link.classList.toggle('is-active', active);
+      if (active) link.setAttribute('aria-current', 'page');
+      else link.removeAttribute('aria-current');
+    });
+  }
+
+  function updatePageBanner(doc) {
+    var current = document.querySelector('.participant-page-topbar');
+    var incoming = doc.querySelector('.participant-page-topbar');
+    if (current && incoming) {
+      current.innerHTML = incoming.innerHTML;
+    }
+  }
+
+  function addPageStyles(doc, baseUrl) {
+    activeRouteStyles.forEach(function (node) { node.remove(); });
+    activeRouteStyles = [];
+
+    var systemLink = Array.from(document.querySelectorAll('link[rel="stylesheet"]')).find(function (link) {
+      return link.getAttribute('href') && link.getAttribute('href').indexOf(systemStylesheet) !== -1;
+    });
+
+    doc.head.querySelectorAll('link[rel="stylesheet"]').forEach(function (incoming) {
+      var absolute = new URL(incoming.getAttribute('href'), baseUrl.href).href;
+      var exists = Array.from(document.querySelectorAll('link[rel="stylesheet"]')).some(function (link) {
+        return link.href === absolute;
+      });
+      if (!exists) {
+        var copy = document.createElement('link');
+        copy.rel = 'stylesheet';
+        copy.href = absolute;
+        copy.dataset.zentrixRouteStyle = 'true';
+        if (systemLink) document.head.insertBefore(copy, systemLink);
+        else document.head.appendChild(copy);
+        activeRouteStyles.push(copy);
+      }
+    });
+
+    doc.head.querySelectorAll('style').forEach(function (incoming) {
+      var copy = document.createElement('style');
+      copy.dataset.zentrixRouteStyle = 'true';
+      copy.textContent = incoming.textContent;
+      if (systemLink) document.head.insertBefore(copy, systemLink);
+      else document.head.appendChild(copy);
+      activeRouteStyles.push(copy);
+    });
+  }
+
+  function showProgress() {
+    var progress = document.querySelector('.participant-router-progress');
+    if (progress) progress.classList.add('is-active');
+  }
+
+  function hideProgress() {
+    var progress = document.querySelector('.participant-router-progress');
+    if (progress) progress.classList.remove('is-active');
+  }
+
+  async function navigate(url, options) {
+    options = options || {};
+    if (!isSafeUrl(url) || !currentPageIsSafe()) {
+      window.location.assign(url.href);
+      return;
+    }
+
+    var currentMain = document.querySelector('body.participant-page main');
+    if (!currentMain) {
+      window.location.assign(url.href);
+      return;
+    }
+
+    currentMain.setAttribute('aria-busy', 'true');
+    showProgress();
+
+    try {
+      var response = await fetch(url.href, {
+        method: 'GET',
+        credentials: 'same-origin',
+        cache: 'no-store',
+        headers: {
+          'Accept': 'text/html',
+          'X-Requested-With': 'XMLHttpRequest'
+        }
+      });
+
+      if (response.redirected) {
+        window.location.assign(response.url);
+        return;
+      }
+      if (!response.ok) throw new Error('Page request failed (' + response.status + ').');
+
+      var html = await response.text();
+      var doc = new DOMParser().parseFromString(html, 'text/html');
+      var nextUrl = new URL(response.url, window.location.href);
+      var nextMain = doc.querySelector('body.participant-page main');
+
+      if (!isSafeUrl(nextUrl) || !nextMain || doc.querySelector('body:not(.participant-page)')) {
+        window.location.assign(url.href);
+        return;
+      }
+
+      addPageStyles(doc, nextUrl);
+      updatePageBanner(doc);
+      document.title = doc.title || 'Zentrix Participant Portal';
+      document.body.className = doc.body.className;
+
+      nextMain.setAttribute('data-zentrix-view', '');
+      nextMain.setAttribute('aria-busy', 'false');
+      currentMain.replaceWith(nextMain);
+
+      if (options.push !== false) {
+        window.history.pushState({ zentrixParticipant: true }, '', url.href);
+      }
+      updateActiveNavigation(url);
+      window.scrollTo(0, 0);
+      document.dispatchEvent(new CustomEvent('zentrix:pagechange', {
+        detail: { url: url.href, page: routeName(url) }
+      }));
+    } catch (error) {
+      console.error('[Zentrix router]', error);
+      window.location.assign(url.href);
+    } finally {
+      hideProgress();
+      var activeMain = document.querySelector('body.participant-page main');
+      if (activeMain) activeMain.removeAttribute('aria-busy');
+    }
+  }
+
+  document.addEventListener('click', function (event) {
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    var link = event.target.closest('a[href]');
+    if (!link || link.target === '_blank' || link.hasAttribute('download')) return;
+
+    var url;
+    try { url = new URL(link.href, window.location.href); } catch (error) { return; }
+    if (!isSafeUrl(url) || !currentPageIsSafe()) return;
+    if (url.pathname === window.location.pathname && url.search === window.location.search) return;
+
+    event.preventDefault();
+    navigate(url);
+  });
+
+  window.addEventListener('popstate', function () {
+    var url = new URL(window.location.href);
+    if (isSafeUrl(url) && currentPageIsSafe()) navigate(url, { push: false });
+    else window.location.reload();
+  });
+
+  var progress = document.createElement('div');
+  progress.className = 'participant-router-progress';
+  progress.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(progress);
+
+  document.addEventListener('DOMContentLoaded', function () {
+    document.querySelectorAll('body.participant-page main').forEach(function (main) {
+      main.setAttribute('data-zentrix-view', '');
+    });
+  });
+})();
