@@ -3,6 +3,7 @@
 // It updates the stored password hash and clears the token so the link cannot be reused.
 require_once 'config/database.php';
 require_once 'includes/auth.php';
+require_once 'includes/rate-limit.php';
 
 // Read the token from the email link (GET) or the submitted password form (POST).
 $token = trim($_GET['token'] ?? $_POST['token'] ?? '');
@@ -39,10 +40,20 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && !verifyCsrfToken($_POST['csrf_token
 }
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $resetAllowed = zentrixRateLimitPair(
+        'password_reset_submit',
+        $tokenHash !== '' ? $tokenHash : 'missing-token',
+        zentrixClientNetworkIdentifier(),
+        10,
+        30,
+        900
+    );
     $password = $_POST['password'] ?? '';
     $confirmPassword = $_POST['confirm_password'] ?? '';
 
-    if (!$profile) {
+    if (!$resetAllowed) {
+        $error = 'Too many password reset attempts. Please wait 15 minutes and try again.';
+    } elseif (!$profile) {
         $error = 'This password reset link is invalid, expired, or has already been used. Please request a new one.';
     } elseif (strlen($password) < 8) {
         $error = 'Your new password must be at least 8 characters long.';
@@ -75,6 +86,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
     }
 }
+header('Cache-Control: no-store, no-cache, must-revalidate, max-age=0');
+header('Pragma: no-cache');
+header('Referrer-Policy: no-referrer');
 ?>
 <!-- The page displays either the reset form, an error, or a success message. -->
 <!DOCTYPE html>
@@ -89,6 +103,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <script src="https://unpkg.com/@phosphor-icons/web"></script>
     <link rel="stylesheet" href="css/style.css?v=20261118-auth-premium">
     <meta name="theme-color" content="#101014">
+    <meta name="referrer" content="no-referrer">
 </head>
 <body class="auth-reset-page">
 <main class="auth-layout">
