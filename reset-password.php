@@ -45,7 +45,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $tokenHash !== '' ? $tokenHash : 'missing-token',
         zentrixClientNetworkIdentifier(),
         10,
-        30,
+        300,
         900
     );
     $password = $_POST['password'] ?? '';
