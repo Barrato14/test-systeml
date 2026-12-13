@@ -80,6 +80,7 @@ $faceRegistrationRequired = empty($faceProfileCheck['data']);
         @media (max-width: 360px) { .scanner-container { margin: 12px auto; padding: 13px; } .scanner-container h3 { font-size: 1.15rem; } .scanner-container .alert { overflow-wrap: anywhere; } }
     </style>
 <link rel="stylesheet" href="../css/style.css?v=20261117-5">
+<link rel="stylesheet" href="../css/participant-system.css?v=20261213-spa1">
 </head>
 <body class="participant-page">
 <?php include '../includes/participant-nav.php'; ?>
@@ -232,7 +233,5 @@ finally{isBusy=false;updateStep();}
 window.addEventListener('beforeunload',()=>{if(cameraStream)cameraStream.getTracks().forEach(t=>t.stop());});startCamera();
 </script>
 <?php endif; ?>
-<link rel="stylesheet" href="../css/participant-content-refresh.css?v=20261118-premium1">
-<link rel="stylesheet" href="../css/participant-polish.css?v=20261213-4">
 </body>
 </html>
