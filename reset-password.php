@@ -28,8 +28,21 @@ function findValidResetToken($tokenHash) {
     return (($result['code'] ?? 500) < 300 && is_array($rows) && !empty($rows[0])) ? $rows[0] : null;
 }
 
+// Apply the reset-submission throttle before querying the token/profile table.
+$resetAllowed = true;
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $resetAllowed = zentrixRateLimitPair(
+        'password_reset_submit',
+        $tokenHash !== '' ? $tokenHash : 'missing-token',
+        zentrixClientNetworkIdentifier(),
+        10,
+        300,
+        900
+    );
+}
+
 // Check the token before displaying the new-password form.
-$profile = findValidResetToken($tokenHash);
+$profile = $resetAllowed ? findValidResetToken($tokenHash) : null;
 
 // Validate the new password only after the user submits the reset form.
 $csrfToken = csrfToken('reset_password_csrf');
@@ -40,14 +53,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && !verifyCsrfToken($_POST['csrf_token
 }
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $resetAllowed = zentrixRateLimitPair(
-        'password_reset_submit',
-        $tokenHash !== '' ? $tokenHash : 'missing-token',
-        zentrixClientNetworkIdentifier(),
-        10,
-        300,
-        900
-    );
     $password = $_POST['password'] ?? '';
     $confirmPassword = $_POST['confirm_password'] ?? '';
 
