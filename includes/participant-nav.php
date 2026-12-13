@@ -1,4 +1,5 @@
 <?php
+$participantNotificationCsrf = function_exists('csrfToken') ? csrfToken('participant_notification_csrf') : '';
 if (!isset($notifications) && function_exists('supabaseRequest') && !empty($_SESSION['user_id'])) {
     $participantNavNotificationsResponse = supabaseRequest(
         'notifications?participant_id=eq.' . rawurlencode((string)$_SESSION['user_id']) . '&select=id,is_read&order=created_at.desc',
@@ -89,6 +90,7 @@ $participantNavItems = [
 </div>
 <script>
 (function(){
+ const notificationCsrfToken=<?= json_encode($participantNotificationCsrf) ?>;
  const overlay=document.getElementById('participantNotificationsOverlay');
  const list=document.getElementById('participantNotificationsList');
  if(!overlay||!list)return;
@@ -143,6 +145,7 @@ $participantNavItems = [
  async function performNotificationAction(action,notificationId){
   const body=new URLSearchParams({action:action});
   if(notificationId)body.set('notification_id',notificationId);
+  body.set('csrf_token',notificationCsrfToken);
   const response=await fetch('notification-action.php',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded','Accept':'application/json'},body:body});
   const payload=await response.json();
   if(!response.ok||!payload.success)throw new Error(payload.message||'Unable to update notifications.');
