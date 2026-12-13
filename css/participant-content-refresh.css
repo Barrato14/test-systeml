@@ -73,12 +73,6 @@ body.participant-page main a{color:var(--p-accent)}
 body.participant-page main a:hover{color:var(--p-accent-strong)}
 body.participant-page main button:focus-visible,body.participant-page main a:focus-visible{outline:3px solid color-mix(in srgb,var(--p-accent) 55%,transparent);outline-offset:2px}
 
-/* Dashboard: hierarchy, cards, progress{
- padding:30px 32px!important;border:1px solid var(--p-border)!important;border-radius:22px!important;
- background:linear-gradient(115deg,#21172f 0%,#171020 68%,#21172f 100%)!important;
- box-shadow:0 16px 40px rgba(0,0,0,.18);
-}
-
 /* Events: existing event cards and registration forms, no action changes. */
 body.participant-page .browse-events-main{width:min(1240px,calc(100% - 56px));padding:42px 0 64px}
 body.participant-page .portal-page-heading{margin-bottom:25px}
@@ -203,6 +197,9 @@ body.participant-page .participant-notifications-error{color:var(--p-muted)}
 html[data-participant-theme="light"] body.participant-page{background:var(--p-bg)!important;color:var(--p-text)!important}
 html[data-participant-theme="light"] body.participant-page main .card,
 html[data-participant-theme="light"] body.participant-page main .modal-content,
+html[data-participant-theme="light"] body.participant-page .participant-dashboard-stat,
+html[data-participant-theme="light"] body.participant-page .participant-dashboard-panel,
+html[data-participant-theme="light"] body.participant-page .calendar-launch-card,
 html[data-participant-theme="light"] body.participant-page .browse-event-card,
 html[data-participant-theme="light"] body.participant-page .my-event-card,
 html[data-participant-theme="light"] body.participant-page .borrowing-card,
@@ -290,6 +287,9 @@ html[data-participant-theme="dark"] body.participant-page{
 }
 html[data-participant-theme="dark"] body.participant-page main .card,
 html[data-participant-theme="dark"] body.participant-page main .modal-content,
+html[data-participant-theme="dark"] body.participant-page .participant-dashboard-stat,
+html[data-participant-theme="dark"] body.participant-page .participant-dashboard-panel,
+html[data-participant-theme="dark"] body.participant-page .calendar-launch-card,
 html[data-participant-theme="dark"] body.participant-page .browse-event-card,
 html[data-participant-theme="dark"] body.participant-page .my-event-card,
 html[data-participant-theme="dark"] body.participant-page .borrowing-card,
@@ -350,9 +350,11 @@ html[data-participant-theme="light"] body.participant-page .participant-sidebar-
  background:#f0effb!important;border-color:#e1def7!important;color:#39345f!important;
 }
 body.participant-page main .card,body.participant-page main article,
+body.participant-page .participant-dashboard-stat,body.participant-page .participant-dashboard-panel,
 body.participant-page .browse-event-card,body.participant-page .my-event-card,
 body.participant-page .borrowing-card,body.participant-page .attendance-event,
-body.participant-page .face-registration-card,body.participant-page .scanner-container{
+body.participant-page .face-registration-card,body.participant-page .scanner-container,
+body.participant-page .calendar-launch-card{
  border:1px solid var(--p-border)!important;border-radius:15px!important;
  background:var(--p-surface)!important;box-shadow:0 8px 24px rgba(0,0,0,.10)!important;
 }
