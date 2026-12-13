@@ -94,7 +94,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             if ($isPendingGoogleSignup) {
                 // Only create the authenticated Zentrix session after the
                 // first-time Google user has successfully saved their profile.
-                session_regenerate_id(true);
+                zentrixEstablishAuthenticatedSession(false);
                 $_SESSION['user_id'] = $profileId;
                 $_SESSION['user_email'] = $email;
                 $_SESSION['user_role'] = 'Participant';
