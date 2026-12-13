@@ -28,7 +28,6 @@ $participantNavItems = [
     // My Borrowings is intentionally omitted from the shared navigation.
 ];
 ?>
-<link rel="stylesheet" href="../css/participant-polish.css?v=20261213-4">
 <?php if (basename($_SERVER["PHP_SELF"] ?? "") === "dashboard.php"): ?><link rel="stylesheet" href="../css/participant-dashboard.css?v=20261213-3"><?php endif; ?>
 <aside class="participant-sidebar" aria-label="Participant sidebar">
  <div class="participant-sidebar-inner">
