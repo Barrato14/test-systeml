@@ -93,3 +93,15 @@ body.auth-login-page,body.auth-register-page{min-height:100vh;background:var(--z
 @media(max-width:680px){.auth-layout{display:block;min-height:100vh}.auth-showcase{display:none}.auth-form-wrapper{min-height:100vh;padding:1.2rem 1.1rem 1.1rem;background:var(--za-bg)}.auth-form-wrapper .mobile-logo{display:flex;width:100%;max-width:480px;margin:0 auto 1.25rem;font:800 1.25rem 'Manrope',sans-serif}.auth-mobile-visual{display:flex;position:relative;align-items:flex-end;width:100%;max-width:480px;min-height:142px;margin:0 auto 1.65rem;padding:1rem;overflow:hidden;border:1px solid rgba(196,181,253,.2);border-radius:13px;background:linear-gradient(180deg,rgba(6,10,22,.08),rgba(6,10,22,.72)),url('https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=1000&q=82') center 48%/cover no-repeat}.auth-mobile-visual-label{display:inline-flex;align-items:center;gap:.45rem;color:#fff;font-size:.62rem;font-weight:800;letter-spacing:.13em;text-shadow:0 2px 10px rgba(0,0,0,.45)}.auth-mobile-visual-label i{color:#d6c8ff;font-size:1rem}.auth-form-container,.auth-register-container{max-width:480px}.auth-form-wrapper .form-header{margin-bottom:1.4rem}.auth-form-wrapper .form-header h2{font-size:1.8rem}.auth-form-wrapper .auth-footer{max-width:480px;flex-direction:column;gap:.8rem;margin-top:2rem;padding-top:1rem;text-align:center}.auth-form-wrapper .footer-links{justify-content:center;flex-wrap:wrap}.auth-register-page .auth-register-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.auth-register-page .auth-register-grid .auth-register-full{grid-column:1/-1}}
 @media(max-width:420px){.auth-register-page .auth-register-grid{grid-template-columns:1fr}.auth-register-page .auth-register-grid .auth-register-full{grid-column:auto}.auth-form-wrapper .form-options{align-items:flex-start;gap:.8rem}.auth-legal-dialog{padding:10px!important}.auth-legal-header{padding:19px 18px 15px}.auth-legal-content{padding:18px;font-size:.84rem}.auth-legal-footer{padding:12px 18px}}
 @media(prefers-reduced-motion:reduce){.auth-showcase-slide{animation:none!important}.auth-showcase-slide-one{opacity:1}}
+
+/* Matching standalone legal pages retain the existing policy text and links. */
+body.auth-legal-body{background:#0b1020!important;color:#e8ecf5}
+.auth-legal-page{background:#0b1020!important}
+.auth-legal-page-inner{border:1px solid rgba(196,181,253,.18)!important;border-radius:16px!important;background:#111a2a!important;box-shadow:0 30px 90px rgba(0,0,0,.38)!important}
+.auth-legal-page .brand-logo{color:#f5f6fb!important}
+.auth-legal-page .brand-logo i{color:#b9a5ff!important}
+.auth-legal-page h1,.auth-legal-page h2,.auth-legal-page h3{color:#f5f6fb!important}
+.auth-legal-page p,.auth-legal-page li{color:#b9c3d5!important}
+.auth-legal-page .auth-legal-updated{color:#9ba8bd!important}
+.auth-legal-page .legal-back{color:#c4b5fd!important}
+.auth-legal-page .legal-back:hover{color:#fff!important}
