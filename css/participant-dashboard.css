@@ -149,3 +149,49 @@ body.participant-page.zentrix-dashboard .calendar-legend i{width:9px;height:9px;
 @media(max-width:640px){body.participant-page.zentrix-dashboard .zpx-stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}body.participant-page.zentrix-dashboard .zpx-feature-grid{grid-template-columns:1fr}body.participant-page.zentrix-dashboard .zpx-activity-grid{grid-template-columns:1fr}body.participant-page.zentrix-dashboard .zpx-quick-links{grid-template-columns:repeat(2,minmax(0,1fr))}body.participant-page.zentrix-dashboard .zpx-right-rail{grid-template-columns:1fr}body.participant-page.zentrix-dashboard .zpx-top-actions{gap:6px}body.participant-page.zentrix-dashboard .zpx-profile-chip>span:last-of-type{display:none}}
 @media(max-width:420px){body.participant-page.zentrix-dashboard .zpx-section-heading{align-items:flex-start;flex-direction:column}body.participant-page.zentrix-dashboard .zpx-stat-card{padding:11px}body.participant-page.zentrix-dashboard .zpx-stat-card>strong{font-size:19px}body.participant-page.zentrix-dashboard .zpx-weather-strip .emis-weather-scene{display:none}}
 @media(prefers-reduced-motion:reduce){body.participant-page.zentrix-dashboard *,body.participant-page.zentrix-dashboard *::before,body.participant-page.zentrix-dashboard *::after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}}
+
+
+body.participant-page.zentrix-dashboard .zpx-icon-button[data-theme-toggle] span{display:none}
+html[data-participant-theme="light"] body.participant-page.zentrix-dashboard{
+ --zpx-bg:#f5f2fa;--zpx-panel:#fff;--zpx-panel-2:#f6f2fb;--zpx-border:#e5ddec;--zpx-text:#30283d;--zpx-muted:#756b82;--zpx-violet:#7656b8;--zpx-blue:#4e7fdc;
+ background:#f4f1f8!important;color:var(--zpx-text)!important
+}
+html[data-participant-theme="light"] body.participant-page.zentrix-dashboard .zpx-topbar{background:rgba(255,255,255,.94)}
+html[data-participant-theme="light"] body.participant-page.zentrix-dashboard .zpx-welcome strong,
+html[data-participant-theme="light"] body.participant-page.zentrix-dashboard .zpx-section-heading h1,
+html[data-participant-theme="light"] body.participant-page.zentrix-dashboard .zpx-section-heading h2,
+html[data-participant-theme="light"] body.participant-page.zentrix-dashboard .zpx-panel-heading h2,
+html[data-participant-theme="light"] body.participant-page.zentrix-dashboard .zpx-calendar-heading h2,
+html[data-participant-theme="light"] body.participant-page.zentrix-dashboard .zpx-today-heading h2,
+html[data-participant-theme="light"] body.participant-page.zentrix-dashboard .zpx-stat-card>strong,
+html[data-participant-theme="light"] body.participant-page.zentrix-dashboard .zpx-news-item strong,
+html[data-participant-theme="light"] body.participant-page.zentrix-dashboard .zpx-event-copy strong,
+html[data-participant-theme="light"] body.participant-page.zentrix-dashboard .zpx-activity-card>strong,
+html[data-participant-theme="light"] body.participant-page.zentrix-dashboard .zpx-today-event strong,
+html[data-participant-theme="light"] body.participant-page.zentrix-dashboard .zpx-profile-panel strong{color:#30283d!important}
+html[data-participant-theme="light"] body.participant-page.zentrix-dashboard .zpx-stat-card,
+html[data-participant-theme="light"] body.participant-page.zentrix-dashboard .zpx-panel,
+html[data-participant-theme="light"] body.participant-page.zentrix-dashboard .zpx-activity-card{background:#fff!important;border-color:#e5ddec!important;box-shadow:0 8px 24px rgba(49,34,68,.06)}
+html[data-participant-theme="light"] body.participant-page.zentrix-dashboard .zpx-stat-heading,
+html[data-participant-theme="light"] body.participant-page.zentrix-dashboard .zpx-stat-foot,
+html[data-participant-theme="light"] body.participant-page.zentrix-dashboard .zpx-news-item p,
+html[data-participant-theme="light"] body.participant-page.zentrix-dashboard .zpx-news-item time,
+html[data-participant-theme="light"] body.participant-page.zentrix-dashboard .zpx-event-copy small,
+html[data-participant-theme="light"] body.participant-page.zentrix-dashboard .zpx-activity-card p,
+html[data-participant-theme="light"] body.participant-page.zentrix-dashboard .zpx-activity-card>small,
+html[data-participant-theme="light"] body.participant-page.zentrix-dashboard .zpx-today-event small,
+html[data-participant-theme="light"] body.participant-page.zentrix-dashboard .zpx-profile-panel p{color:#786e88!important}
+html[data-participant-theme="light"] body.participant-page.zentrix-dashboard .zpx-day{color:#514760}
+html[data-participant-theme="light"] body.participant-page.zentrix-dashboard .zpx-day.is-today{color:#fff}
+html[data-participant-theme="light"] body.participant-page.zentrix-dashboard .zpx-event-row,
+html[data-participant-theme="light"] body.participant-page.zentrix-dashboard .zpx-quick-links a,
+html[data-participant-theme="light"] body.participant-page.zentrix-dashboard .zpx-calendar-open{background:#f8f5fc;color:#443954;border-color:#e5ddec}
+html[data-participant-theme="light"] body.participant-page.zentrix-dashboard .zpx-profile-chip{color:#30283d}
+html[data-participant-theme="light"] body.participant-page.zentrix-dashboard .zpx-icon-button{background:#fff;color:#65528c;border-color:#e5ddec}
+html[data-participant-theme="light"] body.participant-page.zentrix-dashboard .participant-sidebar{background:linear-gradient(180deg,#fff,#f4eff9)!important;border-color:#e5ddec!important}
+html[data-participant-theme="light"] body.participant-page.zentrix-dashboard .participant-sidebar-link{color:#625672!important}
+html[data-participant-theme="light"] body.participant-page.zentrix-dashboard .participant-sidebar-link>i{color:#8068ad!important}
+html[data-participant-theme="light"] body.participant-page.zentrix-dashboard .participant-sidebar-profile{color:#625672!important}
+html[data-participant-theme="light"] body.participant-page.zentrix-dashboard .participant-sidebar-link:hover,
+html[data-participant-theme="light"] body.participant-page.zentrix-dashboard .participant-sidebar-link.is-active{color:#fff!important}
+html[data-participant-theme="light"] body.participant-page.zentrix-dashboard .participant-sidebar-link.is-active>i{color:#fff!important}
