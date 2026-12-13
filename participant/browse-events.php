@@ -9,6 +9,7 @@ if (!isset($_SESSION['user_id']) || strtolower($_SESSION['user_role']) !== 'part
 }
 
 $participantId = $_SESSION['user_id'];
+$csrfToken = csrfToken('participant_browse_events_csrf');
 $successMsg = '';
 $errorMsg = '';
 
@@ -44,6 +45,10 @@ function eventHasEnded($event, $timezone) {
 
 // Handle Registration Action
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['event_id'])) {
+    if (!verifyCsrfToken($_POST['csrf_token'] ?? null, 'participant_browse_events_csrf')) {
+        http_response_code(403);
+        exit('Invalid security token. Refresh the page and try again.');
+    }
     $eventId = trim((string)$_POST['event_id']);
 
     if ($eventId === '') {
@@ -203,6 +208,7 @@ foreach ($allEvents as $event) {
                                 </div>
                             <?php else: ?>
                                 <form method="POST" class="browse-register-form">
+                                    <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($csrfToken, ENT_QUOTES, 'UTF-8') ?>">
                                     <input type="hidden" name="event_id" value="<?= htmlspecialchars($eventIdForCard, ENT_QUOTES, 'UTF-8') ?>">
                                     <button type="submit" class="browse-register-button"><span>Register for event</span><i class="bi bi-arrow-up-right"></i></button>
                                 </form>
