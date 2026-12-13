@@ -1320,3 +1320,21 @@ body.participant-page .scanner-container{
   background:linear-gradient(148deg,rgba(39,29,63,.97),rgba(20,16,31,.99))!important;
   border-color:rgba(190,174,238,.16)!important;
 }
+
+
+/* Center the icon rail precisely; restore normal alignment on expansion. */
+body.participant-page .participant-sidebar .participant-brand{padding-left:14px!important}
+body.participant-page .participant-sidebar-link{padding-left:25px!important;padding-right:12px!important}
+body.participant-page .participant-sidebar-profile{padding-left:25px!important;padding-right:12px!important}
+body.participant-page .participant-sidebar:hover .participant-brand,
+body.participant-page .participant-sidebar:focus-within .participant-brand{padding-left:4px!important}
+body.participant-page .participant-sidebar:hover .participant-sidebar-link,
+body.participant-page .participant-sidebar:focus-within .participant-sidebar-link{padding-left:12px!important}
+body.participant-page .participant-sidebar:hover .participant-sidebar-profile,
+body.participant-page .participant-sidebar:focus-within .participant-sidebar-profile{padding-left:12px!important}
+body.participant-page.zentrix-dashboard .participant-sidebar .participant-brand{padding-left:14px!important}
+body.participant-page.zentrix-dashboard .participant-sidebar-link{padding-left:25px!important}
+body.participant-page.zentrix-dashboard .participant-sidebar:hover .participant-brand,
+body.participant-page.zentrix-dashboard .participant-sidebar:focus-within .participant-brand{padding-left:4px!important}
+body.participant-page.zentrix-dashboard .participant-sidebar:hover .participant-sidebar-link,
+body.participant-page.zentrix-dashboard .participant-sidebar:focus-within .participant-sidebar-link{padding-left:12px!important}
