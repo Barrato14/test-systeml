@@ -52,6 +52,7 @@ function zentrixEstablishAuthenticatedSession($rememberMe = false) {
     $_SESSION['auth_started_at'] = $now;
     $_SESSION['last_activity_at'] = $now;
     $_SESSION['remember_me'] = (bool)$rememberMe;
+    unset($_SESSION['account_validated_at']);
 
     $isSecure = (
         (!empty($_SERVER['HTTPS']) && strtolower((string)$_SERVER['HTTPS']) !== 'off')
