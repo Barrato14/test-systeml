@@ -356,3 +356,134 @@ html[data-participant-theme="light"] body.participant-page .my-event-map-header 
 @media(prefers-reduced-motion:reduce){
  body.participant-page *,body.participant-page *::before,body.participant-page *::after{scroll-behavior:auto!important;transition:none!important}
 }
+
+
+/* Match the dashboard's violet radial atmosphere and layered panel gradients. */
+body.participant-page{
+ --zp-bg:#09070f;--zp-surface:#17132a;--zp-surface-2:#211b3b;--zp-surface-3:#2b2146;
+ --zp-line:rgba(190,174,238,.18);--zp-line-strong:rgba(190,174,238,.27);
+ --zp-ink:#f6f2ff;--zp-muted:#b5abc8;--zp-faint:#958aa9;
+ --zp-violet:#9b7ce8;--zp-violet-strong:#795fc4;--zp-violet-soft:rgba(155,124,232,.15);
+ padding-left:72px!important;
+ background:radial-gradient(ellipse at 48% 20%,#24154a 0%,#120d25 42%,#09070f 82%)!important;
+ background-color:#09070f!important;
+}
+body.participant-page main .card,body.participant-page main article,
+body.participant-page main .modal-content,body.participant-page main .list-group-item,
+body.participant-page .browse-events-summary,body.participant-page .browse-event-card,
+body.participant-page .my-event-card,body.participant-page .borrowing-card,
+body.participant-page .attendance-event,body.participant-page .attendance-summary,
+body.participant-page .attendance-guide,body.participant-page .face-registration-card,
+body.participant-page .scanner-container,body.participant-page .equipment-card{
+ background:linear-gradient(145deg,rgba(49,39,79,.96),rgba(30,25,53,.98))!important;
+ border-color:var(--zp-line)!important;
+}
+body.participant-page main .card-header,body.participant-page main .card-footer,
+body.participant-page main .modal-header,body.participant-page main .modal-footer{
+ background:linear-gradient(145deg,#292044,#1c172e)!important;border-color:var(--zp-line)!important;
+}
+body.participant-page .participant-page-topbar{
+ background:rgba(9,7,15,.78)!important;border-color:var(--zp-line)!important;
+}
+body.participant-page .participant-sidebar{
+ position:fixed!important;inset:0 auto 0 0!important;z-index:1040!important;
+ width:72px!important;min-width:72px!important;max-width:258px!important;
+ overflow:hidden!important;transition:width .22s ease!important;
+ background:linear-gradient(180deg,#11101d 0%,#21152f 55%,#2b1735 100%)!important;
+ border-right:1px solid var(--zp-line)!important;
+ box-shadow:8px 0 28px rgba(0,0,0,.2)!important;
+}
+body.participant-page .participant-sidebar:hover,
+body.participant-page .participant-sidebar:focus-within{
+ width:258px!important;
+}
+body.participant-page .participant-sidebar-inner{
+ width:258px!important;min-width:258px!important;height:100%!important;
+ display:flex!important;flex-direction:column!important;padding:22px 13px 18px!important;
+}
+body.participant-page .participant-sidebar .participant-brand{
+ min-height:48px!important;padding:2px 5px!important;margin:0 0 37px!important;
+ gap:12px!important;overflow:hidden!important;
+}
+body.participant-page .participant-brand-mark{flex:0 0 44px!important}
+body.participant-page .participant-brand-copy{
+ display:block!important;min-width:0!important;white-space:nowrap!important;
+ opacity:0!important;transition:opacity .16s ease!important;
+}
+body.participant-page .participant-sidebar:hover .participant-brand-copy,
+body.participant-page .participant-sidebar:focus-within .participant-brand-copy{opacity:1!important}
+body.participant-page .participant-sidebar-caption{
+ display:block!important;margin:0 0 12px 12px!important;color:#9d91b4!important;
+ font-size:9px!important;font-weight:800!important;letter-spacing:.16em!important;
+ white-space:nowrap!important;opacity:0!important;transition:opacity .16s ease!important;
+}
+body.participant-page .participant-sidebar:hover .participant-sidebar-caption,
+body.participant-page .participant-sidebar:focus-within .participant-sidebar-caption{opacity:1!important}
+body.participant-page .participant-sidebar-nav{display:flex!important;flex-direction:column!important;gap:7px!important}
+body.participant-page .participant-sidebar-link{
+ position:relative!important;min-height:46px!important;display:flex!important;align-items:center!important;
+ gap:15px!important;padding:0 12px!important;border:1px solid transparent!important;border-radius:11px!important;
+ background:transparent!important;color:#e1d8ef!important;font-size:13px!important;font-weight:650!important;
+ white-space:nowrap!important;cursor:pointer!important;
+}
+body.participant-page .participant-sidebar-link>i{
+ width:22px!important;flex:0 0 22px!important;text-align:center!important;
+ color:#c6b7e5!important;font-size:18px!important;
+}
+body.participant-page .participant-sidebar-link>span:not(.participant-notification-count){
+ opacity:0!important;transition:opacity .16s ease!important;
+}
+body.participant-page .participant-sidebar:hover .participant-sidebar-link>span:not(.participant-notification-count),
+body.participant-page .participant-sidebar:focus-within .participant-sidebar-link>span:not(.participant-notification-count){opacity:1!important}
+body.participant-page .participant-sidebar-link:hover,
+body.participant-page .participant-sidebar-link.is-active{
+ background:#4f83e8!important;border-color:#6b9af2!important;color:#fff!important;box-shadow:none!important;
+}
+body.participant-page .participant-sidebar-link:hover>i,
+body.participant-page .participant-sidebar-link.is-active>i{color:#fff!important}
+body.participant-page .participant-sidebar-bottom{
+ display:flex!important;flex-direction:column!important;gap:7px!important;margin-top:auto!important;
+ padding-top:16px!important;border-top:1px solid var(--zp-line)!important;
+}
+body.participant-page .participant-sidebar-profile{
+ min-height:44px!important;display:flex!important;align-items:center!important;gap:14px!important;
+ padding:0 12px!important;color:#ddd2ed!important;font-size:12px!important;white-space:nowrap!important;overflow:hidden!important;
+}
+body.participant-page .participant-sidebar-profile>i{
+ width:22px!important;flex:0 0 22px!important;text-align:center!important;color:#c4b5fd!important;font-size:18px!important;
+}
+body.participant-page .participant-sidebar-profile>span{
+ opacity:0!important;transition:opacity .16s ease!important;
+}
+body.participant-page .participant-sidebar:hover .participant-sidebar-profile>span,
+body.participant-page .participant-sidebar:focus-within .participant-sidebar-profile>span{opacity:1!important}
+body.participant-page .participant-sidebar .participant-settings-panel{
+ position:fixed!important;left:84px!important;right:auto!important;bottom:18px!important;top:auto!important;
+}
+body.participant-page .participant-sidebar-notifications .participant-notification-count{
+ position:absolute!important;top:4px!important;left:27px!important;right:auto!important;
+}
+@media(max-width:900px){
+ body.participant-page{padding-left:0!important}
+ body.participant-page .participant-sidebar{display:none!important}
+}
+html[data-participant-theme="light"] body.participant-page{
+ background:radial-gradient(ellipse at 48% 20%,#eee7fa 0%,#f7f3fb 45%,#f4f1f8 82%)!important;
+}
+html[data-participant-theme="light"] body.participant-page .participant-sidebar{
+ background:linear-gradient(180deg,#fff 0%,#f6f0fb 55%,#eee6f6 100%)!important;
+ border-color:#e5ddec!important;
+}
+html[data-participant-theme="light"] body.participant-page main .card,
+html[data-participant-theme="light"] body.participant-page main article,
+html[data-participant-theme="light"] body.participant-page .browse-event-card,
+html[data-participant-theme="light"] body.participant-page .my-event-card,
+html[data-participant-theme="light"] body.participant-page .borrowing-card,
+html[data-participant-theme="light"] body.participant-page .attendance-event,
+html[data-participant-theme="light"] body.participant-page .attendance-summary,
+html[data-participant-theme="light"] body.participant-page .attendance-guide,
+html[data-participant-theme="light"] body.participant-page .face-registration-card,
+html[data-participant-theme="light"] body.participant-page .scanner-container,
+html[data-participant-theme="light"] body.participant-page .equipment-card{
+ background:linear-gradient(145deg,#fff,#f7f3fb)!important;
+}
