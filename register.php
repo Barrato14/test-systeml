@@ -105,16 +105,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 </head>
 <body class="auth-register-page">
 <main class="auth-layout">
-<section class="auth-showcase">
-<div class="showcase-content">
-<div class="brand-logo"><i class="ph-fill ph-ticket"></i><span>Zentrix</span></div>
-<div class="showcase-text"><h1>Your campus life has a place here.</h1><p>Join your campus community, discover upcoming events, and keep every experience connected in one place.</p></div>
-<div class="visual-decorations">
-<div class="floating-card card-1"><div class="card-header"><i class="ph-fill ph-calendar-check text-violet"></i><span>Campus Events</span></div><div class="card-stats"><div class="stat-bar w-75"></div><div class="stat-bar w-50"></div></div></div>
-<div class="floating-card card-2"><div class="card-header"><i class="ph-fill ph-users text-light-purple"></i><span>Your Community</span></div><div class="card-stats"><h3>Get involved</h3><span class="status-badge">Your next experience starts here</span></div></div>
-</div>
-</div>
-</section>
+<section class="auth-showcase auth-showcase-register" aria-label="Zentrix campus community">
+<div class="auth-showcase-register-image" aria-hidden="true"></div><div class="auth-showcase-shade"></div>
+<div class="auth-showcase-content">
+<a class="auth-brand" href="login.php" aria-label="Zentrix home"><span class="auth-brand-mark"><i class="ph-fill ph-ticket"></i></span><span>Zentrix</span><span class="auth-brand-divider"></span><span class="auth-brand-caption">CAMPUS, CONNECTED.</span></a>
+<div class="auth-showcase-copy"><span class="auth-showcase-eyebrow"><span></span> FIND YOUR PLACE HERE.</span><h1>Your campus life has a place here.</h1><p>Join your campus community, discover what's happening, and keep every experience connected.</p></div>
+<div class="auth-showcase-bottom"><div class="auth-showcase-feature"><span class="auth-feature-kicker">A BETTER WAY TO SHOW UP</span><strong>Find your people. Find your next event.</strong><span>Discover <i></i> Participate <i></i> Belong</span></div></div>
+</div></section>
 <section class="auth-form-wrapper auth-register-wrapper">
 <div class="mobile-logo"><i class="ph-fill ph-ticket"></i><span>Zentrix</span></div>
 <div class="auth-form-container auth-register-container">
