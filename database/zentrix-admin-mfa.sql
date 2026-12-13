@@ -6,6 +6,7 @@ CREATE TABLE IF NOT EXISTS public.zentrix_admin_mfa (
     profile_id uuid PRIMARY KEY REFERENCES public.profiles(id) ON DELETE CASCADE,
     secret_ciphertext text NOT NULL,
     is_enabled boolean NOT NULL DEFAULT false,
+    last_used_step bigint NOT NULL DEFAULT 0,
     created_at timestamptz NOT NULL DEFAULT now(),
     updated_at timestamptz NOT NULL DEFAULT now()
 );
