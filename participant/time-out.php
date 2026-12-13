@@ -12,6 +12,7 @@ if (!isset($_SESSION['user_id']) || strtolower($_SESSION['user_role'] ?? '') !==
 
 $eventId = $_GET['event_id'] ?? '';
 $participantId = $_SESSION['user_id'];
+$attendanceCsrfToken = csrfToken('participant_attendance_flow_csrf');
 
 if ($eventId === '') {
     die("Error: No event specified for time out.");
@@ -131,6 +132,7 @@ if (empty($faceProfileCheck['data'])) {
 <script src="../js/zentrix-face-pose.js"></script>
 <script>
 const video=document.getElementById('videoElement'),canvas=document.getElementById('canvas'),captureBtn=document.getElementById('captureBtn'),statusAlert=document.getElementById('statusAlert'),faceDetectionStatus=document.getElementById('faceDetectionStatus'),latDisplay=document.getElementById('latDisplay'),lngDisplay=document.getElementById('lngDisplay'),stepLabel=document.getElementById('angleStepLabel'),progressLabel=document.getElementById('angleProgressLabel'),progressBar=document.getElementById('angleProgressBar'),instruction=document.getElementById('angleInstruction'),scanFrame=document.getElementById('attendanceScanFrame'),scanPercent=document.getElementById('attendanceScanPercent');
+const attendanceCsrfToken=<?= json_encode($attendanceCsrfToken) ?>;
 const eventId=<?= json_encode((string)$eventId) ?>,attendanceAction='time-out';
 const angles=[{key:'front',label:'FRONT',prompt:'Look straight into the camera. Keep your head upright and face centered.'},{key:'left',label:'LEFT',prompt:'Now slowly turn your head to your LEFT. Keep your eyes visible.'},{key:'right',label:'RIGHT',prompt:'Now slowly turn your head to your RIGHT. Keep your eyes visible.'}];
 let currentLatitude=null,currentLongitude=null,currentAccuracy=null,cameraStream=null,cameraReady=false,gpsReady=false,currentAngleIndex=0,isBusy=false,completed=false,scanStarted=false,scanFinished=false,challengeId=null;
@@ -149,7 +151,7 @@ async function runFaceScan(){
 scanStarted=true;isBusy=true;updateStep();
 try{
 alertBox(statusAlert,'Starting a secure attendance verification session...','info');
-const challengeResponse=await fetch('start-face-verification.php',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({event_id:eventId,action:attendanceAction})});
+const challengeResponse=await fetch('start-face-verification.php',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json','X-CSRF-Token':attendanceCsrfToken},body:JSON.stringify({event_id:eventId,action:attendanceAction})});
 const challengeResult=await challengeResponse.json();
 if(!challengeResponse.ok||!challengeResult.success||!challengeResult.challenge_id)throw Error(challengeResult.message||'Unable to start secure face verification.');
 challengeId=challengeResult.challenge_id;
@@ -157,7 +159,7 @@ for(let i=0;i<angles.length;i++){
 const angle=angles[i];currentAngleIndex=i;updateStep();alertBox(statusAlert,'Turn to '+angle.label.toLowerCase()+'. The scan will capture automatically at 100%.','info');scanFrame.classList.add('scanning');
 await window.ZentrixFacePose.captureAngle(video,angle.key,(percent)=>{scanPercent.textContent='POSE CHECK · '+percent+'%';progressLabel.textContent=angle.label+' · '+percent+'%';progressBar.style.width=((i*100+percent)/3)+'%';});
 const imageData=frame();alertBox(statusAlert,'Sending '+angle.label.toLowerCase()+' scan for identity and liveness verification...','info');
-const r=await fetch('verify-face-angle.php',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({event_id:eventId,action:attendanceAction,angle:angle.key,image_data:imageData,challenge_id:challengeId})});const result=await r.json();if(!r.ok||!result.success)throw Error(result.message||angle.label+' face verification failed.');
+const r=await fetch('verify-face-angle.php',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json','X-CSRF-Token':attendanceCsrfToken},body:JSON.stringify({event_id:eventId,action:attendanceAction,angle:angle.key,image_data:imageData,challenge_id:challengeId})});const result=await r.json();if(!r.ok||!result.success)throw Error(result.message||angle.label+' face verification failed.');
 currentAngleIndex=i+1;scanFrame.classList.remove('scanning');scanPercent.textContent='VERIFIED · 100%';progressLabel.textContent=(i+1)+' / 3 verified';progressBar.style.width=((i+1)/3*100)+'%';alertBox(statusAlert,result.message||angle.label+' angle verified.','success');await wait(650);
 }
 scanFinished=true;alertBox(statusAlert,'All three face angles verified. Take your separate front-facing evidence photo to finish.','success');
@@ -167,7 +169,7 @@ finally{isBusy=false;updateStep();}
 async function uploadAttendanceEvidence(dataUrl){
 const blob=await (await fetch(dataUrl)).blob();
 if(blob.size>2*1024*1024)throw Error('The attendance photo is too large. Please try again.');
-const preparedResponse=await fetch('create-attendance-upload.php',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({event_id:eventId,action:attendanceAction})});
+const preparedResponse=await fetch('create-attendance-upload.php',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json','X-CSRF-Token':attendanceCsrfToken},body:JSON.stringify({event_id:eventId,action:attendanceAction})});
 const prepared=await preparedResponse.json();
 if(!preparedResponse.ok||!prepared.success||!prepared.signed_url||!prepared.path)throw Error(prepared.message||'Unable to prepare secure photo storage.');
 const uploadResponse=await fetch(prepared.signed_url,{method:'PUT',headers:{'Content-Type':'image/jpeg','x-upsert':'false'},body:blob});
@@ -178,7 +180,7 @@ captureBtn.addEventListener('click',async()=>{
 if(!cameraReady||!gpsReady||isBusy||completed)return;
 if(!scanFinished){if(!scanStarted)await runFaceScan();return;}
 isBusy=true;updateStep();
-try{const evidencePhoto=frame();alertBox(statusAlert,'Uploading your separate front-facing evidence photo securely...','info');const photoPath=await uploadAttendanceEvidence(evidencePhoto);const r=await fetch('process-time-out.php',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({event_id:eventId,latitude:currentLatitude,longitude:currentLongitude,accuracy:currentAccuracy,photo_path:photoPath})});const result=await r.json();if(!r.ok||!result.success)throw Error(result.message||'Server rejected time-out.');completed=true;alertBox(statusAlert,'Time Out successful! Redirecting...','success');captureBtn.innerHTML='<i class="bi bi-check-circle me-2"></i> Completed';setTimeout(()=>{window.location.href='dashboard.php';},2000);}
+try{const evidencePhoto=frame();alertBox(statusAlert,'Uploading your separate front-facing evidence photo securely...','info');const photoPath=await uploadAttendanceEvidence(evidencePhoto);const r=await fetch('process-time-out.php',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json','X-CSRF-Token':attendanceCsrfToken},body:JSON.stringify({event_id:eventId,latitude:currentLatitude,longitude:currentLongitude,accuracy:currentAccuracy,photo_path:photoPath})});const result=await r.json();if(!r.ok||!result.success)throw Error(result.message||'Server rejected time-out.');completed=true;alertBox(statusAlert,'Time Out successful! Redirecting...','success');captureBtn.innerHTML='<i class="bi bi-check-circle me-2"></i> Completed';setTimeout(()=>{window.location.href='dashboard.php';},2000);}
 catch(error){alertBox(statusAlert,error.message||'Time Out failed. Please try again.','danger');}
 finally{isBusy=false;updateStep();}
 });
