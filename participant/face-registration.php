@@ -48,6 +48,7 @@ $lastUpdated = $hasRegisteredFace ? ($existingProfile['updated_at'] ?? '') : '';
         @media (max-width: 600px) { .face-registration-card { margin: 18px auto; padding: 18px; } #faceRegistrationVideo { max-height: 58vh; } }
         @media (max-width: 360px) { .face-registration-card { margin: 12px auto; padding: 13px; border-radius: 11px; } .face-registration-card .d-flex.align-items-center { align-items: flex-start !important; gap: 10px !important; } .face-registration-card .btn { width: 100%; white-space: normal; } }
     </style>
+<link rel="stylesheet" href="../css/participant-system.css?v=20261213-spa1">
 </head>
 <body class="participant-page">
 <?php include '../includes/participant-nav.php'; ?>
@@ -128,7 +129,5 @@ finally{scanBusy=false;}
 window.addEventListener('beforeunload',()=>{if(cameraStream)cameraStream.getTracks().forEach(t=>t.stop());});updateReady();startCamera();
 }
 </script>
-<link rel="stylesheet" href="../css/participant-content-refresh.css?v=20261118-premium1">
-<link rel="stylesheet" href="../css/participant-polish.css?v=20261213-4">
 </body>
 </html>
