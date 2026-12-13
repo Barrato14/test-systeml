@@ -7,10 +7,9 @@
   var bootstrapPromise = null;
   var activeMaps = new Map();
 
-  function loadScript(src, test, cache) {
+  function loadScript(src, test) {
     if (test()) return Promise.resolve();
-    if (cache.value) return cache.value;
-    cache.value = new Promise(function (resolve, reject) {
+    return new Promise(function (resolve, reject) {
       var existing = Array.from(document.scripts).find(function (script) { return script.src === src; });
       if (existing) {
         existing.addEventListener('load', resolve, { once: true });
@@ -22,27 +21,29 @@
       script.src = src;
       script.async = true;
       script.onload = resolve;
-      script.onerror = function () { cache.value = null; reject(new Error('Unable to load a required page library.')); };
+      script.onerror = function () { reject(new Error('Unable to load a required page library.')); };
       document.head.appendChild(script);
     });
-    return cache.value;
   }
 
   function ensureLeaflet() {
-    return loadScript('https://unpkg.com/leaflet@1.9.4/dist/leaflet.js', function () { return !!window.L; }, { get value(){return leafletPromise;}, set value(v){leafletPromise=v;} });
+    if (window.L) return Promise.resolve();
+    if (!leafletPromise) leafletPromise = loadScript('https://unpkg.com/leaflet@1.9.4/dist/leaflet.js', function () { return !!window.L; })
+      .catch(function (error) { leafletPromise = null; throw error; });
+    return leafletPromise;
   }
 
   function ensureTurf() {
     if (window.turf) return Promise.resolve();
-    if (turfPromise) return turfPromise;
-    turfPromise = loadScript('https://cdn.jsdelivr.net/npm/@turf/turf@6/turf.min.js', function () { return !!window.turf; }, { get value(){return turfPromise;}, set value(v){turfPromise=v;} }).catch(function () { return null; });
+    if (!turfPromise) turfPromise = loadScript('https://cdn.jsdelivr.net/npm/@turf/turf@6/turf.min.js', function () { return !!window.turf; })
+      .catch(function () { turfPromise = null; return null; });
     return turfPromise;
   }
 
   function ensureBootstrap() {
     if (window.bootstrap && window.bootstrap.Modal) return Promise.resolve();
-    if (bootstrapPromise) return bootstrapPromise;
-    bootstrapPromise = loadScript('https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js', function () { return !!(window.bootstrap && window.bootstrap.Modal); }, { get value(){return bootstrapPromise;}, set value(v){bootstrapPromise=v;} });
+    if (!bootstrapPromise) bootstrapPromise = loadScript('https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js', function () { return !!(window.bootstrap && window.bootstrap.Modal); })
+      .catch(function (error) { bootstrapPromise = null; throw error; });
     return bootstrapPromise;
   }
 
@@ -77,7 +78,7 @@
     if (externalLink) externalLink.href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(point);
     try {
       await ensureLeaflet();
-      ensureTurf();
+      await ensureTurf();
       if (!document.body.contains(frame) || !overlay.classList.contains('is-open')) return;
       var map = window.L.map(frame).setView([lat, lng], 17);
       activeMaps.set(id, map);
