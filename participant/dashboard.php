@@ -380,7 +380,7 @@ $calendarJson = json_encode(
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Participant Dashboard - EMIS</title>
+    <title>Participant Dashboard - Zentrix</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
     <link href="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.19/index.global.min.css" rel="stylesheet">
@@ -388,187 +388,168 @@ $calendarJson = json_encode(
     <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.19/index.global.min.js"></script>
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@turf/turf@6/turf.min.js"></script>
-    <style>
-        /* Keep the participant event-details map popup consistent with Zentrix's dark admin theme. */
-        #participantEventDetailsModal .modal-content {
-            background: #171222;
-            color: #e9ddf5;
-            border: 1px solid #49345f !important;
-            border-radius: 16px;
-            overflow: hidden;
-        }
-        #participantEventDetailsModal .modal-header {
-            background: #21172e !important;
-            border-bottom: 1px solid #49345f;
-        }
-        #participantEventDetailsModal .modal-body,
-        #participantEventDetailsModal .modal-footer {
-            background: #171222;
-            color: #e9ddf5;
-            border-color: #382846;
-        }
-        #participantEventDetailsModal .modal-body p,
-        #participantEventDetailsModal .modal-body small {
-            color: #bbaecb !important;
-        }
-        #participantEventDetailsModal .modal-body .border {
-            border-color: #49345f !important;
-            background: #21172e;
-        }
-        #participantEventDetailsModal .modal-body strong {
-            color: #f7f0ff;
-        }
-        #participantEventMap {
-            background: #21172e;
-            border: 1px solid #49345f;
-        }
-        .participant-map-legend { display:flex; flex-wrap:wrap; gap:12px; padding-top:10px; color:#cbbbdc; font-size:11px; }
-        .participant-map-legend span { display:inline-flex; align-items:center; gap:6px; }
-        .participant-map-legend i { display:inline-block; width:10px; height:10px; border-radius:3px; }
-        .legend-venue { background:#4ade80; } .legend-buffer { background:#a78bfa; } .legend-pin { background:#ef4444; }
-        #participantEventMapLink {
-            color: #dfc5ff;
-            border-color: #76519a;
-        }
-        #participantEventMapLink:hover {
-            color: #fff;
-            background: #30203f;
-        }
-
-        .event-card-img {
-            height: 180px;
-            object-fit: cover;
-            border-top-left-radius: calc(.25rem - 1px);
-            border-top-right-radius: calc(.25rem - 1px);
-        }
-        .map-badge { transition: all 0.2s ease; }
-        .map-badge:hover {
-            background-color: #e9ecef !important;
-            transform: scale(1.05);
-        }
-        .calendar-launch-card {
-            border: 1px solid #e7eaf0;
-            border-radius: 14px;
-            background: #fff;
-            transition: transform .18s ease, box-shadow .18s ease;
-        }
-        .calendar-launch-card:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 8px 24px rgba(15, 23, 42, .08);
-        }
-        .calendar-launch-button {
-            border-radius: 10px;
-            font-weight: 600;
-            padding: 10px 16px;
-        }
-        #participantCalendar {
-            background: #fff;
-            padding: 14px;
-            border-radius: 12px;
-        }
-        #participantCalendar .fc-toolbar-title {
-            font-size: 1.25rem;
-            font-weight: 700;
-        }
-        #participantCalendar .fc-button-primary {
-            background: #fff;
-            color: #475569;
-            border: 1px solid #dce3ed;
-            box-shadow: none;
-        }
-        #participantCalendar .fc-button-primary:hover,
-        #participantCalendar .fc-button-primary:focus {
-            background: #eef2ff;
-            color: #4338ca;
-            border-color: #c7d2fe;
-        }
-        #participantCalendar .fc-day-today { background: #eef2ff !important; }
-        #participantCalendar .fc-event {
-            cursor: pointer;
-            border: 0;
-            border-radius: 5px;
-            padding: 2px 4px;
-        }
-        .calendar-legend {
-            display: flex;
-            gap: 16px;
-            flex-wrap: wrap;
-            color: #64748b;
-            font-size: .85rem;
-            margin-bottom: 14px;
-        }
-        .calendar-legend span {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-        }
-        .calendar-legend i {
-            width: 9px;
-            height: 9px;
-            border-radius: 50%;
-            display: inline-block;
-        }
-        @media (max-width: 576px) {
-            #participantCalendar { padding: 4px; }
-            #participantCalendar .fc-toolbar { flex-direction: column; gap: 8px; }
-            #participantCalendar .fc-toolbar-title { font-size: 1.05rem; }
-        }
-    </style>
 <link rel="stylesheet" href="../css/style.css?v=20261117-5">
 <link rel="stylesheet" href="../css/weather-widget.css?v=20261113-2">
-<link rel="stylesheet" href="../css/participant-dashboard.css?v=20261113-1">
 <link rel="stylesheet" href="../css/participant-content-refresh.css?v=20261118-premium1">
 </head>
 <body class="bg-light participant-page">
 
 <?php $showParticipantNotifications = true; include '../includes/participant-nav.php'; ?>
 
-<div class="participant-dashboard-shell">
-    <header class="participant-dashboard-utilitybar">
-        <div class="participant-dashboard-utility-context">
-            <span>Participant workspace</span>
-            <small><?= htmlspecialchars(date('l, F j, Y')) ?></small>
+<div class="participant-dashboard-shell zentrix-dashboard">
+    <header class="zpx-topbar">
+        <div class="zpx-welcome">
+            <div class="zpx-avatar"><?= htmlspecialchars(strtoupper(substr((string)$firstName, 0, 1))) ?></div>
+            <div><strong>Hi, <?= htmlspecialchars((string)$firstName) ?>! <span aria-hidden="true">👋</span></strong><small>Welcome back to Zentrix</small></div>
         </div>
-        <div class="participant-dashboard-utility-actions">
-            <div class="participant-dashboard-utility-profile"><span class="participant-dashboard-avatar"><?= htmlspecialchars(strtoupper(substr((string)$firstName, 0, 1))) ?></span><span><strong><?= htmlspecialchars((string)$firstName) ?></strong><small>Participant</small></span></div>
+        <div class="zpx-top-actions">
+            <button type="button" class="zpx-icon-button" data-open-notifications aria-label="Open notifications"><i class="bi bi-bell"></i><?php if ($unreadNotificationCount > 0): ?><span class="zpx-notification-dot"></span><?php endif; ?></button>
+            <button type="button" class="zpx-icon-button" data-theme-toggle aria-label="Toggle appearance" aria-pressed="false"><i class="bi bi-moon-stars"></i></button>
+            <a class="zpx-profile-chip" href="face-registration.php"><span class="zpx-avatar zpx-avatar-small"><?= htmlspecialchars(strtoupper(substr((string)$firstName, 0, 1))) ?></span><span><?= htmlspecialchars((string)$firstName) ?></span><i class="bi bi-chevron-down"></i></a>
         </div>
     </header>
-    <?php if ($successMsg): ?>
-        <div class="alert alert-success"><?= htmlspecialchars($successMsg) ?></div>
-    <?php endif; ?>
-    <?php if ($errorMsg): ?>
-        <div class="alert alert-danger"><?= htmlspecialchars($errorMsg) ?></div>
-    <?php endif; ?>
 
-    <div class="participant-dashboard-topline">
-        <div>
-            <span class="participant-dashboard-kicker">YOUR CAMPUS, CONNECTED</span>
-            <h1>Good day, <?= htmlspecialchars((string)$firstName) ?> <span aria-hidden="true">✦</span></h1>
-            <p>Here's what's happening in your campus life.</p>
-        </div>
-        <a href="browse-events.php" class="participant-dashboard-primary-link"><i class="bi bi-calendar-event"></i> Explore events <i class="bi bi-arrow-up-right"></i></a>
+    <?php if ($successMsg): ?><div class="alert alert-success"><?= htmlspecialchars($successMsg) ?></div><?php endif; ?>
+    <?php if ($errorMsg): ?><div class="alert alert-danger"><?= htmlspecialchars($errorMsg) ?></div><?php endif; ?>
+
+    <div class="zpx-weather-strip">
+        <?php include __DIR__ . '/../includes/weather-widget.php'; ?>
     </div>
 
-    <?php include __DIR__ . '/../includes/weather-widget.php'; ?>
+    <div class="zpx-dashboard-grid">
+        <main class="zpx-main-column">
+            <section class="zpx-stat-grid" aria-label="Participation summary">
+                <article class="zpx-stat-card">
+                    <div class="zpx-stat-heading"><span>Registered events</span><i class="bi bi-ticket-perforated"></i></div>
+                    <strong><?= number_format($dashboardRegistrationCount) ?></strong>
+                    <div class="zpx-stat-foot"><span>Events you've joined</span><span class="zpx-stat-track"><i style="width:<?= min(100, $dashboardRegistrationCount * 10) ?>%"></i></span></div>
+                </article>
+                <article class="zpx-stat-card">
+                    <div class="zpx-stat-heading"><span>Attendance</span><i class="bi bi-check2-circle"></i></div>
+                    <strong><?= $dashboardAttendanceRate ?>%</strong>
+                    <div class="zpx-stat-foot"><span><?= number_format($dashboardAttendedCount) ?> attended</span><span class="zpx-stat-track"><i style="width:<?= max(0,min(100,(int)$dashboardAttendanceRate)) ?>%"></i></span></div>
+                </article>
+                <article class="zpx-stat-card">
+                    <div class="zpx-stat-heading"><span>Upcoming events</span><i class="bi bi-calendar-week"></i></div>
+                    <strong><?= number_format($dashboardUpcomingCount) ?></strong>
+                    <div class="zpx-stat-foot"><span>Still ahead on your calendar</span><span class="zpx-stat-track"><i style="width:<?= min(100, $dashboardUpcomingCount * 12) ?>%"></i></span></div>
+                </article>
+                <article class="zpx-stat-card">
+                    <div class="zpx-stat-heading"><span>Attendance hours</span><i class="bi bi-clock-history"></i></div>
+                    <strong><?= number_format($dashboardAttendanceHours, 1) ?><small> hrs</small></strong>
+                    <div class="zpx-stat-foot"><span><?= number_format($dashboardAttendanceSessionCount) ?> attendance days</span><span class="zpx-stat-track"><i style="width:<?= min(100, $dashboardAttendanceHours * 2) ?>%"></i></span></div>
+                </article>
+            </section>
 
-    <!-- Clickable calendar launcher: participants can view events, but cannot manage them. -->
-    <div class="calendar-launch-card p-3 p-md-4 mb-4">
-        <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
-            <div class="d-flex align-items-center gap-3">
-                <div class="rounded-3 bg-primary-subtle text-primary d-flex align-items-center justify-content-center"
-                     style="width:52px;height:52px;flex-shrink:0;">
-                    <i class="bi bi-calendar3 fs-3"></i>
+            <section class="zpx-section">
+                <div class="zpx-section-heading"><div><span class="zpx-eyebrow">DISCOVER & PLAN</span><h1>Special for you</h1></div><a href="browse-events.php">Browse events <i class="bi bi-arrow-up-right"></i></a></div>
+                <div class="zpx-feature-grid">
+                    <article class="zpx-panel zpx-news-panel">
+                        <div class="zpx-panel-heading"><h2><i class="bi bi-megaphone"></i> Campus news</h2><button type="button" data-open-notifications aria-label="Open notifications"><i class="bi bi-arrow-up-right"></i></button></div>
+                        <?php if (empty($notifications)): ?>
+                            <div class="zpx-empty"><i class="bi bi-inbox"></i><strong>No new announcements</strong><span>Campus updates will appear here.</span></div>
+                        <?php else: ?>
+                            <div class="zpx-news-list">
+                                <?php foreach (array_slice($notifications, 0, 3) as $announcement): ?>
+                                    <article class="zpx-news-item">
+                                        <span class="zpx-news-icon"><i class="bi bi-bell"></i></span>
+                                        <div><strong><?= htmlspecialchars($announcement['title'] ?? 'Campus update') ?></strong><p><?= htmlspecialchars($announcement['message'] ?? '') ?></p>
+                                        <?php if (!empty($announcement['created_at'])): ?><time><?= htmlspecialchars((new DateTime($announcement['created_at']))->setTimezone($manilaTimezone)->format('M j · g:i A')) ?></time><?php endif; ?></div>
+                                        <?php if (($announcement['is_read'] ?? false) !== true && ($announcement['is_read'] ?? '') !== 'true'): ?><span class="zpx-new-label">NEW</span><?php endif; ?>
+                                    </article>
+                                <?php endforeach; ?>
+                            </div>
+                        <?php endif; ?>
+                        <button type="button" class="zpx-panel-link" data-open-notifications>View all updates <i class="bi bi-arrow-right"></i></button>
+                    </article>
+
+                    <article class="zpx-panel zpx-upcoming-panel">
+                        <div class="zpx-panel-heading"><h2><i class="bi bi-calendar2-event"></i> Upcoming events</h2><a href="my-events.php" aria-label="View my events"><i class="bi bi-arrow-up-right"></i></a></div>
+                        <?php $zpxUpcomingEvents = array_slice($calendarEvents, 0, 3); ?>
+                        <?php if (empty($zpxUpcomingEvents)): ?>
+                            <div class="zpx-empty"><i class="bi bi-calendar-plus"></i><strong>Nothing scheduled yet</strong><span>Explore campus events to get started.</span><a href="browse-events.php">Browse events</a></div>
+                        <?php else: ?>
+                            <div class="zpx-event-list">
+                                <?php foreach ($zpxUpcomingEvents as $zpxEvent): ?>
+                                    <?php $zpxEventStart = new DateTimeImmutable($zpxEvent['start']); ?>
+                                    <button type="button" class="zpx-event-row" data-open-calendar>
+                                        <span class="zpx-event-date"><b><?= htmlspecialchars($zpxEventStart->format('d')) ?></b><small><?= htmlspecialchars($zpxEventStart->format('M')) ?></small></span>
+                                        <span class="zpx-event-copy"><strong><?= htmlspecialchars($zpxEvent['title'] ?? 'Campus event') ?></strong><small><?= htmlspecialchars($zpxEventStart->setTimezone($manilaTimezone)->format('M j, Y · g:i A')) ?> PHT</small></span>
+                                        <i class="bi bi-chevron-right"></i>
+                                    </button>
+                                <?php endforeach; ?>
+                            </div>
+                        <?php endif; ?>
+                    </article>
                 </div>
-                <div>
-                    <h5 class="mb-1 fw-bold">Event Calendar</h5>
-                    <p class="text-muted mb-0 small">Browse upcoming and ongoing events by date.</p>
+            </section>
+
+            <section class="zpx-section zpx-activity-section">
+                <div class="zpx-section-heading"><div><span class="zpx-eyebrow">YOUR CAMPUS JOURNEY</span><h2>Recent activity</h2></div><a href="attendance.php">Attendance history <i class="bi bi-arrow-up-right"></i></a></div>
+                <div class="zpx-activity-grid">
+                    <?php if (empty($dashboardActivities)): ?>
+                        <div class="zpx-panel zpx-empty"><i class="bi bi-activity"></i><strong>No activity yet</strong><span>Your event and attendance updates will appear here.</span></div>
+                    <?php else: ?>
+                        <?php foreach (array_slice($dashboardActivities, 0, 3) as $activity): ?>
+                            <article class="zpx-activity-card">
+                                <div class="zpx-activity-top"><span class="zpx-activity-icon"><i class="bi <?= htmlspecialchars($activity['icon'] ?? 'bi-activity') ?>"></i></span><span class="zpx-activity-kind"><?= htmlspecialchars(strtoupper($activity['kind'] ?? 'UPDATE')) ?></span></div>
+                                <strong><?= htmlspecialchars($activity['title'] ?? 'Activity update') ?></strong>
+                                <p><?= htmlspecialchars($activity['message'] ?? '') ?></p>
+                                <small><?= !empty($activity['date']) ? htmlspecialchars((new DateTimeImmutable($activity['date']))->setTimezone($manilaTimezone)->format('M j, Y · g:i A')) : 'Recently' ?></small>
+                            </article>
+                        <?php endforeach; ?>
+                    <?php endif; ?>
                 </div>
-            </div>
-            <button type="button" class="btn btn-primary calendar-launch-button"
-                    data-bs-toggle="modal" data-bs-target="#participantCalendarModal">
-                <i class="bi bi-calendar-week me-2"></i>View Calendar
-            </button>
-        </div>
+            </section>
+
+            <section class="zpx-quick-links">
+                <a href="browse-events.php"><i class="bi bi-compass"></i><span>Browse events</span><i class="bi bi-arrow-up-right"></i></a>
+                <a href="my-events.php"><i class="bi bi-ticket-perforated"></i><span>My events</span><i class="bi bi-arrow-up-right"></i></a>
+                <a href="equipment.php"><i class="bi bi-box-seam"></i><span>Equipment</span><i class="bi bi-arrow-up-right"></i></a>
+                <a href="face-registration.php"><i class="bi bi-person-bounding-box"></i><span>Face registration</span><i class="bi bi-arrow-up-right"></i></a>
+            </section>
+        </main>
+
+        <aside class="zpx-right-rail">
+            <section class="zpx-panel zpx-calendar-panel">
+                <div class="zpx-calendar-heading"><h2 id="zpxCalendarMonth">Calendar</h2><div><button type="button" data-mini-prev aria-label="Previous month"><i class="bi bi-chevron-left"></i></button><button type="button" data-mini-next aria-label="Next month"><i class="bi bi-chevron-right"></i></button></div></div>
+                <div class="zpx-weekdays"><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span></div>
+                <div class="zpx-calendar-days" id="zpxCalendarDays" aria-label="Event calendar"></div>
+                <div class="zpx-calendar-legend"><span><i></i> Scheduled event</span></div>
+                <button type="button" class="zpx-calendar-open" data-bs-toggle="modal" data-bs-target="#participantCalendarModal"><i class="bi bi-calendar3"></i> Open full calendar</button>
+            </section>
+
+            <section class="zpx-panel zpx-today-panel">
+                <div class="zpx-today-heading"><div><span class="zpx-eyebrow">YOUR SCHEDULE</span><h2>Today & upcoming</h2></div><span class="zpx-today-date"><?= htmlspecialchars(date('d')) ?><small><?= htmlspecialchars(date('D')) ?></small></span></div>
+                <div class="zpx-today-list" id="zpxTodayList">
+                    <?php
+                    $zpxTodayEvents = array_slice(array_values(array_filter($calendarEvents, function ($event) use ($manilaTimezone) {
+                        try { return (new DateTimeImmutable($event['start']))->setTimezone($manilaTimezone)->format('Y-m-d') === (new DateTimeImmutable('now', $manilaTimezone))->format('Y-m-d'); }
+                        catch (Exception $e) { return false; }
+                    })), 0, 3);
+                    ?>
+                    <?php if (empty($zpxTodayEvents)): ?>
+                        <div class="zpx-no-today"><i class="bi bi-calendar-check"></i><strong>No events today</strong><span>Here are your next campus events.</span></div>
+                        <?php foreach (array_slice($calendarEvents, 0, 2) as $zpxEvent): ?>
+                            <?php $zpxEventStart = new DateTimeImmutable($zpxEvent['start']); ?>
+                            <div class="zpx-today-event"><span class="zpx-event-dot"></span><div><strong><?= htmlspecialchars($zpxEvent['title'] ?? 'Campus event') ?></strong><small><?= htmlspecialchars($zpxEventStart->setTimezone($manilaTimezone)->format('M j · g:i A')) ?></small></div></div>
+                        <?php endforeach; ?>
+                    <?php else: ?>
+                        <?php foreach ($zpxTodayEvents as $zpxEvent): ?>
+                            <?php $zpxEventStart = new DateTimeImmutable($zpxEvent['start']); ?>
+                            <div class="zpx-today-event"><span class="zpx-event-dot"></span><div><strong><?= htmlspecialchars($zpxEvent['title'] ?? 'Campus event') ?></strong><small><?= htmlspecialchars($zpxEventStart->setTimezone($manilaTimezone)->format('g:i A')) ?> PHT</small></div></div>
+                        <?php endforeach; ?>
+                    <?php endif; ?>
+                </div>
+                <a href="my-events.php" class="zpx-panel-link">View my events <i class="bi bi-arrow-right"></i></a>
+            </section>
+
+            <section class="zpx-panel zpx-profile-panel">
+                <span class="zpx-profile-shield"><i class="bi bi-shield-check"></i></span>
+                <div><strong>Your campus profile</strong><p>Keep your profile and face registration up to date.</p></div>
+                <a href="face-registration.php">Manage profile <i class="bi bi-arrow-up-right"></i></a>
+            </section>
+        </aside>
     </div>
 
     <!-- Read-only calendar modal -->
@@ -647,115 +628,7 @@ $calendarJson = json_encode(
     </div>
 
 
-    <section class="participant-dashboard-stats mb-4" aria-label="Participation summary">
-        <article class="participant-dashboard-stat">
-            <span class="participant-dashboard-stat-icon tone-lavender"><i class="bi bi-calendar2-check"></i></span>
-            <div><span>Registered events</span><strong><?= number_format($dashboardRegistrationCount) ?></strong><small>Events you've joined</small></div>
-        </article>
-        <article class="participant-dashboard-stat">
-            <span class="participant-dashboard-stat-icon tone-green"><i class="bi bi-check2-circle"></i></span>
-            <div><span>Attendance rate</span><strong><?= $dashboardAttendanceRate ?>%</strong><small><?= number_format($dashboardAttendedCount) ?> attended</small></div>
-        </article>
-        <article class="participant-dashboard-stat">
-            <span class="participant-dashboard-stat-icon tone-blue"><i class="bi bi-calendar-event"></i></span>
-            <div><span>Upcoming events</span><strong><?= number_format($dashboardUpcomingCount) ?></strong><small>Coming up on your calendar</small></div>
-        </article>
-        <a href="attendance.php" class="participant-dashboard-stat participant-dashboard-stat-link">
-            <span class="participant-dashboard-stat-icon tone-amber"><i class="bi bi-clock-history"></i></span>
-            <div><span>Completed attendance</span><strong><?= number_format($dashboardAttendanceHours, 1) ?><small class="stat-unit"> hrs</small></strong><small><?= number_format($dashboardAttendanceSessionCount) ?> attendance days · View history <i class="bi bi-arrow-up-right"></i></small></div>
-        </a>
-    </section>
-
-    <section class="participant-dashboard-main-grid mb-4">
-        <article class="participant-dashboard-panel participant-dashboard-next-event">
-            <div class="participant-dashboard-panel-heading">
-                <div><span class="participant-dashboard-kicker">COMING UP</span><h2>Your upcoming events</h2><p>The next moments on your calendar</p></div>
-                <a href="my-events.php" class="participant-dashboard-view-link">View all <i class="bi bi-arrow-up-right"></i></a>
-            </div>
-            <?php if ($dashboardNextEvent && $dashboardNextEventStart): ?>
-                <div class="participant-dashboard-featured-event">
-                    <div class="participant-dashboard-date-tile"><span><?= htmlspecialchars($dashboardNextEventStart->format('M')) ?></span><strong><?= htmlspecialchars($dashboardNextEventStart->format('d')) ?></strong><small><?= htmlspecialchars($dashboardNextEventStart->format('D')) ?></small></div>
-                    <div class="participant-dashboard-featured-copy">
-                        <span class="participant-dashboard-event-label">YOUR NEXT EVENT</span>
-                        <h3><?= htmlspecialchars($dashboardNextEvent['title'] ?? 'Untitled Event') ?></h3>
-                        <p><?= htmlspecialchars($dashboardNextEvent['description'] ?? 'You are registered for this event.') ?></p>
-                        <div class="participant-dashboard-event-details">
-                            <span><i class="bi bi-clock"></i><?= htmlspecialchars($dashboardNextEventStart->format('g:i A')) ?> PHT</span>
-                            <span><i class="bi bi-geo-alt"></i><?= htmlspecialchars($dashboardNextEvent['venue'] ?? 'Venue to be announced') ?></span>
-                        </div>
-                        <a href="my-events.php" class="participant-dashboard-text-link">View event details <i class="bi bi-arrow-right"></i></a>
-                    </div>
-                </div>
-            <?php else: ?>
-                <div class="participant-dashboard-empty"><i class="bi bi-calendar-plus"></i><strong>No upcoming registered events</strong><span>Explore available events and register for one.</span><a href="browse-events.php" class="participant-dashboard-text-link">Browse events <i class="bi bi-arrow-right"></i></a></div>
-            <?php endif; ?>
-        </article>
-
-        <article class="participant-dashboard-panel participant-dashboard-progress">
-            <div class="participant-dashboard-panel-heading">
-                <div><span class="participant-dashboard-kicker">YOUR PARTICIPATION</span><h2>Attendance overview</h2><p>Your participation this semester</p></div>
-                <span class="participant-dashboard-panel-icon"><i class="bi bi-activity"></i></span>
-            </div>
-            <div class="participant-dashboard-attendance-overview">
-                <div class="participant-dashboard-donut" style="--attendance-rate:<?= max(0,min(100,(int)$dashboardAttendanceRate)) ?>%">
-                    <div><strong><?= $dashboardAttendanceRate ?>%</strong><span>Attendance</span></div>
-                </div>
-                <div class="participant-dashboard-attendance-legend">
-                    <div><span><i class="legend-present"></i> Attended</span><strong><?= number_format($dashboardAttendedCount) ?></strong></div>
-                    <div><span><i class="legend-other"></i> Registered</span><strong><?= number_format($dashboardRegistrationCount) ?></strong></div>
-                    <a href="attendance.php">View attendance history <i class="bi bi-arrow-right"></i></a>
-                </div>
-            </div>
-            <div class="participant-dashboard-progress-footer"><span>Completed attendance time</span><strong><?= number_format($dashboardAttendanceHours, 1) ?> hrs</strong></div>
-        </article>
-    </section>
-
-    <section class="participant-dashboard-lower-grid mb-4">
-        <article class="participant-dashboard-panel">
-            <div class="participant-dashboard-panel-heading">
-                <div><span class="participant-dashboard-kicker">STAY IN THE LOOP</span><h2>Recent notifications</h2><p><?= number_format($unreadNotificationCount) ?> unread updates</p></div>
-                <button type="button" class="participant-dashboard-icon-button" data-open-notifications aria-label="Open all notifications"><i class="bi bi-bell"></i></button>
-            </div>
-            <?php if (empty($notifications)): ?>
-                <div class="participant-dashboard-empty compact"><i class="bi bi-inbox"></i><strong>You're all caught up</strong><span>New updates will appear here.</span></div>
-            <?php else: ?>
-                <div class="participant-dashboard-announcements">
-                    <?php foreach (array_slice($notifications, 0, 3) as $announcement): ?>
-                        <div class="participant-dashboard-announcement">
-                            <span class="participant-dashboard-announcement-icon"><i class="bi bi-bell"></i></span>
-                            <div><strong><?= htmlspecialchars($announcement['title'] ?? 'Announcement') ?></strong><p><?= htmlspecialchars($announcement['message'] ?? '') ?></p>
-                            <?php if (!empty($announcement['created_at'])): ?><time><?= htmlspecialchars((new DateTime($announcement['created_at']))->setTimezone($manilaTimezone)->format('M j · g:i A')) ?></time><?php endif; ?></div>
-                            <?php if (($announcement['is_read'] ?? false) !== true && ($announcement['is_read'] ?? '') !== 'true'): ?><span class="participant-dashboard-new-label">NEW</span><?php endif; ?>
-                        </div>
-                    <?php endforeach; ?>
-                </div>
-                <button type="button" class="participant-dashboard-text-button" data-open-notifications>View all notifications <i class="bi bi-arrow-right"></i></button>
-            <?php endif; ?>
-        </article>
-
-        <article class="participant-dashboard-panel participant-dashboard-profile-card">
-            <div class="participant-dashboard-profile-top">
-                <div><span class="participant-dashboard-kicker">PARTICIPANT PROFILE</span><h2>Your campus identity</h2><p>Keep your profile and face registration up to date for a smoother event experience.</p></div>
-                <span class="participant-dashboard-profile-shield"><i class="bi bi-shield-check"></i></span>
-            </div>
-            <div class="participant-dashboard-profile-actions">
-                <a href="face-registration.php"><i class="bi bi-person-bounding-box"></i> Face registration</a>
-                <a href="my-events.php"><i class="bi bi-ticket-perforated"></i> My events</a>
-            </div>
-        </article>
-    </section>
-
-    <section class="participant-dashboard-quick-links mb-5">
-        <div><span class="participant-dashboard-kicker">GET THINGS DONE</span><h2>Quick actions</h2></div>
-        <div class="participant-dashboard-action-grid">
-            <a href="browse-events.php"><i class="bi bi-compass"></i><span><strong>Browse events</strong><small>Discover campus activities</small></span><i class="bi bi-arrow-up-right"></i></a>
-            <a href="my-events.php"><i class="bi bi-ticket-perforated"></i><span><strong>My events</strong><small>View registrations and attendance</small></span><i class="bi bi-arrow-up-right"></i></a>
-            <a href="face-registration.php"><i class="bi bi-person-bounding-box"></i><span><strong>Face registration</strong><small>Manage your face profile</small></span><i class="bi bi-arrow-up-right"></i></a>
-            <button type="button" data-open-notifications><i class="bi bi-bell"></i><span><strong>Notifications</strong><small><?= number_format($unreadNotificationCount) ?> unread updates</small></span><i class="bi bi-arrow-up-right"></i></button>
-        </div>
-    </section>
 </div>
-
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 <script>
 const participantCalendarEvents = <?= $calendarJson ?: '[]' ?>;
@@ -889,6 +762,44 @@ document.addEventListener('DOMContentLoaded', function () {
     });
 });
 </script>
+
+<script>
+(function(){
+ const root=document.getElementById('zpxCalendarDays');
+ const title=document.getElementById('zpxCalendarMonth');
+ if(!root||!title)return;
+ const events=Array.isArray(window.participantCalendarEvents)?window.participantCalendarEvents:(typeof participantCalendarEvents!=='undefined'?participantCalendarEvents:[]);
+ let view=new Date(); view.setDate(1);
+ let selected=new Date();
+ const key=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
+ const eventKey=e=>{const d=new Date(e.start);return new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Manila',year:'numeric',month:'2-digit',day:'2-digit'}).format(d);};
+ function render(){
+  title.textContent=new Intl.DateTimeFormat('en',{month:'long',year:'numeric'}).format(view);
+  const first=new Date(view.getFullYear(),view.getMonth(),1);
+  const mondayOffset=(first.getDay()+6)%7;
+  const daysInMonth=new Date(view.getFullYear(),view.getMonth()+1,0).getDate();
+  const todayKey=key(new Date());
+  const eventDays=new Set(events.map(eventKey));
+  root.innerHTML='';
+  for(let i=0;i<mondayOffset;i++){const blank=document.createElement('span');blank.className='zpx-day-blank';root.appendChild(blank);}
+  for(let day=1;day<=daysInMonth;day++){
+   const date=new Date(view.getFullYear(),view.getMonth(),day),dateKey=key(date);
+   const button=document.createElement('button');button.type='button';button.className='zpx-day';
+   button.textContent=String(day);button.setAttribute('aria-label',date.toDateString());
+   if(dateKey===todayKey)button.classList.add('is-today');
+   if(dateKey===key(selected))button.classList.add('is-selected');
+   if(eventDays.has(new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Manila',year:'numeric',month:'2-digit',day:'2-digit'}).format(date)))button.classList.add('has-event');
+   button.addEventListener('click',()=>{selected=date;render();});
+   root.appendChild(button);
+  }
+ }
+ document.querySelector('[data-mini-prev]')?.addEventListener('click',()=>{view.setMonth(view.getMonth()-1);render();});
+ document.querySelector('[data-mini-next]')?.addEventListener('click',()=>{view.setMonth(view.getMonth()+1);render();});
+ document.querySelectorAll('[data-open-calendar]').forEach(button=>button.addEventListener('click',()=>document.querySelector('[data-bs-target="#participantCalendarModal"]')?.click()));
+ render();
+})();
+</script>
+
 <script src="../js/weather-widget.js?v=20261115-10" defer></script>
 
 </body>
