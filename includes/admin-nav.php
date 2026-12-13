@@ -54,7 +54,7 @@ if ($adminRole === 'event organizer') {
                 <div class="admin-settings-panel">
                     <div class="admin-settings-title">Appearance</div>
                     <button type="button" class="admin-theme-toggle" data-admin-theme-toggle><i class="bi bi-moon-stars"></i><span>Dark mode</span></button>
-                    <a href="../logout.php" class="admin-logout-link"><i class="bi bi-box-arrow-right"></i>Sign out</a>
+                    <form method="POST" action="../logout.php" class="admin-logout-form"><input type="hidden" name="csrf_token" value="<?= htmlspecialchars(csrfToken('logout_csrf'), ENT_QUOTES, 'UTF-8') ?>"><button type="submit" class="admin-logout-link"><i class="bi bi-box-arrow-right"></i>Sign out</button></form>
                 </div>
             </details>
         </div>
@@ -69,7 +69,7 @@ if ($adminRole === 'event organizer') {
             <div class="admin-settings-panel">
                 <div class="admin-settings-title">Appearance</div>
                 <button type="button" class="admin-theme-toggle" data-admin-theme-toggle><i class="bi bi-moon-stars"></i><span>Dark mode</span></button>
-                <a href="../logout.php" class="admin-logout-link"><i class="bi bi-box-arrow-right"></i>Sign out</a>
+                <form method="POST" action="../logout.php" class="admin-logout-form"><input type="hidden" name="csrf_token" value="<?= htmlspecialchars(csrfToken('logout_csrf'), ENT_QUOTES, 'UTF-8') ?>"><button type="submit" class="admin-logout-link"><i class="bi bi-box-arrow-right"></i>Sign out</button></form>
             </div>
         </details>
         <details class="admin-mobile-menu">
