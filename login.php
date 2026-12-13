@@ -26,7 +26,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $email !== '' ? $email : 'missing-email',
         zentrixClientNetworkIdentifier(),
         5,
-        20,
+        300,
         900
     );
 
