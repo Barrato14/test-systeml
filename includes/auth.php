@@ -92,6 +92,62 @@ function logAudit($profileId, $action, $details) {
     return true;
 }
 
+function zentrixValidateCurrentAccount() {
+    if (empty($_SESSION['user_id']) || !function_exists('supabaseServiceRequest')) {
+        return;
+    }
+
+    // Revalidate periodically so account deactivation and role changes revoke
+    // existing sessions promptly without querying on every asset request.
+    $validatedAt = (int)($_SESSION['account_validated_at'] ?? 0);
+    if ($validatedAt > 0 && (time() - $validatedAt) < 60) {
+        return;
+    }
+
+    $profileResponse = supabaseServiceRequest(
+        'profiles?id=eq.' . rawurlencode((string)$_SESSION['user_id']) . '&select=id,role,is_active,is_verified',
+        'GET'
+    );
+
+    if (
+        !is_array($profileResponse)
+        || (int)($profileResponse['code'] ?? 500) !== 200
+        || !is_array($profileResponse['data'] ?? null)
+    ) {
+        http_response_code(503);
+        header('Content-Type: text/plain; charset=utf-8');
+        exit('Zentrix could not verify your account access. Please refresh and try again.');
+    }
+
+    $profile = $profileResponse['data'][0] ?? null;
+    $activeValue = is_array($profile) ? ($profile['is_active'] ?? true) : false;
+    $isActive = !in_array($activeValue, [false, 0, '0', 'false'], true);
+    $storedRole = normalizeZentrixRole(is_array($profile) ? ($profile['role'] ?? '') : '');
+    $sessionRole = normalizeZentrixRole($_SESSION['user_role'] ?? '');
+    $isParticipantVerified = true;
+
+    if ($storedRole === 'participant') {
+        $verifiedValue = $profile['is_verified'] ?? false;
+        $isParticipantVerified = in_array($verifiedValue, [true, 1, '1', 'true'], true);
+    }
+
+    if (
+        !is_array($profile)
+        || empty($profile['id'])
+        || !$isActive
+        || !$isParticipantVerified
+        || $storedRole === ''
+        || !hash_equals($storedRole, $sessionRole)
+    ) {
+        $_SESSION = [];
+        session_regenerate_id(true);
+        $_SESSION['social_login_error'] = 'Your Zentrix account status or role has changed. Please sign in again.';
+        return;
+    }
+
+    $_SESSION['account_validated_at'] = time();
+}
+
 function redirectByRole($role) {
     switch (normalizeZentrixRole($role)) {
         case 'administrator':
@@ -105,4 +161,7 @@ function redirectByRole($role) {
     }
     exit;
 }
+
+// Run after the database helper has been loaded by the protected route.
+zentrixValidateCurrentAccount();
 ?>
