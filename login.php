@@ -2,6 +2,7 @@
 require_once 'config/database.php';
 require_once 'includes/auth.php';
 require_once 'includes/rate-limit.php';
+require_once 'includes/admin-mfa.php';
 
 if (function_exists('isLoggedIn') && isLoggedIn()) {
     redirectByRole($_SESSION['user_role']);
@@ -61,13 +62,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             if ($isVerified === false || $isVerified === 'false' || $isVerified === 0) {
                 $error = "Please check your Gmail inbox and click the verification link before logging in.";
             } else {
-                // Keep your existing session setup and redirect code here.
+                // Administrator accounts must complete TOTP MFA before a full session exists.
+                if (normalizeZentrixRole($user['role'] ?? '') === 'administrator') {
+                    zentrixBeginAdminMfa($user);
+                }
+
                 zentrixEstablishAuthenticatedSession(!empty($_POST['remember']));
                 $_SESSION['user_id'] = $user['id'] ?? '';
                 $_SESSION['user_email'] = $user['email'] ?? $email;
                 $_SESSION['user_role'] = $user['role'] ?? 'user';
                 $_SESSION['user_name'] = trim(($user['first_name'] ?? '') . ' ' . ($user['last_name'] ?? ''));
-        
+
                 redirectByRole($_SESSION['user_role']);
             }
         }

@@ -98,6 +98,22 @@ function zentrixValidateCurrentAccount() {
         return;
     }
 
+    // Every administrator session must carry a server-side MFA proof bound to
+    // the same profile ID. Old sessions are forced to authenticate again.
+    if (normalizeZentrixRole($_SESSION['user_role'] ?? '') === 'administrator') {
+        $mfaUserId = (string)($_SESSION['mfa_verified_user_id'] ?? '');
+        if (
+            empty($_SESSION['mfa_verified']) ||
+            $mfaUserId === '' ||
+            !hash_equals((string)$_SESSION['user_id'], $mfaUserId)
+        ) {
+            $_SESSION = [];
+            session_regenerate_id(true);
+            header('Location: /login.php?mfa=required');
+            exit;
+        }
+    }
+
     // Revalidate periodically so account deactivation and role changes revoke
     // existing sessions promptly without querying on every asset request.
     $validatedAt = (int)($_SESSION['account_validated_at'] ?? 0);
