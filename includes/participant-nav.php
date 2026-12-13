@@ -50,7 +50,7 @@ $participantNavItems = [
     <div class="participant-settings-panel">
      <div class="participant-settings-heading">Settings</div>
      <div class="participant-settings-appearance"><span><i class="bi bi-circle-half"></i> Appearance</span><button type="button" class="participant-theme-toggle" data-theme-toggle aria-pressed="false"><i class="bi bi-moon-stars"></i><span>Dark mode</span></button></div>
-     <a href="../logout.php" class="participant-settings-logout"><i class="bi bi-box-arrow-right"></i>Sign out</a>
+     <form method="POST" action="../logout.php" class="participant-logout-form"><input type="hidden" name="csrf_token" value="<?= htmlspecialchars(csrfToken('logout_csrf'), ENT_QUOTES, 'UTF-8') ?>"><button type="submit" class="participant-settings-logout"><i class="bi bi-box-arrow-right"></i>Sign out</button></form>
     </div>
    </details>
   </div>
@@ -69,7 +69,7 @@ $participantNavItems = [
    <div class="participant-settings-panel">
     <div class="participant-settings-heading">Settings</div>
     <div class="participant-settings-appearance"><span><i class="bi bi-circle-half"></i> Appearance</span><button type="button" class="participant-theme-toggle" data-theme-toggle aria-pressed="false"><i class="bi bi-moon-stars"></i><span>Dark mode</span></button></div>
-    <a href="../logout.php" class="participant-settings-logout"><i class="bi bi-box-arrow-right"></i>Sign out</a>
+    <form method="POST" action="../logout.php" class="participant-logout-form"><input type="hidden" name="csrf_token" value="<?= htmlspecialchars(csrfToken('logout_csrf'), ENT_QUOTES, 'UTF-8') ?>"><button type="submit" class="participant-settings-logout"><i class="bi bi-box-arrow-right"></i>Sign out</button></form>
    </div>
   </details>
   <details class="participant-mobile-menu">
