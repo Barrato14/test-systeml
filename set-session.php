@@ -4,6 +4,10 @@ require_once 'config/database.php';
 require_once 'includes/auth.php';
 require_once 'includes/rate-limit.php';
 
+header('Cache-Control: no-store, no-cache, must-revalidate, max-age=0');
+header('Pragma: no-cache');
+header('Referrer-Policy: no-referrer');
+
 function socialLoginFailure($message) {
     http_response_code(401);
     echo '<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Sign in failed</title><link rel="stylesheet" href="css/style.css"></head><body><main class="auth-layout"><section class="auth-form-wrapper"><div class="auth-form-container"><header class="form-header"><h2>Unable to sign in</h2><p>' . htmlspecialchars($message, ENT_QUOTES, 'UTF-8') . '</p></header><p class="register-prompt"><a href="login.php">Return to sign in</a></p></div></section></main></body></html>';
@@ -17,7 +21,7 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 
 $accessToken = trim($_POST['access_token'] ?? '');
 $authSource = (($_POST['auth_source'] ?? 'login') === 'register') ? 'register' : 'login';
-if (!zentrixConsumeRateLimit('google_oauth_network', zentrixClientNetworkIdentifier(), 20, 900)) {
+if (!zentrixConsumeRateLimit('google_oauth_network', zentrixClientNetworkIdentifier(), 300, 900)) {
     socialLoginFailure('Too many sign-in attempts. Please wait before trying again.');
 }
 
