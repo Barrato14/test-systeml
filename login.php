@@ -101,6 +101,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     
     <!-- Custom CSS -->
     <link rel="stylesheet" href="css/style.css?v=20261118-auth-premium">
+    <link rel="stylesheet" href="css/zentrix-auth.css?v=20261213-1">
     <link rel="icon" type="image/svg+xml" href="/pwa-icons/zentrix-icon.svg">
     <link rel="manifest" href="/manifest.json">
     <meta name="theme-color" content="#101014">
@@ -109,41 +110,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <main class="auth-layout">
         
         <!-- Left Section: Branding & Visuals -->
-        <section class="auth-showcase">
-            <div class="showcase-content">
-                <div class="brand-logo">
-                    <i class="ph-fill ph-ticket"></i>
-                    <span>Zentrix</span>
-                </div>
-                
-                <div class="showcase-text">
-                    <h1>Every Great Event Starts Here.</h1>
-                    <p>Manage, organize, and bring your events to life with one powerful platform.</p>
-                </div>
-
-                <!-- Abstract Decorative Event Cards -->
-                <div class="visual-decorations">
-                    <div class="floating-card card-1">
-                        <div class="card-header">
-                            <i class="ph-fill ph-calendar-check text-violet"></i>
-                            <span>Global Tech Summit</span>
-                        </div>
-                        <div class="card-stats">
-                            <div class="stat-bar w-75"></div>
-                            <div class="stat-bar w-50"></div>
-                        </div>
-                    </div>
-                    <div class="floating-card card-2">
-                        <div class="card-header">
-                            <i class="ph-fill ph-users text-light-purple"></i>
-                            <span>Attendees</span>
-                        </div>
-                        <div class="card-stats">
-                            <h3>1,204</h3>
-                            <span class="status-badge">+12% this week</span>
-                        </div>
-                    </div>
-                </div>
+        <section class="auth-showcase auth-showcase-rotating" aria-label="Zentrix campus events">
+            <div class="auth-showcase-slides" aria-hidden="true">
+                <div class="auth-showcase-slide auth-showcase-slide-one"></div>
+                <div class="auth-showcase-slide auth-showcase-slide-two"></div>
+                <div class="auth-showcase-slide auth-showcase-slide-three"></div>
+            </div>
+            <div class="auth-showcase-shade"></div>
+            <div class="auth-showcase-content">
+                <a class="auth-brand" href="login.php" aria-label="Zentrix home"><span class="auth-brand-mark"><i class="ph-fill ph-ticket"></i></span><span>Zentrix</span><span class="auth-brand-divider"></span><span class="auth-brand-caption">CAMPUS, CONNECTED.</span></a>
+                <div class="auth-showcase-copy"><span class="auth-showcase-eyebrow"><span></span> YOUR CAMPUS. YOUR MOMENTS.</span><h1>Make every campus moment count.</h1><p>Discover events, stay in the loop, and make the most of every experience on campus.</p></div>
+                <div class="auth-showcase-bottom"><div class="auth-showcase-feature"><span class="auth-feature-kicker">ONE CAMPUS HUB</span><strong>Everything happening, all in one place.</strong><span>Events <i></i> Attendance <i></i> Community</span></div><div class="auth-slide-indicators" aria-label="The desktop showcase changes automatically"><span class="is-active"></span><span></span><span></span></div></div>
             </div>
         </section>
 
@@ -154,6 +131,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 <i class="ph-fill ph-ticket"></i>
                 <span>Zentrix</span>
             </div>
+            <div class="auth-mobile-visual" role="img" aria-label="A lively campus event venue"><span class="auth-mobile-visual-label"><i class="ph-fill ph-sparkle"></i> YOUR CAMPUS. YOUR MOMENTS.</span></div>
 
             <div class="auth-form-container">
                 <header class="form-header">
