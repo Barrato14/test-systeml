@@ -318,3 +318,12 @@ html[data-participant-theme="light"] body.participant-page .my-event-map-header 
 @media(prefers-reduced-motion:reduce){
  body.participant-page *,body.participant-page *::before,body.participant-page *::after{scroll-behavior:auto!important;transition:none!important}
 }
+
+
+/* Profile completion is a standalone onboarding view and has no sidebar include. */
+body.participant-page:has(.card form):not(:has(.participant-sidebar)){
+ padding:24px!important;display:flex;align-items:center;justify-content:center;
+}
+body.participant-page:has(.card form):not(:has(.participant-sidebar)) .card{
+ width:min(100%,500px);margin:28px auto!important;
+}
