@@ -145,7 +145,7 @@ if (!$profileExists && $authSource === 'register') {
     exit;
 }
 
-zentrixEstablishAuthenticatedSession(false);
+zentrixEstablishAuthenticatedSession(true);
 $userRole = $profile['role'] ?? 'Participant';
 $_SESSION['user_id'] = $profile['id'];
 $_SESSION['user_email'] = $email;
