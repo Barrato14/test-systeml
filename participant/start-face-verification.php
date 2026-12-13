@@ -4,6 +4,7 @@ header('Content-Type: application/json');
 
 require_once '../config/database.php';
 require_once '../includes/auth.php';
+require_once '../includes/rate-limit.php';
 
 function challengeRespond($success, $message, $status = 200, $extra = []) {
     http_response_code($status);
@@ -31,6 +32,20 @@ if ($eventId === '' || !in_array($action, ['check-in', 'time-out'], true)) {
     challengeRespond(false, 'A valid event and attendance action are required.');
 }
 
+$participantId = (string)$_SESSION['user_id'];
+$challengeAllowed = zentrixRateLimitPair(
+    'face_challenge',
+    $participantId,
+    zentrixClientNetworkIdentifier(),
+    10,
+    3000,
+    900
+);
+if (!$challengeAllowed) {
+    header('Retry-After: 900');
+    challengeRespond(false, 'Too many face verification attempts. Please wait 15 minutes before trying again.', 429);
+}
+
 $eventResponse = supabaseServiceRequest(
     'events?id=eq.' . rawurlencode($eventId) . '&select=id',
     'GET'
@@ -43,7 +58,6 @@ if (!isset($_SESSION['face_angle_verifications']) || !is_array($_SESSION['face_a
     $_SESSION['face_angle_verifications'] = [];
 }
 
-$participantId = (string)$_SESSION['user_id'];
 $verificationKey = hash('sha256', $participantId . '|' . $eventId . '|' . $action);
 $challengeId = bin2hex(random_bytes(32));
 $now = time();
