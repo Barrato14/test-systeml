@@ -19,6 +19,12 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     angleRespond(false, 'Method not allowed.', 405);
 }
 
+if (!verifyCsrfToken($_SERVER['HTTP_X_CSRF_TOKEN'] ?? null, 'participant_attendance_flow_csrf')) {
+    http_response_code(403);
+    echo json_encode(['success' => false, 'message' => 'Invalid security token. Refresh the page and try again.']);
+    exit;
+}
+
 $input = json_decode(file_get_contents('php://input'), true) ?? [];
 $eventId = trim((string)($input['event_id'] ?? ''));
 $action = (string)($input['action'] ?? '');
