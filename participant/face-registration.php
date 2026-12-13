@@ -48,7 +48,7 @@ $lastUpdated = $hasRegisteredFace ? ($existingProfile['updated_at'] ?? '') : '';
         @media (max-width: 600px) { .face-registration-card { margin: 18px auto; padding: 18px; } #faceRegistrationVideo { max-height: 58vh; } }
         @media (max-width: 360px) { .face-registration-card { margin: 12px auto; padding: 13px; border-radius: 11px; } .face-registration-card .d-flex.align-items-center { align-items: flex-start !important; gap: 10px !important; } .face-registration-card .btn { width: 100%; white-space: normal; } }
     </style>
-<link rel="stylesheet" href="../css/participant-system.css?v=20261214-stage2">
+<link rel="stylesheet" href="../css/participant-system.css?v=20261213-stage2">
 </head>
 <body class="participant-page">
 <?php include '../includes/participant-nav.php'; ?>
