@@ -144,6 +144,7 @@
       updatePageBanner(doc);
       document.title = doc.title || 'Zentrix Participant Portal';
       document.body.className = doc.body.className;
+      document.body.dataset.zentrixSpaPage = routeName(url);
 
       nextMain.setAttribute('data-zentrix-view', '');
       nextMain.setAttribute('aria-busy', 'false');
