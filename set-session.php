@@ -3,6 +3,7 @@ require_once 'includes/session.php';
 require_once 'config/database.php';
 require_once 'includes/auth.php';
 require_once 'includes/rate-limit.php';
+require_once 'includes/admin-mfa.php';
 
 header('Cache-Control: no-store, no-cache, must-revalidate, max-age=0');
 header('Pragma: no-cache');
@@ -145,8 +146,12 @@ if (!$profileExists && $authSource === 'register') {
     exit;
 }
 
-zentrixEstablishAuthenticatedSession(true);
 $userRole = $profile['role'] ?? 'Participant';
+if (normalizeZentrixRole($userRole) === 'administrator') {
+    zentrixBeginAdminMfa($profile, true);
+}
+
+zentrixEstablishAuthenticatedSession(true);
 $_SESSION['user_id'] = $profile['id'];
 $_SESSION['user_email'] = $email;
 $_SESSION['user_role'] = $userRole;
