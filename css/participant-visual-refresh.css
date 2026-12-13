@@ -115,7 +115,7 @@ body.participant-page .participant-notifications-dialog{background:var(--p-surfa
 body.participant-page .participant-notifications-header{border-color:var(--p-border)!important}
 body.participant-page .participant-notifications-header h2{color:var(--p-text)!important}
 body.participant-page .participant-notifications-header p,body.participant-page .participant-notification-copy p{color:var(--p-muted)!important}
-
+html[data-participant-theme="light"] body.participant-page .participant-dashboard-kicker,
 html[data-participant-theme="light"] body.participant-page .portal-page-eyebrow,
 html[data-participant-theme="light"] body.participant-page .browse-section-kicker,
 html[data-participant-theme="light"] body.participant-page .attendance-kicker{color:#6552b2!important}
