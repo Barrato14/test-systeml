@@ -7,7 +7,6 @@
   'use strict';
 
   var safeRoutes = new Set(['attendance.php', 'my-borrowings.php']);
-  var participantRoot = new URL('.', window.location.href).pathname;
   var activeRouteStyles = [];
   var systemStylesheet = '../css/participant-system.css';
 
@@ -145,7 +144,7 @@
         window.history.pushState({ zentrixParticipant: true }, '', url.href);
       }
       updateActiveNavigation(url);
-      window.scrollTo({ top: 0, behavior: 'instant' });
+      window.scrollTo(0, 0);
       document.dispatchEvent(new CustomEvent('zentrix:pagechange', {
         detail: { url: url.href, page: routeName(url) }
       }));
@@ -184,7 +183,9 @@
   progress.setAttribute('aria-hidden', 'true');
   document.body.appendChild(progress);
 
-  document.querySelectorAll('body.participant-page main').forEach(function (main) {
-    main.setAttribute('data-zentrix-view', '');
+  document.addEventListener('DOMContentLoaded', function () {
+    document.querySelectorAll('body.participant-page main').forEach(function (main) {
+      main.setAttribute('data-zentrix-view', '');
+    });
   });
 })();
