@@ -1338,3 +1338,41 @@ body.participant-page.zentrix-dashboard .participant-sidebar:hover .participant-
 body.participant-page.zentrix-dashboard .participant-sidebar:focus-within .participant-brand{padding-left:4px!important}
 body.participant-page.zentrix-dashboard .participant-sidebar:hover .participant-sidebar-link,
 body.participant-page.zentrix-dashboard .participant-sidebar:focus-within .participant-sidebar-link{padding-left:12px!important}
+
+
+/* Final sidebar interaction contract: keep the settings flyout reachable while open. */
+body.participant-page .participant-sidebar,
+body.participant-page.zentrix-dashboard .participant-sidebar{
+  width:72px!important;min-width:72px!important;max-width:252px!important;
+  overflow:hidden!important;transition:width .24s cubic-bezier(.2,.75,.25,1)!important;
+}
+body.participant-page .participant-sidebar:hover,
+body.participant-page .participant-sidebar:focus-within,
+body.participant-page .participant-sidebar.has-open-settings,
+body.participant-page.zentrix-dashboard .participant-sidebar:hover,
+body.participant-page.zentrix-dashboard .participant-sidebar:focus-within,
+body.participant-page.zentrix-dashboard .participant-sidebar.has-open-settings{
+  width:252px!important;min-width:252px!important;max-width:252px!important;overflow:visible!important;
+}
+body.participant-page .participant-sidebar-inner,
+body.participant-page.zentrix-dashboard .participant-sidebar-inner{
+  width:252px!important;min-width:252px!important;
+}
+body.participant-page .participant-sidebar .participant-settings-panel{
+  position:fixed!important;left:252px!important;right:auto!important;
+  bottom:18px!important;top:auto!important;z-index:1200!important;
+  width:min(280px,calc(100vw - 272px))!important;
+  max-width:280px!important;pointer-events:auto!important;
+}
+body.participant-page .participant-sidebar.has-open-settings .participant-brand-copy,
+body.participant-page .participant-sidebar.has-open-settings .participant-sidebar-caption,
+body.participant-page .participant-sidebar.has-open-settings .participant-sidebar-link>span:not(.participant-notification-count),
+body.participant-page .participant-sidebar.has-open-settings .participant-sidebar-profile>span{
+  opacity:1!important;visibility:visible!important;
+}
+@media(max-width:900px){
+  body.participant-page .participant-sidebar .participant-settings-panel{
+    position:absolute!important;left:auto!important;right:0!important;bottom:calc(100% + 10px)!important;
+    width:min(280px,calc(100vw - 32px))!important;
+  }
+}
