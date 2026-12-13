@@ -392,7 +392,7 @@ $calendarJson = json_encode(
 <link rel="stylesheet" href="../css/weather-widget.css?v=20261113-2">
 <link rel="stylesheet" href="../css/participant-content-refresh.css?v=20261118-premium1">
 </head>
-<body class="bg-light participant-page">
+<body class="bg-light participant-page zentrix-dashboard">
 
 <?php $showParticipantNotifications = true; include '../includes/participant-nav.php'; ?>
 
