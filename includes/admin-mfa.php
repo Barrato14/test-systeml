@@ -137,12 +137,12 @@ function zentrixMfaCreateRecoveryCodes($profileId)
     $codes = [];
     $rows = [];
     for ($i = 0; $i < 10; $i++) {
-        $raw = strtoupper(bin2hex(random_bytes(5)));
-        $code = substr($raw, 0, 5) . '-' . substr($raw, 5, 5);
+        $raw = strtoupper(bin2hex(random_bytes(8)));
+        $code = implode('-', str_split($raw, 4));
         $codes[] = $code;
         $rows[] = [
             'profile_id' => (string)$profileId,
-            'code_hash' => hash('sha256', str_replace('-', '', $code))
+            'code_hash' => hash_hmac('sha256', 'zentrix-recovery:' . str_replace('-', '', $code), zentrixMfaEncryptionKey())
         ];
     }
     $response = supabaseServiceRequest('zentrix_admin_mfa_recovery', 'POST', $rows);
@@ -153,8 +153,10 @@ function zentrixMfaCreateRecoveryCodes($profileId)
 function zentrixMfaConsumeRecoveryCode($profileId, $code)
 {
     $normalized = strtoupper(preg_replace('/[^A-Z0-9]/', '', (string)$code));
-    if (!preg_match('/^[A-F0-9]{10}$/', $normalized)) return false;
-    $hash = hash('sha256', $normalized);
+    if (!preg_match('/^[A-F0-9]{16}$/', $normalized)) return false;
+    $key = zentrixMfaEncryptionKey();
+    if ($key === false) return false;
+    $hash = hash_hmac('sha256', 'zentrix-recovery:' . $normalized, $key);
     $response = supabaseServiceRequest(
         'zentrix_admin_mfa_recovery?profile_id=eq.' . rawurlencode((string)$profileId)
         . '&code_hash=eq.' . rawurlencode($hash),
