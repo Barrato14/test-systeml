@@ -106,7 +106,7 @@ function zentrixMfaGetRecord($profileId)
 {
     if (!function_exists('supabaseServiceRequest')) return ['ok' => false, 'record' => null];
     $response = supabaseServiceRequest(
-        'zentrix_admin_mfa?profile_id=eq.' . rawurlencode((string)$profileId) . '&select=profile_id,secret_ciphertext,is_enabled',
+        'zentrix_admin_mfa?profile_id=eq.' . rawurlencode((string)$profileId) . '&select=profile_id,secret_ciphertext,is_enabled,last_used_step',
         'GET'
     );
     if (!is_array($response) || (int)($response['code'] ?? 500) !== 200 || !is_array($response['data'] ?? null)) {
@@ -115,7 +115,7 @@ function zentrixMfaGetRecord($profileId)
     return ['ok' => true, 'record' => $response['data'][0] ?? null];
 }
 
-function zentrixMfaSaveEnrollment($profileId, $encryptedSecret)
+function zentrixMfaSaveEnrollment($profileId, $encryptedSecret, $lastUsedStep)
 {
     $response = supabaseServiceRequest(
         'zentrix_admin_mfa',
@@ -124,6 +124,7 @@ function zentrixMfaSaveEnrollment($profileId, $encryptedSecret)
             'profile_id' => (string)$profileId,
             'secret_ciphertext' => $encryptedSecret,
             'is_enabled' => true,
+            'last_used_step' => (int)$lastUsedStep,
             'updated_at' => gmdate('c')
         ],
         'resolution=merge-duplicates,return=representation'
