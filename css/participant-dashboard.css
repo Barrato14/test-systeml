@@ -219,3 +219,130 @@ body.participant-page.zentrix-dashboard .zpx-topbar{background:#100d19!important
 body.participant-page.zentrix-dashboard .zpx-weather-strip .emis-weather-trigger{
  background:#1b1725!important;border-color:rgba(190,174,238,.18)!important;color:#eee8f7!important;
 }
+
+
+/* FINAL SHARED PARTICIPANT SHELL — one grid, one type scale, one hover sidebar. */
+body.participant-page{
+ box-sizing:border-box!important;min-height:100vh!important;margin:0!important;
+ padding-left:72px!important;
+ font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif!important;
+ letter-spacing:0!important;
+ background:radial-gradient(ellipse at 48% 20%,#24154a 0%,#120d25 42%,#09070f 82%)!important;
+ background-color:#09070f!important;
+ color:#f6f2ff!important;
+}
+body.participant-page *{box-sizing:border-box}
+body.participant-page .participant-sidebar{
+ display:block!important;position:fixed!important;inset:0 auto 0 0!important;
+ z-index:1040!important;width:72px!important;min-width:72px!important;max-width:240px!important;
+ height:100vh!important;overflow:visible!important;
+ background:linear-gradient(180deg,#11101d 0%,#21152f 55%,#2b1735 100%)!important;
+ border-right:1px solid rgba(190,174,238,.18)!important;
+ box-shadow:8px 0 28px rgba(0,0,0,.2)!important;
+ transition:width .24s cubic-bezier(.2,.75,.25,1)!important;
+}
+body.participant-page .participant-sidebar:hover,
+body.participant-page .participant-sidebar:focus-within{width:240px!important}
+body.participant-page .participant-sidebar-inner{
+ display:flex!important;flex-direction:column!important;width:240px!important;min-width:240px!important;
+ height:100%!important;padding:22px 13px 18px!important;
+}
+body.participant-page .participant-sidebar .participant-brand{
+ display:flex!important;align-items:center!important;gap:12px!important;
+ min-height:48px!important;margin:0 0 34px!important;padding:2px 5px!important;
+ white-space:nowrap!important;overflow:hidden!important;
+}
+body.participant-page .participant-brand-mark{
+ display:grid!important;place-items:center!important;width:44px!important;height:44px!important;
+ flex:0 0 44px!important;border-radius:13px!important;
+ background:rgba(155,124,232,.14)!important;border:1px solid rgba(190,174,238,.2)!important;
+ color:#cbb8ff!important;
+}
+body.participant-page .participant-brand-copy,
+body.participant-page .participant-sidebar-caption,
+body.participant-page .participant-sidebar-link>span:not(.participant-notification-count),
+body.participant-page .participant-sidebar-profile>span{
+ opacity:0!important;visibility:hidden!important;transition:opacity .16s ease,visibility .16s ease!important;
+ white-space:nowrap!important;
+}
+body.participant-page .participant-sidebar:hover .participant-brand-copy,
+body.participant-page .participant-sidebar:focus-within .participant-brand-copy,
+body.participant-page .participant-sidebar:hover .participant-sidebar-caption,
+body.participant-page .participant-sidebar:focus-within .participant-sidebar-caption,
+body.participant-page .participant-sidebar:hover .participant-sidebar-link>span:not(.participant-notification-count),
+body.participant-page .participant-sidebar:focus-within .participant-sidebar-link>span:not(.participant-notification-count),
+body.participant-page .participant-sidebar:hover .participant-sidebar-profile>span,
+body.participant-page .participant-sidebar:focus-within .participant-sidebar-profile>span{
+ opacity:1!important;visibility:visible!important;
+}
+body.participant-page .participant-sidebar-caption{
+ display:block!important;margin:0 0 12px 12px!important;color:#9d91b4!important;
+ font-size:9px!important;font-weight:800!important;letter-spacing:.16em!important;
+}
+body.participant-page .participant-sidebar-nav,
+body.participant-page .participant-sidebar-bottom{display:flex!important;flex-direction:column!important;gap:7px!important}
+body.participant-page .participant-sidebar-bottom{
+ margin-top:auto!important;padding-top:16px!important;border-top:1px solid rgba(190,174,238,.18)!important;
+}
+body.participant-page .participant-sidebar-link,
+body.participant-page .participant-sidebar-profile{
+ position:relative!important;display:flex!important;align-items:center!important;gap:14px!important;
+ width:100%!important;min-width:0!important;min-height:46px!important;padding:0 12px!important;
+ border:1px solid transparent!important;border-radius:10px!important;background:transparent!important;
+ color:#e1d8ef!important;font-size:13px!important;font-weight:650!important;
+ white-space:nowrap!important;overflow:hidden!important;text-align:left!important;
+}
+body.participant-page .participant-sidebar-link>i,
+body.participant-page .participant-sidebar-profile>i{
+ display:grid!important;place-items:center!important;width:22px!important;min-width:22px!important;
+ flex:0 0 22px!important;color:#c6b7e5!important;font-size:18px!important;
+}
+body.participant-page .participant-sidebar-link:hover,
+body.participant-page .participant-sidebar-link.is-active{
+ background:#4f83e8!important;border-color:#6b9af2!important;color:#fff!important;box-shadow:none!important;
+}
+body.participant-page .participant-sidebar-link:hover>i,
+body.participant-page .participant-sidebar-link.is-active>i{color:#fff!important}
+body.participant-page .participant-sidebar-profile{color:#ddd2ed!important}
+body.participant-page .participant-sidebar .participant-settings-panel{
+ position:fixed!important;left:252px!important;right:auto!important;bottom:18px!important;top:auto!important;
+ z-index:1060!important;
+}
+body.participant-page .participant-sidebar-notifications .participant-notification-count{
+ position:absolute!important;top:4px!important;left:27px!important;right:auto!important;
+}
+body.participant-page .participant-page-topbar{
+ min-height:70px!important;height:70px!important;padding:10px 24px!important;
+ background:rgba(9,7,15,.78)!important;border-bottom:1px solid rgba(190,174,238,.18)!important;
+}
+body.participant-page .participant-page-topbar-copy h1{
+ margin:4px 0 1px!important;font-size:20px!important;line-height:1.2!important;
+ font-weight:750!important;letter-spacing:-.035em!important;
+}
+body.participant-page .participant-page-topbar-copy p{font-size:11px!important;line-height:1.4!important}
+body.participant-page .participant-dashboard-shell{min-width:0!important}
+body.participant-page.zentrix-dashboard{padding-left:72px!important}
+body.participant-page.zentrix-dashboard .participant-sidebar{width:72px!important;min-width:72px!important;max-width:240px!important}
+body.participant-page.zentrix-dashboard .participant-sidebar:hover,
+body.participant-page.zentrix-dashboard .participant-sidebar:focus-within{width:240px!important}
+body.participant-page.zentrix-dashboard .participant-sidebar-inner{width:240px!important;min-width:240px!important}
+body.participant-page.zentrix-dashboard .participant-sidebar .participant-brand-copy,
+body.participant-page.zentrix-dashboard .participant-sidebar-caption,
+body.participant-page.zentrix-dashboard .participant-sidebar-link>span:not(.participant-notification-count),
+body.participant-page.zentrix-dashboard .participant-sidebar-profile span{opacity:0!important;visibility:hidden!important}
+body.participant-page.zentrix-dashboard .participant-sidebar:hover .participant-brand-copy,
+body.participant-page.zentrix-dashboard .participant-sidebar:focus-within .participant-brand-copy,
+body.participant-page.zentrix-dashboard .participant-sidebar:hover .participant-sidebar-caption,
+body.participant-page.zentrix-dashboard .participant-sidebar:focus-within .participant-sidebar-caption,
+body.participant-page.zentrix-dashboard .participant-sidebar:hover .participant-sidebar-link>span:not(.participant-notification-count),
+body.participant-page.zentrix-dashboard .participant-sidebar:focus-within .participant-sidebar-link>span:not(.participant-notification-count),
+body.participant-page.zentrix-dashboard .participant-sidebar:hover .participant-sidebar-profile span,
+body.participant-page.zentrix-dashboard .participant-sidebar:focus-within .participant-sidebar-profile span{opacity:1!important;visibility:visible!important}
+body.participant-page.zentrix-dashboard .zpx-topbar{min-height:70px!important;height:70px!important}
+@media(max-width:900px){
+ body.participant-page,body.participant-page.zentrix-dashboard{padding-left:0!important}
+ body.participant-page .participant-sidebar{display:none!important}
+}
+@media(prefers-reduced-motion:reduce){
+ body.participant-page .participant-sidebar{transition:none!important}
+}
