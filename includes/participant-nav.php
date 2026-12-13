@@ -29,6 +29,7 @@ $participantNavItems = [
 ];
 ?>
 <link rel="stylesheet" href="../css/participant-visual-refresh.css?v=20261213-1">
+<link rel="stylesheet" href="../css/participant-portal-unified.css?v=20261213-1">
 <?php if (basename($_SERVER["PHP_SELF"] ?? "") === "dashboard.php"): ?><link rel="stylesheet" href="../css/participant-dashboard.css?v=20261213-3"><?php endif; ?>
 <aside class="participant-sidebar" aria-label="Participant sidebar">
  <div class="participant-sidebar-inner">
@@ -76,7 +77,7 @@ $participantPageDescription = $participantPageMeta[$currentParticipantPage][1] ?
 <?php if ($currentParticipantPage !== 'dashboard.php'): ?>
 <header class="participant-page-topbar">
  <div class="participant-page-topbar-copy">
-  <span>ZEN TRIX <i class="bi bi-chevron-right"></i> WORKSPACE</span>
+  <span>ZENTRIX <i class="bi bi-chevron-right"></i> WORKSPACE</span>
   <h1><?= htmlspecialchars($participantPageTitle) ?></h1>
   <p><?= htmlspecialchars($participantPageDescription) ?></p>
  </div>
