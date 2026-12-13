@@ -57,6 +57,12 @@ if ($email === '' || $authUserId === '') {
     socialLoginFailure('The provider did not return an email address for this account. Check your provider permissions and try again.');
 }
 
+$authProviders = $authUser['app_metadata']['providers'] ?? [];
+$primaryProvider = $authUser['app_metadata']['provider'] ?? '';
+if (!is_array($authProviders) || (!in_array('google', $authProviders, true) && $primaryProvider !== 'google')) {
+    socialLoginFailure('This sign-in response was not issued by the expected Google provider.');
+}
+
 if (!$emailConfirmed) {
     socialLoginFailure('Your Google account did not return a confirmed email address. Please verify your email with Google or use email registration.');
 }
