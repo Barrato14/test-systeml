@@ -4,6 +4,7 @@ header('Content-Type: application/json');
 
 require_once '../config/database.php';
 require_once '../includes/auth.php';
+require_once '../includes/rate-limit.php';
 require_once '../includes/face-service.php';
 
 function angleRespond($success, $message, $status = 200) {
@@ -66,6 +67,19 @@ if (
 $expectedAngle = $requiredAngles[(int)($state['next_index'] ?? -1)] ?? null;
 if ($expectedAngle === null || $angle !== $expectedAngle) {
     angleRespond(false, 'The face angles must be verified in the requested order. Restart the scan.', 409);
+}
+
+$verificationAllowed = zentrixRateLimitPair(
+    'face_angle_verification',
+    $participantId,
+    zentrixClientNetworkIdentifier(),
+    15,
+    3000,
+    900
+);
+if (!$verificationAllowed) {
+    header('Retry-After: 900');
+    angleRespond(false, 'Too many face verification attempts. Please wait 15 minutes before trying again.', 429);
 }
 
 $eventResponse = supabaseServiceRequest(
