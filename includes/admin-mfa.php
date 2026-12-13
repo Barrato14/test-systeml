@@ -204,4 +204,32 @@ function zentrixCompleteAdminMfaLogin()
     header('Location: admin/dashboard.php');
     exit;
 }
+
+function zentrixMfaMatchTotpCounter($secret, $code, $timestamp = null)
+{
+    $code = preg_replace('/\\s+/', '', (string)$code);
+    if (!preg_match('/^[0-9]{6}$/', $code)) return false;
+    $counter = (int)floor(($timestamp ?? time()) / 30);
+    for ($window = -1; $window <= 1; $window++) {
+        $candidate = $counter + $window;
+        if ($candidate >= 0 && hash_equals(zentrixMfaCodeForCounter($secret, $candidate), $code)) return $candidate;
+    }
+    return false;
+}
+
+function zentrixMfaConsumeTotpCounter($profileId, $counter)
+{
+    $response = supabaseServiceRequest(
+        'zentrix_admin_mfa?profile_id=eq.' . rawurlencode((string)$profileId)
+        . '&is_enabled=eq.true&last_used_step=lt.' . (int)$counter,
+        'PATCH',
+        ['last_used_step' => (int)$counter],
+        'return=representation'
+    );
+    return is_array($response)
+        && (int)($response['code'] ?? 500) >= 200
+        && (int)($response['code'] ?? 500) < 300
+        && !empty($response['data']);
+}
+
 ?>
