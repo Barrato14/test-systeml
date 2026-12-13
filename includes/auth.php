@@ -45,6 +45,27 @@ function verifyCsrfToken($submittedToken, $key = 'zentrix_csrf') {
         && hash_equals($_SESSION[$key], $submittedToken);
 }
 
+function zentrixEstablishAuthenticatedSession($rememberMe = false) {
+    session_regenerate_id(true);
+    $now = time();
+    $_SESSION['auth_started_at'] = $now;
+    $_SESSION['last_activity_at'] = $now;
+    $_SESSION['remember_me'] = (bool)$rememberMe;
+
+    $isSecure = (
+        (!empty($_SERVER['HTTPS']) && strtolower((string)$_SERVER['HTTPS']) !== 'off')
+        || (strtolower((string)($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '')) === 'https')
+    );
+    $expires = $rememberMe ? $now + (60 * 60 * 24 * 30) : 0;
+    setcookie(session_name(), session_id(), [
+        'expires' => $expires,
+        'path' => '/',
+        'secure' => $isSecure,
+        'httponly' => true,
+        'samesite' => 'Lax'
+    ]);
+}
+
 // Updated to use Supabase REST API instead of PDO
 function logAudit($profileId, $action, $details) {
     $payload = [
