@@ -28,6 +28,13 @@ function findValidResetToken($tokenHash) {
     return (($result['code'] ?? 500) < 300 && is_array($rows) && !empty($rows[0])) ? $rows[0] : null;
 }
 
+// Validate the form token before consuming rate-limit capacity or querying the database.
+$csrfToken = csrfToken('reset_password_csrf');
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && !verifyCsrfToken($_POST['csrf_token'] ?? null, 'reset_password_csrf')) {
+    http_response_code(403);
+    exit('Invalid security token. Refresh the page and try again.');
+}
+
 // Apply the reset-submission throttle before querying the token/profile table.
 $resetAllowed = true;
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -43,14 +50,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 // Check the token before displaying the new-password form.
 $profile = $resetAllowed ? findValidResetToken($tokenHash) : null;
-
-// Validate the new password only after the user submits the reset form.
-$csrfToken = csrfToken('reset_password_csrf');
-
-if ($_SERVER['REQUEST_METHOD'] === 'POST' && !verifyCsrfToken($_POST['csrf_token'] ?? null, 'reset_password_csrf')) {
-    http_response_code(403);
-    exit('Invalid security token. Refresh the page and try again.');
-}
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $password = $_POST['password'] ?? '';
