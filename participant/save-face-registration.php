@@ -4,6 +4,7 @@ header('Content-Type: application/json');
 
 require_once '../config/database.php';
 require_once '../includes/auth.php';
+require_once '../includes/rate-limit.php';
 require_once '../includes/face-service.php';
 
 function faceRegistrationRespond($success, $message, $status = 200) {
@@ -29,6 +30,20 @@ if (empty($_SESSION['face_registration_csrf']) || !hash_equals($_SESSION['face_r
 
 if (($input['consent_given'] ?? false) !== true) {
     faceRegistrationRespond(false, 'Please provide consent before registering your face.');
+}
+
+$participantId = (string)$_SESSION['user_id'];
+$registrationAllowed = zentrixRateLimitPair(
+    'face_registration',
+    $participantId,
+    zentrixClientNetworkIdentifier(),
+    5,
+    1500,
+    3600
+);
+if (!$registrationAllowed) {
+    header('Retry-After: 3600');
+    faceRegistrationRespond(false, 'Too many face registration attempts. Please wait before trying again.', 429);
 }
 
 $existingFaceResponse = supabaseServiceRequest(
@@ -58,7 +73,7 @@ foreach (['front', 'left', 'right'] as $angle) {
 }
 
 $response = callEmisFaceService('register-multi', [
-    'participant_id' => (string)$_SESSION['user_id'],
+    'participant_id' => $participantId,
     'angle_images' => $angleImages,
     'consent_given' => true
 ]);
