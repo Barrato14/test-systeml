@@ -33,7 +33,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $email,
             zentrixClientNetworkIdentifier(),
             3,
-            10,
+            100,
             900
         );
 
