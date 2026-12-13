@@ -11,6 +11,7 @@ if (!isset($_SESSION['user_id']) || strtolower($_SESSION['user_role'] ?? '') !==
 }
 
 $participantId = (string)$_SESSION['user_id'];
+$csrfToken = csrfToken('participant_equipment_csrf');
 $successMsg = '';
 $errorMsg = '';
 
@@ -47,6 +48,10 @@ function getEquipmentAvailability($equipmentId, $totalQuantity) {
 }
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'submit_borrow_request') {
+    if (!verifyCsrfToken($_POST['csrf_token'] ?? null, 'participant_equipment_csrf')) {
+        http_response_code(403);
+        exit('Invalid security token. Refresh the page and try again.');
+    }
     try {
         $equipmentId = trim((string)($_POST['equipment_id'] ?? ''));
         $quantity = filter_var($_POST['quantity'] ?? null, FILTER_VALIDATE_INT);
@@ -243,6 +248,7 @@ try {
                     <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
                 </div>
                 <div class="modal-body p-4">
+                    <input type="hidden" name="csrf_token" value="<?= h($csrfToken) ?>">
                     <input type="hidden" name="action" value="submit_borrow_request">
                     <input type="hidden" name="equipment_id" id="borrowEquipmentId">
                     <div class="mb-3">

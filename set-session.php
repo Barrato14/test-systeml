@@ -1,6 +1,12 @@
 <?php
 require_once 'includes/session.php';
 require_once 'config/database.php';
+require_once 'includes/auth.php';
+require_once 'includes/rate-limit.php';
+
+header('Cache-Control: no-store, no-cache, must-revalidate, max-age=0');
+header('Pragma: no-cache');
+header('Referrer-Policy: no-referrer');
 
 function socialLoginFailure($message) {
     http_response_code(401);
@@ -15,6 +21,10 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 
 $accessToken = trim($_POST['access_token'] ?? '');
 $authSource = (($_POST['auth_source'] ?? 'login') === 'register') ? 'register' : 'login';
+if (!zentrixConsumeRateLimit('google_oauth_network', zentrixClientNetworkIdentifier(), 300, 900)) {
+    socialLoginFailure('Too many sign-in attempts. Please wait before trying again.');
+}
+
 if ($accessToken === '') {
     socialLoginFailure('The identity provider did not return an access token. Please try again.');
 }
@@ -49,6 +59,12 @@ $emailConfirmed = !empty($authUser['email_confirmed_at']) || !empty($authUser['c
 
 if ($email === '' || $authUserId === '') {
     socialLoginFailure('The provider did not return an email address for this account. Check your provider permissions and try again.');
+}
+
+$authProviders = $authUser['app_metadata']['providers'] ?? [];
+$primaryProvider = $authUser['app_metadata']['provider'] ?? '';
+if (!is_array($authProviders) || (!in_array('google', $authProviders, true) && $primaryProvider !== 'google')) {
+    socialLoginFailure('This sign-in response was not issued by the expected Google provider.');
 }
 
 if (!$emailConfirmed) {
@@ -129,7 +145,7 @@ if (!$profileExists && $authSource === 'register') {
     exit;
 }
 
-session_regenerate_id(true);
+zentrixEstablishAuthenticatedSession(true);
 $userRole = $profile['role'] ?? 'Participant';
 $_SESSION['user_id'] = $profile['id'];
 $_SESSION['user_email'] = $email;

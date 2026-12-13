@@ -926,6 +926,8 @@ body.participant-page{padding-left:72px}
 .participant-theme-toggle:hover{border-color:#8963b7;background:#342349}
 .participant-settings-logout{display:flex;align-items:center;gap:9px;margin-top:10px;padding:10px 11px;border-radius:9px;color:#fda4af!important;font-size:12px;font-weight:700;text-decoration:none}
 .participant-settings-logout:hover{background:rgba(251,113,133,.1)}
+.participant-logout-form{margin:0}
+.participant-settings-logout{width:100%;border:0;background:transparent;font-family:inherit;font-size:12px;font-weight:700;text-align:left;cursor:pointer}
 .participant-mobile-settings{display:none}
 .participant-mobile-settings>summary{width:40px;height:40px;display:grid;place-items:center;border:1px solid #443354;border-radius:11px;background:#21172f;color:#d9c7f5;cursor:pointer;list-style:none;font-size:18px}
 .participant-mobile-settings>summary::-webkit-details-marker{display:none}

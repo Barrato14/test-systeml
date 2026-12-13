@@ -5,7 +5,7 @@ date_default_timezone_set('Asia/Manila');
 require_once '../config/database.php';
 require_once '../includes/auth.php';
 
-$allowedRoles = ['administrator', 'staff', 'event organizer'];
+$allowedRoles = ['administrator', 'staff'];
 $currentRole = strtolower($_SESSION['user_role'] ?? '');
 
 if (!isLoggedIn() || !userHasRole($allowedRoles)) {
@@ -210,7 +210,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             logAudit($_SESSION['user_id'], 'equipment_condition_changed', 'Equipment ' . ($conditionBefore['name'] ?? $id) . ' condition changed from ' . ($conditionBefore['condition_status'] ?? 'Unknown') . ' to ' . $condition . '.');
             $successMsg = 'Equipment condition updated.';
         } elseif ($action === 'review_request') {
-            if (!in_array($currentRole, ['administrator', 'staff', 'event organizer'], true)) {
+            if (!in_array($currentRole, ['administrator', 'staff'], true)) {
                 throw new Exception('Permission denied.');
             }
 
@@ -311,7 +311,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
             $successMsg = 'Borrowing request ' . strtolower($decision) . '.';
         } elseif ($action === 'mark_returned') {
-            if (!in_array($currentRole, ['administrator', 'event organizer', 'staff'], true)) {
+            if (!in_array($currentRole, ['administrator', 'staff'], true)) {
                 throw new Exception('Permission denied.');
             }
 
@@ -555,7 +555,7 @@ if (!in_array($activeTab, ['inventory', 'requests', 'history'], true)) {
             </div>
             <div class="d-flex align-items-center gap-2">
                 <span class="text-muted small">Welcome, <strong><?= h($_SESSION['user_name'] ?? 'Admin') ?></strong></span>
-                <a href="../logout.php" class="btn btn-outline-secondary btn-sm"><i class="bi bi-box-arrow-right"></i></a>
+                <form method="POST" action="../logout.php" class="d-inline"><input type="hidden" name="csrf_token" value="<?= h(csrfToken('logout_csrf')) ?>"><button type="submit" class="btn btn-outline-secondary btn-sm" aria-label="Sign out"><i class="bi bi-box-arrow-right"></i></button></form>
             </div>
         </div>
 
@@ -671,7 +671,7 @@ if (!in_array($activeTab, ['inventory', 'requests', 'history'], true)) {
                                 <td><?= h($request['purpose'] ?? '—') ?></td>
                                 <td><span class="badge bg-warning text-dark">Pending</span></td>
                                 <td class="text-nowrap">
-                                    <?php if (in_array($currentRole, ['administrator', 'staff', 'event organizer'], true)): ?>
+                                    <?php if (in_array($currentRole, ['administrator', 'staff'], true)): ?>
                                     <button type="button" class="btn btn-sm btn-success approve-request-button"
                                             data-request-id="<?= h($request['id'] ?? '') ?>"
                                             data-participant-id="<?= h($request['participant_id'] ?? '') ?>"

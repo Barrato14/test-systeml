@@ -16,6 +16,12 @@ if (!isset($_SESSION['user_id']) || strtolower($_SESSION['user_role'] ?? '') !==
     exit;
 }
 
+if (!verifyCsrfToken($_POST['csrf_token'] ?? null, 'participant_notification_csrf')) {
+    http_response_code(403);
+    echo json_encode(['success' => false, 'message' => 'Invalid security token. Refresh the page and try again.']);
+    exit;
+}
+
 $participantId = (string)$_SESSION['user_id'];
 $action = trim((string)($_POST['action'] ?? 'mark_read'));
 $notificationId = trim((string)($_POST['notification_id'] ?? ''));

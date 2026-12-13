@@ -1,4 +1,5 @@
 <?php
+$participantNotificationCsrf = function_exists('csrfToken') ? csrfToken('participant_notification_csrf') : '';
 if (!isset($notifications) && function_exists('supabaseRequest') && !empty($_SESSION['user_id'])) {
     $participantNavNotificationsResponse = supabaseRequest(
         'notifications?participant_id=eq.' . rawurlencode((string)$_SESSION['user_id']) . '&select=id,is_read&order=created_at.desc',
@@ -49,7 +50,7 @@ $participantNavItems = [
     <div class="participant-settings-panel">
      <div class="participant-settings-heading">Settings</div>
      <div class="participant-settings-appearance"><span><i class="bi bi-circle-half"></i> Appearance</span><button type="button" class="participant-theme-toggle" data-theme-toggle aria-pressed="false"><i class="bi bi-moon-stars"></i><span>Dark mode</span></button></div>
-     <a href="../logout.php" class="participant-settings-logout"><i class="bi bi-box-arrow-right"></i>Sign out</a>
+     <form method="POST" action="../logout.php" class="participant-logout-form"><input type="hidden" name="csrf_token" value="<?= htmlspecialchars(csrfToken('logout_csrf'), ENT_QUOTES, 'UTF-8') ?>"><button type="submit" class="participant-settings-logout"><i class="bi bi-box-arrow-right"></i>Sign out</button></form>
     </div>
    </details>
   </div>
@@ -68,7 +69,7 @@ $participantNavItems = [
    <div class="participant-settings-panel">
     <div class="participant-settings-heading">Settings</div>
     <div class="participant-settings-appearance"><span><i class="bi bi-circle-half"></i> Appearance</span><button type="button" class="participant-theme-toggle" data-theme-toggle aria-pressed="false"><i class="bi bi-moon-stars"></i><span>Dark mode</span></button></div>
-    <a href="../logout.php" class="participant-settings-logout"><i class="bi bi-box-arrow-right"></i>Sign out</a>
+    <form method="POST" action="../logout.php" class="participant-logout-form"><input type="hidden" name="csrf_token" value="<?= htmlspecialchars(csrfToken('logout_csrf'), ENT_QUOTES, 'UTF-8') ?>"><button type="submit" class="participant-settings-logout"><i class="bi bi-box-arrow-right"></i>Sign out</button></form>
    </div>
   </details>
   <details class="participant-mobile-menu">
@@ -89,6 +90,7 @@ $participantNavItems = [
 </div>
 <script>
 (function(){
+ const notificationCsrfToken=<?= json_encode($participantNotificationCsrf) ?>;
  const overlay=document.getElementById('participantNotificationsOverlay');
  const list=document.getElementById('participantNotificationsList');
  if(!overlay||!list)return;
@@ -143,6 +145,7 @@ $participantNavItems = [
  async function performNotificationAction(action,notificationId){
   const body=new URLSearchParams({action:action});
   if(notificationId)body.set('notification_id',notificationId);
+  body.set('csrf_token',notificationCsrfToken);
   const response=await fetch('notification-action.php',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded','Accept':'application/json'},body:body});
   const payload=await response.json();
   if(!response.ok||!payload.success)throw new Error(payload.message||'Unable to update notifications.');

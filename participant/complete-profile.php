@@ -9,9 +9,14 @@ if (!isset($_SESSION['user_id']) || strtolower($_SESSION['user_role']) !== 'part
 }
 
 $userId = $_SESSION['user_id'];
+$csrfToken = csrfToken('participant_complete_profile_csrf');
 
 // Handle form submission
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    if (!verifyCsrfToken($_POST['csrf_token'] ?? null, 'participant_complete_profile_csrf')) {
+        http_response_code(403);
+        exit('Invalid security token. Refresh the page and try again.');
+    }
     $course = $_POST['course'] ?? '';
     $section = $_POST['section'] ?? '';
 
@@ -55,6 +60,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <?php endif; ?>
 
         <form method="POST">
+            <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($csrfToken, ENT_QUOTES, 'UTF-8') ?>">
             <div class="mb-3">
                 <label for="course" class="form-label fw-bold">Course</label>
                 <select name="course" id="course" class="form-select" required>

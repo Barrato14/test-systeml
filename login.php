@@ -1,6 +1,7 @@
 <?php
 require_once 'config/database.php';
 require_once 'includes/auth.php';
+require_once 'includes/rate-limit.php';
 
 if (function_exists('isLoggedIn') && isLoggedIn()) {
     redirectByRole($_SESSION['user_role']);
@@ -17,9 +18,21 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && !verifyCsrfToken($_POST['csrf_token
 }
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $email = trim($_POST['email']);
-    $password = $_POST['password'];
+    $email = strtolower(trim((string)($_POST['email'] ?? '')));
+    $password = (string)($_POST['password'] ?? '');
 
+    $rateAllowed = zentrixRateLimitPair(
+        'login',
+        $email !== '' ? $email : 'missing-email',
+        zentrixClientNetworkIdentifier(),
+        5,
+        300,
+        900
+    );
+
+    if (!$rateAllowed) {
+        $error = 'Too many sign-in attempts. Please wait 15 minutes before trying again.';
+    } else {
     // Query user profile by email using Supabase REST API
     $response = supabaseRequest('profiles?email=eq.' . urlencode($email), 'GET');
     
@@ -49,7 +62,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $error = "Please check your Gmail inbox and click the verification link before logging in.";
             } else {
                 // Keep your existing session setup and redirect code here.
-                session_regenerate_id(true);
+                zentrixEstablishAuthenticatedSession(!empty($_POST['remember']));
                 $_SESSION['user_id'] = $user['id'] ?? '';
                 $_SESSION['user_email'] = $user['email'] ?? $email;
                 $_SESSION['user_role'] = $user['role'] ?? 'user';
@@ -62,6 +75,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     } else {
         $error = "Invalid email or password.";
+    }
     }
 }
 ?>

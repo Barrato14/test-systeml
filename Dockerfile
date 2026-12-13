@@ -14,10 +14,15 @@ RUN apt-get update && apt-get install -y \
 
 COPY --from=composer:latest /usr/bin/composer /usr/bin/composer
 
-RUN a2enmod rewrite
+# Enable Apache URL rewriting and response security headers.
+RUN a2enmod rewrite headers
 RUN echo "DirectoryIndex index.php index.html" \
     > /etc/apache2/conf-available/directory-index.conf \
     && a2enconf directory-index
+
+# Apply centralized headers to Apache responses.
+COPY deploy/security-headers.conf /etc/apache2/conf-available/security-headers.conf
+RUN a2enconf security-headers
 
 COPY . /var/www/html/
 WORKDIR /var/www/html

@@ -3,6 +3,7 @@
 // It updates the stored password hash and clears the token so the link cannot be reused.
 require_once 'config/database.php';
 require_once 'includes/auth.php';
+require_once 'includes/rate-limit.php';
 
 // Read the token from the email link (GET) or the submitted password form (POST).
 $token = trim($_GET['token'] ?? $_POST['token'] ?? '');
@@ -27,22 +28,36 @@ function findValidResetToken($tokenHash) {
     return (($result['code'] ?? 500) < 300 && is_array($rows) && !empty($rows[0])) ? $rows[0] : null;
 }
 
-// Check the token before displaying the new-password form.
-$profile = findValidResetToken($tokenHash);
-
-// Validate the new password only after the user submits the reset form.
+// Validate the form token before consuming rate-limit capacity or querying the database.
 $csrfToken = csrfToken('reset_password_csrf');
-
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && !verifyCsrfToken($_POST['csrf_token'] ?? null, 'reset_password_csrf')) {
     http_response_code(403);
     exit('Invalid security token. Refresh the page and try again.');
 }
 
+// Apply the reset-submission throttle before querying the token/profile table.
+$resetAllowed = true;
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $resetAllowed = zentrixRateLimitPair(
+        'password_reset_submit',
+        $tokenHash !== '' ? $tokenHash : 'missing-token',
+        zentrixClientNetworkIdentifier(),
+        10,
+        300,
+        900
+    );
+}
+
+// Check the token before displaying the new-password form.
+$profile = $resetAllowed ? findValidResetToken($tokenHash) : null;
+
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $password = $_POST['password'] ?? '';
     $confirmPassword = $_POST['confirm_password'] ?? '';
 
-    if (!$profile) {
+    if (!$resetAllowed) {
+        $error = 'Too many password reset attempts. Please wait 15 minutes and try again.';
+    } elseif (!$profile) {
         $error = 'This password reset link is invalid, expired, or has already been used. Please request a new one.';
     } elseif (strlen($password) < 8) {
         $error = 'Your new password must be at least 8 characters long.';
@@ -75,6 +90,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
     }
 }
+header('Cache-Control: no-store, no-cache, must-revalidate, max-age=0');
+header('Pragma: no-cache');
+header('Referrer-Policy: no-referrer');
 ?>
 <!-- The page displays either the reset form, an error, or a success message. -->
 <!DOCTYPE html>
@@ -89,6 +107,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <script src="https://unpkg.com/@phosphor-icons/web"></script>
     <link rel="stylesheet" href="css/style.css?v=20261118-auth-premium">
     <meta name="theme-color" content="#101014">
+    <meta name="referrer" content="no-referrer">
 </head>
 <body class="auth-reset-page">
 <main class="auth-layout">

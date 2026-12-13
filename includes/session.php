@@ -4,7 +4,7 @@ if (session_status() === PHP_SESSION_NONE) {
     $sessionLifetime = 60 * 60 * 24 * 30;
 
     ini_set('session.gc_maxlifetime', (string)$sessionLifetime);
-    ini_set('session.cookie_lifetime', (string)$sessionLifetime);
+    ini_set('session.cookie_lifetime', '0');
     ini_set('session.use_only_cookies', '1');
     ini_set('session.use_strict_mode', '1');
     ini_set('session.use_trans_sid', '0');
@@ -15,7 +15,7 @@ if (session_status() === PHP_SESSION_NONE) {
     );
 
     session_set_cookie_params([
-        'lifetime' => $sessionLifetime,
+        'lifetime' => 0,
         'path' => '/',
         'domain' => '',
         'secure' => $isSecure,
@@ -24,6 +24,27 @@ if (session_status() === PHP_SESSION_NONE) {
     ]);
 
     session_start();
+}
+
+// Authenticated sessions have a 30-day absolute cap and an idle timeout.
+// Normal sessions expire after 2 hours idle; "Keep me signed in" sessions
+// expire after 14 days idle. Existing sessions receive a fresh baseline once.
+if (session_status() === PHP_SESSION_ACTIVE && isset($_SESSION['user_id'])) {
+    $now = time();
+    $_SESSION['auth_started_at'] = (int)($_SESSION['auth_started_at'] ?? $now);
+    $_SESSION['last_activity_at'] = (int)($_SESSION['last_activity_at'] ?? $now);
+    $rememberMe = !empty($_SESSION['remember_me']);
+    $idleLimit = $rememberMe ? 60 * 60 * 24 * 14 : 60 * 60 * 2;
+    $absoluteLimit = 60 * 60 * 24 * 30;
+
+    if (($now - $_SESSION['last_activity_at']) > $idleLimit
+        || ($now - $_SESSION['auth_started_at']) > $absoluteLimit) {
+        $_SESSION = [];
+        session_regenerate_id(true);
+        $_SESSION['session_expired'] = true;
+    } else {
+        $_SESSION['last_activity_at'] = $now;
+    }
 }
 
 // Defense-in-depth CSRF check for browser POSTs. This is applied centrally so
