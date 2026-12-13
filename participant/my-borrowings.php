@@ -57,7 +57,8 @@ function statusClass($status) {
 }
 ?>
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#0d0916"><title>My Borrowings - Zentrix</title><link rel="stylesheet" href="../css/style.css?v=20261117-5"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css"></head>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#0d0916"><title>My Borrowings - Zentrix</title><link rel="stylesheet" href="../css/style.css?v=20261117-5"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css"><link rel="stylesheet" href="../css/participant-system.css?v=20261213-spa1">
+</head>
 <body class="participant-page borrowings-page">
 <?php include '../includes/participant-nav.php'; ?>
 <main class="borrowings-main">
@@ -102,6 +103,4 @@ function statusClass($status) {
   <?php endforeach; ?>
   </section>
  <?php endif; ?>
-</main><link rel="stylesheet" href="../css/participant-content-refresh.css?v=20261118-premium1">
-<link rel="stylesheet" href="../css/participant-polish.css?v=20261213-4">
-</body></html>
+</main></body></html>
