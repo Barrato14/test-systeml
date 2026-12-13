@@ -2,6 +2,11 @@
 // Distributed authentication throttling. Requires config/database.php first.
 function zentrixRateLimitKeyHash($scope, $identifier) {
     $secret = getenv('ZENTRIX_RATE_LIMIT_SECRET') ?: getenv('SUPABASE_SERVICE_ROLE_KEY');
+    if (!$secret) {
+        $envPath = __DIR__ . '/../.env';
+        $envValues = file_exists($envPath) ? parse_ini_file($envPath) : [];
+        $secret = $envValues['ZENTRIX_RATE_LIMIT_SECRET'] ?? ($envValues['SUPABASE_SERVICE_ROLE_KEY'] ?? '');
+    }
     if (!is_string($secret) || $secret === '') {
         return null;
     }
