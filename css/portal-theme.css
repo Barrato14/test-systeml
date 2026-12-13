@@ -583,7 +583,7 @@
 .admin-theme-toggle,.admin-logout-link{width:100%;display:flex;align-items:center;gap:9px;padding:11px;margin-top:9px;border:1px solid #49365e;border-radius:9px;background:#281d39;color:#eee5fa;text-decoration:none;font-size:12px;font-weight:700;cursor:pointer}
 .admin-logout-link{background:transparent;color:#fda4af}
 .admin-logout-form{margin:0}
-.admin-logout-link{font:inherit;text-align:left}
+.admin-logout-link{font-family:inherit;text-align:left}
 .admin-theme-toggle:hover{background:#342349}
 .admin-mobile-topbar{display:none}
 .admin-command-overlay{position:fixed;inset:0;z-index:2000;display:none;align-items:flex-start;justify-content:center;padding:15vh 18px 24px;background:rgba(7,4,13,.72);backdrop-filter:blur(7px)}
