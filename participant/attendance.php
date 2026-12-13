@@ -139,4 +139,5 @@ if (!empty($row['check_in_time']) && !empty($row['time_out'])) {
 <?php endforeach; endif; ?>
 </main>
 <link rel="stylesheet" href="../css/participant-content-refresh.css?v=20261118-premium1">
+<link rel="stylesheet" href="../css/participant-polish.css?v=20261213-4">
 </body></html>

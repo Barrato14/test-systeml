@@ -282,5 +282,6 @@ if (venueMap) venueMap.remove();
 @media(max-width:600px) { .my-event-map-overlay { padding:10px; } .my-event-map-body { padding:12px; } .participant-venue-map { min-height:230px; } }
 </style>
 <link rel="stylesheet" href="../css/participant-content-refresh.css?v=20261118-premium1">
+<link rel="stylesheet" href="../css/participant-polish.css?v=20261213-4">
 </body>
 </html>

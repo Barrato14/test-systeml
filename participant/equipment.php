@@ -286,5 +286,6 @@ borrowModal.addEventListener('show.bs.modal', function (event) {
 });
 </script>
 <link rel="stylesheet" href="../css/participant-content-refresh.css?v=20261118-premium1">
+<link rel="stylesheet" href="../css/participant-polish.css?v=20261213-4">
 </body>
 </html>
