@@ -168,7 +168,7 @@ function zentrixMfaConsumeRecoveryCode($profileId, $code)
         && !empty($response['data']);
 }
 
-function zentrixBeginAdminMfa($profile)
+function zentrixBeginAdminMfa($profile, $rememberMe = null)
 {
     session_regenerate_id(true);
     $_SESSION = [
@@ -177,7 +177,7 @@ function zentrixBeginAdminMfa($profile)
         'admin_mfa_email' => (string)($profile['email'] ?? ''),
         'admin_mfa_role' => (string)($profile['role'] ?? ''),
         'admin_mfa_name' => trim((string)($profile['first_name'] ?? '') . ' ' . (string)($profile['last_name'] ?? '')),
-        'admin_mfa_remember' => !empty($_POST['remember']),
+        'admin_mfa_remember' => $rememberMe === null ? !empty($_POST['remember']) : (bool)$rememberMe,
         'admin_mfa_started_at' => time(),
         'admin_mfa_csrf' => bin2hex(random_bytes(32))
     ];
@@ -194,6 +194,7 @@ function zentrixCompleteAdminMfaLogin()
     $remember = !empty($_SESSION['admin_mfa_remember']);
     if ($id === '' || $email === '' || normalizeZentrixRole($role) !== 'administrator') return false;
 
+    unset($_SESSION['admin_mfa_pending'], $_SESSION['admin_mfa_user_id'], $_SESSION['admin_mfa_email'], $_SESSION['admin_mfa_role'], $_SESSION['admin_mfa_name'], $_SESSION['admin_mfa_remember'], $_SESSION['admin_mfa_started_at'], $_SESSION['admin_mfa_csrf'], $_SESSION['admin_mfa_secret'], $_SESSION['admin_mfa_recovery_codes_once']);
     zentrixEstablishAuthenticatedSession($remember);
     $_SESSION['user_id'] = $id;
     $_SESSION['user_email'] = $email;
