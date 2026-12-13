@@ -29,7 +29,7 @@ $participantNavItems = [
 ];
 ?>
 <link rel="stylesheet" href="../css/participant-visual-refresh.css?v=20261213-1">
-<link rel="stylesheet" href="../css/participant-portal-unified.css?v=20261213-1">
+<link rel="stylesheet" href="../css/participant-portal-unified.css?v=20261213-2">
 <?php if (basename($_SERVER["PHP_SELF"] ?? "") === "dashboard.php"): ?><link rel="stylesheet" href="../css/participant-dashboard.css?v=20261213-3"><?php endif; ?>
 <aside class="participant-sidebar" aria-label="Participant sidebar">
  <div class="participant-sidebar-inner">
