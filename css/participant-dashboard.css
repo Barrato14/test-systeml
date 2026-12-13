@@ -195,3 +195,27 @@ html[data-participant-theme="light"] body.participant-page.zentrix-dashboard .pa
 html[data-participant-theme="light"] body.participant-page.zentrix-dashboard .participant-sidebar-link:hover,
 html[data-participant-theme="light"] body.participant-page.zentrix-dashboard .participant-sidebar-link.is-active{color:#fff!important}
 html[data-participant-theme="light"] body.participant-page.zentrix-dashboard .participant-sidebar-link.is-active>i{color:#fff!important}
+
+
+/* Dashboard-only color isolation: prevent the legacy participant purple theme
+   and Bootstrap bg-light utility from bleeding into the reference dashboard. */
+html:has(body.participant-page.zentrix-dashboard),
+html:has(body.participant-page.zentrix-dashboard) body{
+ background:#0b0912!important;
+}
+body.participant-page.zentrix-dashboard{
+ --p-bg:#0b0912!important;--p-surface:#171321!important;--p-raised:#201a2c!important;
+ background:#0b0912!important;
+ background-image:linear-gradient(135deg,#0b0912 0%,#100d19 58%,#0b0912 100%)!important;
+ background-color:#0b0912!important;
+}
+body.participant-page.zentrix-dashboard.bg-light,
+body.participant-page.zentrix-dashboard .participant-dashboard-shell,
+body.participant-page.zentrix-dashboard .zpx-main-column{
+ background:transparent!important;background-color:transparent!important;
+}
+body.participant-page.zentrix-dashboard .participant-dashboard-shell{isolation:isolate}
+body.participant-page.zentrix-dashboard .zpx-topbar{background:#100d19!important}
+body.participant-page.zentrix-dashboard .zpx-weather-strip .emis-weather-trigger{
+ background:#1b1725!important;border-color:rgba(190,174,238,.18)!important;color:#eee8f7!important;
+}
