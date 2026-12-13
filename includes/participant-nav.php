@@ -28,7 +28,7 @@ $participantNavItems = [
     // My Borrowings is intentionally omitted from the shared navigation.
 ];
 ?>
-<aside class="participant-sidebar" aria-label="Participant sidebar">
+<link rel="stylesheet" href="../css/participant-visual-refresh.css?v=20261213-1">\n<aside class="participant-sidebar" aria-label="Participant sidebar">
  <div class="participant-sidebar-inner">
   <a class="participant-brand" href="dashboard.php" aria-label="Zentrix Participant Dashboard">
    <span class="participant-brand-mark"><i class="bi bi-calendar2-check"></i></span>
