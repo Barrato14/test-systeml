@@ -405,7 +405,7 @@ $calendarJson = json_encode(
         <div class="zpx-top-actions">
             <button type="button" class="zpx-icon-button" data-open-notifications aria-label="Open notifications"><i class="bi bi-bell"></i><?php if ($unreadNotificationCount > 0): ?><span class="zpx-notification-dot"></span><?php endif; ?></button>
             <button type="button" class="zpx-icon-button" data-theme-toggle aria-label="Toggle appearance" aria-pressed="false"><i class="bi bi-moon-stars"></i></button>
-            <a class="zpx-profile-chip" href="face-registration.php"><span class="zpx-avatar zpx-avatar-small"><?= htmlspecialchars(strtoupper(substr((string)$firstName, 0, 1))) ?></span><span><?= htmlspecialchars((string)$firstName) ?></span><i class="bi bi-chevron-down"></i></a>
+            <div class="zpx-profile-chip"><span class="zpx-avatar zpx-avatar-small"><?= htmlspecialchars(strtoupper(substr((string)$firstName, 0, 1))) ?></span><span><?= htmlspecialchars((string)$firstName) ?></span></div>
         </div>
     </header>
 
@@ -771,8 +771,8 @@ document.addEventListener('DOMContentLoaded', function () {
  const events=Array.isArray(window.participantCalendarEvents)?window.participantCalendarEvents:(typeof participantCalendarEvents!=='undefined'?participantCalendarEvents:[]);
  let view=new Date(); view.setDate(1);
  let selected=new Date();
- const key=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
- const eventKey=e=>{const d=new Date(e.start);return new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Manila',year:'numeric',month:'2-digit',day:'2-digit'}).format(d);};
+ const key=d=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Manila',year:'numeric',month:'2-digit',day:'2-digit'}).format(d);
+ const eventKey=e=>key(new Date(e.start));
  function render(){
   title.textContent=new Intl.DateTimeFormat('en',{month:'long',year:'numeric'}).format(view);
   const first=new Date(view.getFullYear(),view.getMonth(),1);
@@ -788,7 +788,7 @@ document.addEventListener('DOMContentLoaded', function () {
    button.textContent=String(day);button.setAttribute('aria-label',date.toDateString());
    if(dateKey===todayKey)button.classList.add('is-today');
    if(dateKey===key(selected))button.classList.add('is-selected');
-   if(eventDays.has(new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Manila',year:'numeric',month:'2-digit',day:'2-digit'}).format(date)))button.classList.add('has-event');
+   if(eventDays.has(key(date)))button.classList.add('has-event');
    button.addEventListener('click',()=>{selected=date;render();});
    root.appendChild(button);
   }
