@@ -237,3 +237,6 @@ html[data-admin-theme="light"] body.admin-portal .admin-settings-appearance{bord
 html[data-admin-theme="light"] body.admin-portal .admin-theme-toggle{border-color:#e3d7ed!important;background:#f6f1fa!important;color:#4c3a5e!important}
 html[data-admin-theme="light"] body.admin-portal .admin-mobile-menu-panel{border-color:#e4d9ec!important;background:#fff!important}
 @media(max-width:900px){body.admin-portal .admin-settings-panel{position:absolute!important;left:auto!important;right:0!important;bottom:auto!important;top:calc(100% + 10px)!important;width:min(280px,calc(100vw - 32px))!important}}
+
+/* Keep the page content aligned to the 28px collapsed rail without horizontal overflow. */
+@media(min-width:901px){body.admin-portal main.admin-main-content,body.admin-portal main:not(.admin-main-content),body.admin-portal .audit-page{width:auto!important;max-width:none!important}}
