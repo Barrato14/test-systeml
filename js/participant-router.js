@@ -6,7 +6,7 @@
 (function () {
   'use strict';
 
-  var safeRoutes = new Set(['attendance.php', 'my-borrowings.php', 'browse-events.php', 'my-events.php', 'equipment.php']);
+  var safeRoutes = new Set(['dashboard.php', 'attendance.php', 'my-borrowings.php', 'browse-events.php', 'my-events.php', 'equipment.php']);
   var softNavigationSources = new Set(['dashboard.php', 'attendance.php', 'my-borrowings.php', 'browse-events.php', 'my-events.php', 'equipment.php']);
   var routeExtras = ['browseEventMapOverlay', 'myEventMapOverlay', 'borrowModal'];
   var activeRouteStyles = [];
@@ -43,6 +43,8 @@
     var incoming = doc.querySelector('.participant-page-topbar');
     if (current && incoming) {
       current.innerHTML = incoming.innerHTML;
+    } else if (current && !incoming) {
+      current.remove();
     } else if (!current && incoming) {
       var dashboardShell = document.querySelector('.participant-dashboard-shell');
       var anchor = dashboardShell || document.querySelector('body.participant-page main');
@@ -134,8 +136,10 @@
       var doc = new DOMParser().parseFromString(html, 'text/html');
       var nextUrl = new URL(response.url, window.location.href);
       var nextMain = doc.querySelector('body.participant-page main');
+      var nextDashboardShell = routeName(nextUrl) === 'dashboard.php' ? doc.querySelector('.participant-dashboard-shell') : null;
+      var nextView = nextDashboardShell || nextMain;
 
-      if (!isSafeUrl(nextUrl) || !nextMain || doc.querySelector('body:not(.participant-page)')) {
+      if (!isSafeUrl(nextUrl) || !nextMain || !nextView || doc.querySelector('body:not(.participant-page)')) {
         window.location.assign(url.href);
         return;
       }
@@ -148,7 +152,7 @@
 
       nextMain.setAttribute('data-zentrix-view', '');
       nextMain.setAttribute('aria-busy', 'false');
-      currentView.replaceWith(nextMain);
+      currentView.replaceWith(document.importNode(nextView, true));
 
       routeExtras.forEach(function (id) {
         var currentExtra = document.getElementById(id);
