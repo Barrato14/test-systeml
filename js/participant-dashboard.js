@@ -1,6 +1,16 @@
 /* Zentrix dashboard interactions; safe to mount repeatedly through the participant SPA. */
 (function(){
 'use strict';
+document.addEventListener('click', function(event){
+ const trigger=event.target.closest('[data-open-calendar], [data-bs-target="#participantCalendarModal"]');
+ if(!trigger)return;
+ const modalElement=document.getElementById('participantCalendarModal');
+ if(!modalElement||!window.bootstrap)return;
+ event.preventDefault();
+ event.stopPropagation();
+ window.bootstrap.Modal.getOrCreateInstance(modalElement).show();
+}, true);
+
 function readParticipantCalendarEvents(){
  const host=document.getElementById('participantCalendar');
  if(!host)return [];
@@ -150,7 +160,7 @@ function initParticipantDashboardCalendar() {
     });
 }
 
-window.addEventListener('zentrix:pagechange', initParticipantDashboardCalendar);
+document.addEventListener('zentrix:pagechange', initParticipantDashboardCalendar);
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initParticipantDashboardCalendar, { once: true });
 else initParticipantDashboardCalendar();
 
@@ -189,10 +199,10 @@ function initZpxMiniCalendar(){
  }
  document.querySelector('[data-mini-prev]')?.addEventListener('click',()=>{view.setMonth(view.getMonth()-1);render();});
  document.querySelector('[data-mini-next]')?.addEventListener('click',()=>{view.setMonth(view.getMonth()+1);render();});
- document.querySelectorAll('[data-open-calendar]').forEach(button=>button.addEventListener('click',()=>document.querySelector('[data-bs-target="#participantCalendarModal"]')?.click()));
+
  render();
 }
-window.addEventListener('zentrix:pagechange', initZpxMiniCalendar);
+document.addEventListener('zentrix:pagechange', initZpxMiniCalendar);
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initZpxMiniCalendar, { once: true });
 else initZpxMiniCalendar();
 

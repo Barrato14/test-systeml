@@ -172,7 +172,7 @@ try {
     </style>
 <link rel="stylesheet" href="../css/style.css?v=20261117-5">
 <link rel="stylesheet" href="../css/participant-system.css?v=20261215-sidebar-toggle">
-<link rel="stylesheet" href="../css/participant-unified.css?v=20261215-spa-layout">
+<link rel="stylesheet" href="../css/participant-unified.css?v=20261215-calendar-design-fix">
 </head>
 <body class="participant-page">
 <?php include '../includes/participant-nav.php'; ?>
