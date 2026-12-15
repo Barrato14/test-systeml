@@ -1427,7 +1427,7 @@ body.participant-page.zentrix-dashboard .zpx-avatar{
   color:var(--p-accent)!important;
 }
 /* Shared sidebar already owns notifications and appearance controls. */
-body.participant-page.zentrix-dashboard .zpx-top-actions{display:none!important}
+body.participant-page.zentrix-dashboard .zpx-top-actions{display:flex!important}
 body.participant-page.zentrix-dashboard .zpx-stat-card,
 body.participant-page.zentrix-dashboard .zpx-panel,
 body.participant-page.zentrix-dashboard .zpx-activity-card,
