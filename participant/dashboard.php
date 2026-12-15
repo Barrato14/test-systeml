@@ -390,7 +390,7 @@ $calendarJson = json_encode(
 <script src="https://cdn.jsdelivr.net/npm/@turf/turf@6/turf.min.js"></script>
 <link rel="stylesheet" href="../css/style.css?v=20261117-5">
 <link rel="stylesheet" href="../css/weather-widget.css?v=20261113-2">
-<link rel="stylesheet" href="../css/participant-dashboard.css?v=20261215-sidebar-toggle">
+<link rel="stylesheet" href="../css/participant-dashboard.css?v=20261215-dashboard-calendar">
 <link rel="stylesheet" href="../css/participant-system.css?v=20261215-sidebar-toggle">
 </head>
 <body class="bg-light participant-page zentrix-dashboard">
@@ -642,7 +642,7 @@ document.addEventListener('DOMContentLoaded', function () {
     });
 
     let calendar = null;
-    let reopenCalendarAfterDetails = false;
+    let pendingEventDetails = false;
 
     function formatPHT(date) {
         if (!date) return 'Not specified';
@@ -718,9 +718,16 @@ document.addEventListener('DOMContentLoaded', function () {
             mapLink.style.display = 'none';
         }
 
-        reopenCalendarAfterDetails = true;
+        pendingEventDetails = true;
         calendarModal.hide();
     }
+
+    calendarModalElement.addEventListener('hidden.bs.modal', function () {
+        if (pendingEventDetails) {
+            pendingEventDetails = false;
+            detailsModal.show();
+        }
+    });
 
     calendarModalElement.addEventListener('shown.bs.modal', function () {
         if (!calendar) {
@@ -754,9 +761,9 @@ document.addEventListener('DOMContentLoaded', function () {
     });
 
     detailsModalElement.addEventListener('hidden.bs.modal', function () {
-        if (reopenCalendarAfterDetails) {
-            reopenCalendarAfterDetails = false;
-            calendarModal.show();
+        if (window.participantVenueMap) {
+            window.participantVenueMap.remove();
+            window.participantVenueMap = null;
         }
     });
 });

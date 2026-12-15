@@ -334,3 +334,234 @@ body.participant-page.zentrix-dashboard .zpx-topbar{min-height:70px!important;he
 @media(prefers-reduced-motion:reduce){
  body.participant-page .participant-sidebar{transition:none!important}
 }
+
+/* --------------------------------------------------------------------------
+   Dashboard spacious layout + calendar dialog refinement.
+   These are the final dashboard-only overrides; no data or event behavior.
+   -------------------------------------------------------------------------- */
+body.participant-page.zentrix-dashboard .participant-dashboard-shell{
+  width:100%!important;max-width:1760px!important;margin:0 auto!important;
+  padding:0 clamp(24px,3.1vw,54px) 58px!important;
+}
+body.participant-page.zentrix-dashboard .zpx-topbar{
+  min-height:82px!important;height:82px!important;
+  margin:0 calc(-1 * clamp(24px,3.1vw,54px)) 26px!important;
+  padding:0 clamp(24px,3.1vw,54px)!important;
+}
+body.participant-page.zentrix-dashboard .zpx-welcome strong{font-size:17px!important}
+body.participant-page.zentrix-dashboard .zpx-welcome small{font-size:12px!important}
+body.participant-page.zentrix-dashboard .zpx-dashboard-grid{
+  grid-template-columns:minmax(0,1fr) minmax(310px,350px)!important;
+  gap:24px!important;align-items:start!important;
+}
+body.participant-page.zentrix-dashboard .zpx-weather-strip{margin-bottom:24px!important}
+body.participant-page.zentrix-dashboard .emis-weather-trigger{min-height:78px!important;padding:13px 18px!important}
+body.participant-page.zentrix-dashboard .zpx-stat-grid{gap:16px!important;margin-bottom:30px!important}
+body.participant-page.zentrix-dashboard .zpx-stat-card{
+  min-height:126px!important;padding:20px 21px!important;border-radius:17px!important;
+}
+body.participant-page.zentrix-dashboard .zpx-stat-heading{font-size:13px!important}
+body.participant-page.zentrix-dashboard .zpx-stat-heading i{font-size:18px!important}
+body.participant-page.zentrix-dashboard .zpx-stat-card>strong{font-size:29px!important;margin:13px 0 12px!important}
+body.participant-page.zentrix-dashboard .zpx-stat-foot{font-size:11px!important}
+body.participant-page.zentrix-dashboard .zpx-stat-track{width:58px!important;height:6px!important}
+body.participant-page.zentrix-dashboard .zpx-section{margin-bottom:32px!important}
+body.participant-page.zentrix-dashboard .zpx-section-heading{margin-bottom:17px!important}
+body.participant-page.zentrix-dashboard .zpx-eyebrow{font-size:10px!important;margin-bottom:7px!important}
+body.participant-page.zentrix-dashboard .zpx-section-heading h1,
+body.participant-page.zentrix-dashboard .zpx-section-heading h2{font-size:23px!important}
+body.participant-page.zentrix-dashboard .zpx-section-heading>a{font-size:12px!important}
+body.participant-page.zentrix-dashboard .zpx-feature-grid{gap:18px!important}
+body.participant-page.zentrix-dashboard .zpx-panel{
+  padding:22px!important;border-radius:18px!important;
+}
+body.participant-page.zentrix-dashboard .zpx-panel-heading{margin-bottom:18px!important}
+body.participant-page.zentrix-dashboard .zpx-panel-heading h2{font-size:15px!important}
+body.participant-page.zentrix-dashboard .zpx-panel-heading>button,
+body.participant-page.zentrix-dashboard .zpx-panel-heading>a{width:32px!important;height:32px!important}
+body.participant-page.zentrix-dashboard .zpx-news-item{gap:12px!important;padding:15px 0!important}
+body.participant-page.zentrix-dashboard .zpx-news-icon{width:36px!important;height:36px!important;flex-basis:36px!important;font-size:15px!important}
+body.participant-page.zentrix-dashboard .zpx-news-item strong,
+body.participant-page.zentrix-dashboard .zpx-event-copy strong{font-size:13px!important}
+body.participant-page.zentrix-dashboard .zpx-news-item p{font-size:12px!important;line-height:1.6!important}
+body.participant-page.zentrix-dashboard .zpx-news-item time{font-size:10px!important}
+body.participant-page.zentrix-dashboard .zpx-event-row{gap:13px!important;padding:12px!important}
+body.participant-page.zentrix-dashboard .zpx-event-date{width:44px!important;height:48px!important;flex-basis:44px!important}
+body.participant-page.zentrix-dashboard .zpx-event-date b{font-size:16px!important}
+body.participant-page.zentrix-dashboard .zpx-event-date small{font-size:10px!important}
+body.participant-page.zentrix-dashboard .zpx-event-copy small{font-size:11px!important}
+body.participant-page.zentrix-dashboard .zpx-empty{gap:9px!important;padding:24px 8px!important}
+body.participant-page.zentrix-dashboard .zpx-empty>i{font-size:23px!important}
+body.participant-page.zentrix-dashboard .zpx-empty strong{font-size:13px!important}
+body.participant-page.zentrix-dashboard .zpx-empty span,
+body.participant-page.zentrix-dashboard .zpx-empty a{font-size:11px!important}
+body.participant-page.zentrix-dashboard .zpx-panel-link{font-size:11px!important}
+body.participant-page.zentrix-dashboard .zpx-activity-grid{gap:15px!important}
+body.participant-page.zentrix-dashboard .zpx-activity-card{min-height:176px!important;padding:19px!important;border-radius:16px!important}
+body.participant-page.zentrix-dashboard .zpx-activity-icon{width:38px!important;height:38px!important;font-size:16px!important}
+body.participant-page.zentrix-dashboard .zpx-activity-kind{font-size:10px!important}
+body.participant-page.zentrix-dashboard .zpx-activity-card>strong{font-size:14px!important}
+body.participant-page.zentrix-dashboard .zpx-activity-card p{font-size:11px!important;line-height:1.6!important}
+body.participant-page.zentrix-dashboard .zpx-activity-card>small{font-size:10px!important}
+body.participant-page.zentrix-dashboard .zpx-quick-links{gap:12px!important}
+body.participant-page.zentrix-dashboard .zpx-quick-links a{padding:14px!important;font-size:11px!important;border-radius:12px!important}
+body.participant-page.zentrix-dashboard .zpx-right-rail{gap:18px!important;top:22px!important}
+body.participant-page.zentrix-dashboard .zpx-calendar-panel{padding:22px!important}
+body.participant-page.zentrix-dashboard .zpx-calendar-heading{margin-bottom:18px!important}
+body.participant-page.zentrix-dashboard .zpx-calendar-heading h2{font-size:15px!important}
+body.participant-page.zentrix-dashboard .zpx-calendar-heading button{width:32px!important;height:32px!important}
+body.participant-page.zentrix-dashboard .zpx-weekdays{font-size:10px!important;padding-bottom:12px!important}
+body.participant-page.zentrix-dashboard .zpx-calendar-days{row-gap:8px!important;padding:14px 0!important}
+body.participant-page.zentrix-dashboard .zpx-day,
+body.participant-page.zentrix-dashboard .zpx-day-blank{height:36px!important}
+body.participant-page.zentrix-dashboard .zpx-day{font-size:11px!important}
+body.participant-page.zentrix-dashboard .zpx-calendar-legend{font-size:10px!important;padding:12px 0!important}
+body.participant-page.zentrix-dashboard .zpx-calendar-open{padding:12px!important;font-size:11px!important;border-radius:11px!important}
+body.participant-page.zentrix-dashboard .zpx-today-heading h2{font-size:15px!important}
+body.participant-page.zentrix-dashboard .zpx-today-event strong{font-size:12px!important}
+body.participant-page.zentrix-dashboard .zpx-today-event small{font-size:10px!important}
+body.participant-page.zentrix-dashboard .zpx-no-today{font-size:11px!important}
+body.participant-page.zentrix-dashboard .zpx-no-today strong{font-size:12px!important}
+body.participant-page.zentrix-dashboard .zpx-profile-panel strong{font-size:13px!important}
+body.participant-page.zentrix-dashboard .zpx-profile-panel p{font-size:10px!important}
+body.participant-page.zentrix-dashboard .zpx-profile-panel>a{font-size:11px!important}
+
+/* Full calendar modal: spacious, legible, and independently dismissible. */
+body.participant-page.zentrix-dashboard #participantCalendarModal{z-index:1065!important}
+body.participant-page.zentrix-dashboard #participantCalendarModal .modal-dialog{
+  width:calc(100vw - 72px)!important;max-width:1540px!important;
+  margin:24px auto!important;
+}
+body.participant-page.zentrix-dashboard #participantCalendarModal .modal-content{
+  overflow:hidden!important;border:1px solid rgba(190,174,238,.24)!important;
+  border-radius:22px!important;background:#171321!important;color:#f6f2ff!important;
+  box-shadow:0 28px 90px rgba(0,0,0,.58)!important;
+}
+body.participant-page.zentrix-dashboard #participantCalendarModal .modal-header{
+  min-height:94px!important;padding:22px 28px!important;
+  background:linear-gradient(120deg,#241b38,#171321)!important;
+  border-bottom:1px solid rgba(190,174,238,.18)!important;
+}
+body.participant-page.zentrix-dashboard #participantCalendarModal .modal-title{
+  color:#fff!important;font-size:21px!important;font-weight:780!important;
+}
+body.participant-page.zentrix-dashboard #participantCalendarModal .modal-header small{
+  color:#b9adc9!important;font-size:12px!important;
+}
+body.participant-page.zentrix-dashboard #participantCalendarModal .btn-close{
+  width:38px!important;height:38px!important;padding:10px!important;
+  border:1px solid rgba(190,174,238,.2)!important;border-radius:11px!important;
+  background-color:rgba(255,255,255,.07)!important;opacity:1!important;
+}
+body.participant-page.zentrix-dashboard #participantCalendarModal .modal-body{
+  padding:24px 28px 30px!important;background:#171321!important;
+}
+body.participant-page.zentrix-dashboard #participantCalendar{
+  min-height:620px!important;padding:18px!important;border-radius:15px!important;
+  background:#100d18!important;border:1px solid rgba(190,174,238,.16)!important;
+}
+body.participant-page.zentrix-dashboard #participantCalendar .fc-toolbar{
+  gap:14px!important;flex-wrap:wrap!important;margin-bottom:22px!important;
+}
+body.participant-page.zentrix-dashboard #participantCalendar .fc-toolbar-title{
+  color:#f7f2ff!important;font-size:23px!important;font-weight:760!important;
+}
+body.participant-page.zentrix-dashboard #participantCalendar .fc-button-primary{
+  min-height:38px!important;padding:8px 13px!important;border-radius:9px!important;
+  background:#2a213b!important;border:1px solid rgba(190,174,238,.2)!important;
+  color:#e9e0f8!important;font-size:12px!important;font-weight:700!important;
+  box-shadow:none!important;text-transform:capitalize!important;
+}
+body.participant-page.zentrix-dashboard #participantCalendar .fc-button-primary:hover,
+body.participant-page.zentrix-dashboard #participantCalendar .fc-button-primary:focus{
+  background:#493568!important;border-color:#9878d2!important;
+}
+body.participant-page.zentrix-dashboard #participantCalendar .fc-col-header-cell{
+  background:#211a2d!important;
+}
+body.participant-page.zentrix-dashboard #participantCalendar .fc-col-header-cell-cushion{
+  padding:13px 5px!important;color:#cfc3df!important;font-size:11px!important;
+  font-weight:750!important;text-decoration:none!important;text-transform:uppercase!important;
+  letter-spacing:.08em!important;
+}
+body.participant-page.zentrix-dashboard #participantCalendar .fc-daygrid-day-number{
+  padding:10px!important;color:#e8e0f1!important;font-size:12px!important;text-decoration:none!important;
+}
+body.participant-page.zentrix-dashboard #participantCalendar .fc-daygrid-day-frame{min-height:104px!important}
+body.participant-page.zentrix-dashboard #participantCalendar .fc-day-today{background:rgba(133,104,205,.12)!important}
+body.participant-page.zentrix-dashboard #participantCalendar .fc-day-today .fc-daygrid-day-number{
+  color:#d4bcff!important;font-weight:850!important;
+}
+body.participant-page.zentrix-dashboard #participantCalendar .fc-daygrid-event{
+  margin:3px 5px!important;padding:4px 7px!important;border:0!important;
+  border-radius:6px!important;background:#7355ad!important;color:#fff!important;
+  font-size:11px!important;font-weight:650!important;
+}
+body.participant-page.zentrix-dashboard #participantCalendar .fc-event-title{font-weight:700!important}
+body.participant-page.zentrix-dashboard #participantCalendar .fc-scrollgrid,
+body.participant-page.zentrix-dashboard #participantCalendar td,
+body.participant-page.zentrix-dashboard #participantCalendar th{
+  border-color:rgba(190,174,238,.15)!important;
+}
+body.participant-page.zentrix-dashboard #participantCalendarModal .calendar-legend{
+  gap:18px!important;margin:0 0 16px!important;font-size:11px!important;
+}
+body.participant-page.zentrix-dashboard #participantCalendarModal #noCalendarEvents{
+  padding:18px!important;border-radius:12px!important;background:#211a2d!important;
+  border-color:rgba(190,174,238,.2)!important;color:#d9d0e8!important;
+}
+body.participant-page.zentrix-dashboard #participantEventDetailsModal{z-index:1075!important}
+body.participant-page.zentrix-dashboard #participantEventDetailsModal .modal-dialog{
+  width:calc(100vw - 48px)!important;max-width:900px!important;margin:24px auto!important;
+}
+body.participant-page.zentrix-dashboard #participantEventDetailsModal .modal-content{
+  overflow:hidden!important;border:1px solid rgba(190,174,238,.22)!important;
+  border-radius:20px!important;background:#171321!important;
+}
+body.participant-page.zentrix-dashboard #participantEventDetailsModal .modal-header{
+  min-height:86px!important;padding:20px 26px!important;
+  background:linear-gradient(120deg,#302044,#1d1729)!important;
+}
+body.participant-page.zentrix-dashboard #participantEventDetailsModal .modal-title{
+  color:#fff!important;font-size:20px!important;font-weight:780!important;
+}
+body.participant-page.zentrix-dashboard #participantEventDetailsModal .modal-body{
+  padding:26px!important;background:#171321!important;
+}
+body.participant-page.zentrix-dashboard #participantEventDetailsModal .modal-body .border{
+  border-color:rgba(190,174,238,.2)!important;background:#211a2d!important;border-radius:12px!important;
+}
+body.participant-page.zentrix-dashboard #participantEventDetailsModal .modal-body strong{
+  color:#f6f2ff!important;font-size:13px!important;
+}
+body.participant-page.zentrix-dashboard #participantEventDetailsModal .modal-footer{
+  padding:16px 26px!important;background:#171321!important;border-color:rgba(190,174,238,.18)!important;
+}
+@media(max-width:1200px){
+ body.participant-page.zentrix-dashboard .zpx-dashboard-grid{grid-template-columns:minmax(0,1fr) 300px!important;gap:18px!important}
+ body.participant-page.zentrix-dashboard .zpx-stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ body.participant-page.zentrix-dashboard .zpx-feature-grid{grid-template-columns:1fr!important}
+}
+@media(max-width:900px){
+ body.participant-page.zentrix-dashboard .participant-dashboard-shell{padding:0 22px 42px!important}
+ body.participant-page.zentrix-dashboard .zpx-topbar{margin:0 -22px 22px!important;padding:0 22px!important}
+ body.participant-page.zentrix-dashboard .zpx-dashboard-grid{grid-template-columns:1fr!important}
+ body.participant-page.zentrix-dashboard .zpx-right-rail{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ body.participant-page.zentrix-dashboard #participantCalendarModal .modal-dialog{width:calc(100vw - 28px)!important;margin:14px auto!important}
+ body.participant-page.zentrix-dashboard #participantCalendar{min-height:540px!important}
+}
+@media(max-width:600px){
+ body.participant-page.zentrix-dashboard .participant-dashboard-shell{padding:0 14px 32px!important}
+ body.participant-page.zentrix-dashboard .zpx-topbar{margin:0 -14px 18px!important;padding:0 14px!important}
+ body.participant-page.zentrix-dashboard .zpx-stat-grid{grid-template-columns:1fr 1fr!important;gap:10px!important}
+ body.participant-page.zentrix-dashboard .zpx-stat-card{padding:15px!important;min-height:108px!important}
+ body.participant-page.zentrix-dashboard .zpx-stat-card>strong{font-size:23px!important}
+ body.participant-page.zentrix-dashboard .zpx-right-rail{grid-template-columns:1fr!important}
+ body.participant-page.zentrix-dashboard #participantCalendarModal .modal-dialog,
+ body.participant-page.zentrix-dashboard #participantEventDetailsModal .modal-dialog{width:calc(100vw - 16px)!important;margin:8px auto!important}
+ body.participant-page.zentrix-dashboard #participantCalendarModal .modal-body{padding:10px!important}
+ body.participant-page.zentrix-dashboard #participantCalendar{padding:8px!important;min-height:480px!important}
+ body.participant-page.zentrix-dashboard #participantCalendar .fc-toolbar-title{font-size:17px!important}
+ body.participant-page.zentrix-dashboard #participantCalendar .fc-daygrid-day-frame{min-height:68px!important}
+ body.participant-page.zentrix-dashboard #participantCalendar .fc-daygrid-day-number{padding:5px!important}
+}
