@@ -162,7 +162,6 @@
       }
 
       addPageStyles(doc, nextUrl);
-      await loadPageScripts(doc, nextUrl);
       updatePageBanner(doc);
       document.title = doc.title || 'Zentrix Participant Portal';
       document.body.className = doc.body.className;
@@ -181,6 +180,8 @@
           document.body.appendChild(importedExtra);
         }
       });
+
+      await loadPageScripts(doc, nextUrl);
 
       if (options.push !== false) {
         window.history.pushState({ zentrixParticipant: true }, '', url.href);
