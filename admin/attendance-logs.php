@@ -269,6 +269,7 @@ function formatManilaTime($utcString) {
         }
     </style>
     <link rel="stylesheet" href="../css/portal-theme.css?v=20261117-2">
+    <link rel="stylesheet" href="../css/admin-portal-polish.css?v=20261215-1">
 </head>
 <body class="admin-portal">
 <?php require_once __DIR__ . '/../includes/admin-nav.php'; ?>
