@@ -150,7 +150,7 @@ function initParticipantDashboardCalendar() {
     });
 }
 
-window.addEventListener('zentrix:pagechange', initParticipantDashboardCalendar);
+document.addEventListener('zentrix:pagechange', initParticipantDashboardCalendar);
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initParticipantDashboardCalendar, { once: true });
 else initParticipantDashboardCalendar();
 
@@ -192,7 +192,7 @@ function initZpxMiniCalendar(){
  document.querySelectorAll('[data-open-calendar]').forEach(button=>button.addEventListener('click',()=>document.querySelector('[data-bs-target="#participantCalendarModal"]')?.click()));
  render();
 }
-window.addEventListener('zentrix:pagechange', initZpxMiniCalendar);
+document.addEventListener('zentrix:pagechange', initZpxMiniCalendar);
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initZpxMiniCalendar, { once: true });
 else initZpxMiniCalendar();
 
