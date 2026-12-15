@@ -92,7 +92,7 @@ $totalRecordedRemainder = $totalRecordedMinutes % 60;
 .attendance-empty{padding:22px;color:#bba9cc;text-align:center;font-size:13px}
 @media(max-width:650px){.attendance-page{margin:24px auto;padding:0 13px}.attendance-heading{align-items:start;flex-direction:column}.attendance-summary{width:100%;text-align:left}.attendance-summary strong,.attendance-summary span{display:inline;margin-right:5px}}
 </style>
-<link rel="stylesheet" href="../css/participant-system.css?v=20261215-sidebar-toggle">
+<link rel="stylesheet" href="../css/participant-system.css?v=20261215-sidebar-fixed">
 </head>
 <body class="participant-page">
 <?php include '../includes/participant-nav.php'; ?>
