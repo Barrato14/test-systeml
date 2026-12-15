@@ -1,7 +1,6 @@
-/* Zentrix participant soft-navigation pilot.
- * Only pages with a single main region and no page-specific inline JS are routed here.
- * Complex maps, camera, geolocation and form workflows retain normal PHP navigation
- * until their scripts have explicit mount/unmount lifecycles.
+/* Zentrix participant SPA shell.
+ * Core workspace pages share persistent navigation and swap their main view.
+ * Camera, geolocation, check-in and time-out workflows retain normal PHP navigation.
  */
 (function () {
   'use strict';
@@ -86,6 +85,24 @@
     });
   }
 
+  async function loadPageScripts(doc, baseUrl) {
+    var scripts = Array.from(doc.querySelectorAll('script[src]'));
+    for (var i = 0; i < scripts.length; i++) {
+      var source = new URL(scripts[i].getAttribute('src'), baseUrl.href).href;
+      var exists = Array.from(document.scripts).some(function (script) { return script.src === source; });
+      if (exists) continue;
+      await new Promise(function (resolve, reject) {
+        var script = document.createElement('script');
+        script.src = source;
+        script.async = false;
+        script.dataset.zentrixLoaded = 'true';
+        script.onload = resolve;
+        script.onerror = function () { reject(new Error('Unable to load page dependency: ' + source)); };
+        document.body.appendChild(script);
+      });
+    }
+  }
+
   function showProgress() {
     var progress = document.querySelector('.participant-router-progress');
     if (progress) progress.classList.add('is-active');
@@ -145,6 +162,7 @@
       }
 
       addPageStyles(doc, nextUrl);
+      await loadPageScripts(doc, nextUrl);
       updatePageBanner(doc);
       document.title = doc.title || 'Zentrix Participant Portal';
       document.body.className = doc.body.className;
