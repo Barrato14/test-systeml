@@ -1651,3 +1651,73 @@ body.participant-page .participant-sidebar.has-open-settings{
   body.participant-page .participant-sidebar-toggle{display:none!important}
   body.participant-page .participant-mobile-topbar{display:flex!important}
 }
+
+
+/* FIXED SIDEBAR CONTRACT — opening the drawer must never move the page or its contents. */
+body.participant-page,
+body.participant-page.zentrix-dashboard{
+  padding-left:28px!important;
+  transition:none!important;
+}
+body.participant-page .participant-sidebar,
+body.participant-page.zentrix-dashboard .participant-sidebar{
+  position:fixed!important;
+  inset:0 auto 0 0!important;
+  top:0!important;bottom:0!important;
+  height:100dvh!important;
+  max-height:100dvh!important;
+  margin:0!important;
+  transform:none!important;
+  will-change:auto!important;
+  transition:width .18s ease,opacity .12s ease,visibility .12s ease!important;
+}
+body.participant-page .participant-sidebar-inner,
+body.participant-page.zentrix-dashboard .participant-sidebar-inner{
+  position:absolute!important;
+  inset:0 auto 0 0!important;
+  width:252px!important;min-width:252px!important;
+  height:100%!important;
+  transform:none!important;
+}
+body.participant-page .participant-sidebar .participant-brand,
+body.participant-page.zentrix-dashboard .participant-sidebar .participant-brand,
+body.participant-page .participant-sidebar-link,
+body.participant-page.zentrix-dashboard .participant-sidebar-link,
+body.participant-page .participant-sidebar-profile,
+body.participant-page.zentrix-dashboard .participant-sidebar-profile{
+  padding-left:12px!important;
+  padding-right:12px!important;
+  margin-left:0!important;
+  transform:none!important;
+  transition:background .18s ease,color .18s ease,border-color .18s ease!important;
+}
+body.participant-page .participant-sidebar .participant-brand,
+body.participant-page.zentrix-dashboard .participant-sidebar .participant-brand{
+  padding-left:4px!important;
+}
+body.participant-page .participant-sidebar-link>i,
+body.participant-page.zentrix-dashboard .participant-sidebar-link>i,
+body.participant-page .participant-sidebar-profile>i,
+body.participant-page.zentrix-dashboard .participant-sidebar-profile>i{
+  flex:0 0 22px!important;
+  width:22px!important;
+  min-width:22px!important;
+  margin:0!important;
+  transform:none!important;
+}
+body.participant-page .participant-sidebar:not(.has-open-settings) .participant-sidebar-link,
+body.participant-page.zentrix-dashboard .participant-sidebar:not(.has-open-settings) .participant-sidebar-link{
+  padding-left:12px!important;
+}
+body.participant-page .participant-sidebar-toggle{
+  transition:background .16s ease!important;
+  transform:translateY(-50%)!important;
+}
+body.participant-page.participant-sidebar-expanded,
+body.participant-page.zentrix-dashboard.participant-sidebar-expanded{
+  padding-left:28px!important;
+}
+@media(max-width:900px){
+  body.participant-page,
+  body.participant-page.zentrix-dashboard{padding-left:0!important}
+}
