@@ -391,7 +391,7 @@ $calendarJson = json_encode(
 <link rel="stylesheet" href="../css/style.css?v=20261117-5">
 <link rel="stylesheet" href="../css/weather-widget.css?v=20261113-2">
 <link rel="stylesheet" href="../css/participant-dashboard.css?v=20261215-unified">
-<link rel="stylesheet" href="../css/participant-system.css?v=20261215-unified">
+<link rel="stylesheet" href="../css/participant-system.css?v=20261215-sidebar-toggle">
 </head>
 <body class="bg-light participant-page zentrix-dashboard">
 
@@ -404,8 +404,6 @@ $calendarJson = json_encode(
             <div><strong>Hi, <?= htmlspecialchars((string)$firstName) ?>! <span aria-hidden="true">👋</span></strong><small>Welcome back to Zentrix</small></div>
         </div>
         <div class="zpx-top-actions">
-            <button type="button" class="zpx-icon-button" data-open-notifications aria-label="Open notifications"><i class="bi bi-bell"></i><?php if ($unreadNotificationCount > 0): ?><span class="zpx-notification-dot"></span><?php endif; ?></button>
-            <button type="button" class="zpx-icon-button" data-theme-toggle aria-label="Toggle appearance" aria-pressed="false"><i class="bi bi-moon-stars"></i></button>
             <div class="zpx-profile-chip"><span class="zpx-avatar zpx-avatar-small"><?= htmlspecialchars(strtoupper(substr((string)$firstName, 0, 1))) ?></span><span><?= htmlspecialchars((string)$firstName) ?></span></div>
         </div>
     </header>
