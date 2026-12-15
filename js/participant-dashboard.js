@@ -12,12 +12,11 @@ window.participantCalendarEvents = [];
 function initParticipantDashboardCalendar() {
     const participantCalendarEvents = readParticipantCalendarEvents();
     window.participantCalendarEvents = participantCalendarEvents;
-
+    const calendarModalElement = document.getElementById('participantCalendarModal');
+    const detailsModalElement = document.getElementById('participantEventDetailsModal');
     if (!calendarModalElement || !detailsModalElement || !window.bootstrap || !window.FullCalendar) return;
     if (calendarModalElement.dataset.zentrixCalendarMounted === 'true') return;
     calendarModalElement.dataset.zentrixCalendarMounted = 'true';
-    const calendarModalElement = document.getElementById('participantCalendarModal');
-    const detailsModalElement = document.getElementById('participantEventDetailsModal');
     const calendarModal = bootstrap.Modal.getOrCreateInstance(calendarModalElement);
     const detailsModal = bootstrap.Modal.getOrCreateInstance(detailsModalElement);
     detailsModalElement.addEventListener('shown.bs.modal', function () {
