@@ -31,56 +31,51 @@ if ($adminRole === 'event organizer') {
 }
 ?>
 <aside id="emis-admin-sidebar" class="admin-sidebar" aria-label="Zentrix workspace navigation">
-    <div class="admin-sidebar-inner">
-        <a class="admin-brand" href="<?= htmlspecialchars($adminHomePage) ?>" aria-label="Zentrix Workspace">
-            <span class="admin-brand-mark"><i class="bi bi-shield-check"></i></span>
-            <span class="admin-brand-copy"><strong>Zentrix</strong><small><?= htmlspecialchars($adminWorkspaceLabel) ?></small></span>
-        </a>
-        <div class="admin-nav-caption">WORKSPACE</div>
-        <nav class="admin-sidebar-nav">
-            <?php foreach ($adminNavItems as [$href, $label, $icon]): ?>
-                <a href="<?= htmlspecialchars($href) ?>" class="admin-sidebar-link <?= $adminCurrentPage === $href ? 'is-active' : '' ?>" title="<?= htmlspecialchars($label) ?>">
-                    <i class="bi <?= htmlspecialchars($icon) ?>"></i><span><?= htmlspecialchars($label) ?></span>
-                </a>
-            <?php endforeach; ?>
-        </nav>
-        <div class="admin-sidebar-bottom">
-            <div class="admin-sidebar-user">
-                <i class="bi bi-person-badge"></i>
-                <span><strong><?= htmlspecialchars($_SESSION['user_name'] ?? 'Administrator') ?></strong><small><?= htmlspecialchars(ucwords($adminRole)) ?></small></span>
-            </div>
-            <details class="admin-settings">
-                <summary class="admin-sidebar-link" title="Settings"><i class="bi bi-gear"></i><span>Settings</span></summary>
-                <div class="admin-settings-panel">
-                    <div class="admin-settings-title">Appearance</div>
-                    <button type="button" class="admin-theme-toggle" data-admin-theme-toggle><i class="bi bi-moon-stars"></i><span>Dark mode</span></button>
-                    <form method="POST" action="../logout.php" class="admin-logout-form"><input type="hidden" name="csrf_token" value="<?= htmlspecialchars(csrfToken('logout_csrf'), ENT_QUOTES, 'UTF-8') ?>"><button type="submit" class="admin-logout-link"><i class="bi bi-box-arrow-right"></i>Sign out</button></form>
-                </div>
-            </details>
-        </div>
+ <div class="admin-sidebar-inner">
+  <a class="admin-brand" href="<?= htmlspecialchars($adminHomePage) ?>" aria-label="Zentrix Workspace">
+   <span class="admin-brand-mark"><i class="bi bi-calendar2-check"></i></span>
+   <span class="admin-brand-copy"><strong>Zentrix</strong><small><?= htmlspecialchars($adminWorkspaceLabel) ?></small></span>
+  </a>
+  <span class="admin-sidebar-caption">WORKSPACE</span>
+  <nav class="admin-sidebar-nav" aria-label="Admin navigation">
+   <?php foreach ($adminNavItems as [$href, $label, $icon]): ?>
+    <a href="<?= htmlspecialchars($href) ?>" class="admin-sidebar-link <?= $adminCurrentPage === $href ? 'is-active' : '' ?>" <?= $adminCurrentPage === $href ? 'aria-current="page"' : '' ?> title="<?= htmlspecialchars($label) ?>">
+     <i class="bi <?= htmlspecialchars($icon) ?>"></i><span><?= htmlspecialchars($label) ?></span>
+    </a>
+   <?php endforeach; ?>
+  </nav>
+  <div class="admin-sidebar-bottom">
+   <div class="admin-sidebar-profile"><i class="bi bi-person-circle"></i><span><?= htmlspecialchars($_SESSION['user_name'] ?? 'Administrator') ?></span></div>
+   <details class="admin-settings">
+    <summary class="admin-sidebar-link" title="Settings"><i class="bi bi-gear"></i><span>Settings</span></summary>
+    <div class="admin-settings-panel">
+     <div class="admin-settings-heading">Settings</div>
+     <div class="admin-settings-appearance"><span><i class="bi bi-circle-half"></i> Appearance</span><button type="button" class="admin-theme-toggle" data-admin-theme-toggle><i class="bi bi-moon-stars"></i><span>Dark mode</span></button></div>
+     <form method="POST" action="../logout.php" class="admin-logout-form"><input type="hidden" name="csrf_token" value="<?= htmlspecialchars(csrfToken('logout_csrf'), ENT_QUOTES, 'UTF-8') ?>"><button type="submit" class="admin-settings-logout"><i class="bi bi-box-arrow-right"></i>Sign out</button></form>
     </div>
+   </details>
+  </div>
+ </div>
 </aside>
+<button type="button" class="admin-sidebar-toggle" id="adminSidebarToggle" aria-controls="emis-admin-sidebar" aria-expanded="false" aria-label="Expand navigation" title="Expand navigation"><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
 
 <header id="emis-admin-mobile-topbar" class="admin-mobile-topbar">
-    <a class="admin-mobile-brand" href="<?= htmlspecialchars($adminHomePage) ?>"><span class="admin-brand-mark"><i class="bi bi-shield-check"></i></span><span><strong>Zentrix</strong><small><?= $adminRole === 'event organizer' ? 'Organizer' : 'Admin' ?></small></span></a>
-    <div class="admin-mobile-actions">
-        <details class="admin-mobile-settings">
-            <summary aria-label="Settings"><i class="bi bi-gear"></i></summary>
-            <div class="admin-settings-panel">
-                <div class="admin-settings-title">Appearance</div>
-                <button type="button" class="admin-theme-toggle" data-admin-theme-toggle><i class="bi bi-moon-stars"></i><span>Dark mode</span></button>
-                <form method="POST" action="../logout.php" class="admin-logout-form"><input type="hidden" name="csrf_token" value="<?= htmlspecialchars(csrfToken('logout_csrf'), ENT_QUOTES, 'UTF-8') ?>"><button type="submit" class="admin-logout-link"><i class="bi bi-box-arrow-right"></i>Sign out</button></form>
-            </div>
-        </details>
-        <details class="admin-mobile-menu">
-            <summary aria-label="Open navigation"><i class="bi bi-list"></i></summary>
-            <nav class="admin-mobile-menu-panel">
-                <?php foreach ($adminNavItems as [$href, $label, $icon]): ?>
-                    <a href="<?= htmlspecialchars($href) ?>" class="<?= $adminCurrentPage === $href ? 'is-active' : '' ?>"><i class="bi <?= htmlspecialchars($icon) ?>"></i><?= htmlspecialchars($label) ?></a>
-                <?php endforeach; ?>
-            </nav>
-        </details>
-    </div>
+ <a class="admin-mobile-brand" href="<?= htmlspecialchars($adminHomePage) ?>"><span class="admin-brand-mark"><i class="bi bi-calendar2-check"></i></span><span class="admin-brand-copy"><strong>Zentrix</strong><small><?= htmlspecialchars($adminWorkspaceLabel) ?></small></span></a>
+ <div class="admin-mobile-actions">
+  <details class="admin-mobile-settings">
+   <summary aria-label="Open settings"><i class="bi bi-gear"></i></summary>
+   <div class="admin-settings-panel">
+    <div class="admin-settings-heading">Settings</div>
+    <div class="admin-settings-appearance"><span><i class="bi bi-circle-half"></i> Appearance</span><button type="button" class="admin-theme-toggle" data-admin-theme-toggle><i class="bi bi-moon-stars"></i><span>Dark mode</span></button></div>
+    <form method="POST" action="../logout.php" class="admin-logout-form"><input type="hidden" name="csrf_token" value="<?= htmlspecialchars(csrfToken('logout_csrf'), ENT_QUOTES, 'UTF-8') ?>"><button type="submit" class="admin-settings-logout"><i class="bi bi-box-arrow-right"></i>Sign out</button></form>
+   </div>
+  </details>
+  <details class="admin-mobile-menu"><summary aria-label="Open navigation menu"><i class="bi bi-list"></i></summary><nav class="admin-mobile-menu-panel">
+   <?php foreach ($adminNavItems as [$href, $label, $icon]): ?>
+    <a href="<?= htmlspecialchars($href) ?>" class="<?= $adminCurrentPage === $href ? 'is-active' : '' ?>"><i class="bi <?= htmlspecialchars($icon) ?>"></i><?= htmlspecialchars($label) ?></a>
+   <?php endforeach; ?>
+  </nav></details>
+ </div>
 </header>
 
 <script data-turbo-eval="false">
