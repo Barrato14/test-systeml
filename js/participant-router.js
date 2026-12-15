@@ -7,7 +7,7 @@
 
   var safeRoutes = new Set(['dashboard.php', 'attendance.php', 'my-borrowings.php', 'browse-events.php', 'my-events.php', 'equipment.php']);
   var softNavigationSources = new Set(['dashboard.php', 'attendance.php', 'my-borrowings.php', 'browse-events.php', 'my-events.php', 'equipment.php']);
-  var routeExtras = ['browseEventMapOverlay', 'myEventMapOverlay', 'borrowModal'];
+  var routeExtras = ['browseEventMapOverlay', 'myEventMapOverlay', 'borrowModal', 'participantCalendarModal', 'participantEventDetailsModal'];
   var activeRouteStyles = [];
   var systemStylesheet = '../css/participant-system.css';
 
