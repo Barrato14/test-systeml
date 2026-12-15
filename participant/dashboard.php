@@ -552,6 +552,8 @@ $calendarJson = json_encode(
         </aside>
     </div>
 
+</div>
+
     <!-- Read-only calendar modal -->
     <div class="modal fade" id="participantCalendarModal" tabindex="-1" aria-hidden="true">
         <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
@@ -627,8 +629,6 @@ $calendarJson = json_encode(
         </div>
     </div>
 
-
-</div>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 <script src="../js/participant-dashboard.js?v=20261215-calendar-design-fix"></script>
 
