@@ -28,7 +28,7 @@ $participantNavItems = [
     // My Borrowings is intentionally omitted from the shared navigation.
 ];
 ?>
-<aside class="participant-sidebar" aria-label="Participant sidebar">
+<aside class="participant-sidebar" id="participantSidebar" aria-label="Participant sidebar">
  <div class="participant-sidebar-inner">
   <a class="participant-brand" href="dashboard.php" aria-label="Zentrix Participant Dashboard">
    <span class="participant-brand-mark"><i class="bi bi-calendar2-check"></i></span>
@@ -56,6 +56,9 @@ $participantNavItems = [
   </div>
  </div>
 </aside>
+<button type="button" class="participant-sidebar-toggle" id="participantSidebarToggle" aria-controls="participantSidebar" aria-expanded="false" aria-label="Expand navigation" title="Expand navigation">
+ <i class="bi bi-chevron-right" aria-hidden="true"></i>
+</button>
 
 <?php
 $participantPageMeta = [
@@ -244,63 +247,81 @@ $participantPageDescription = $participantPageMeta[$currentParticipantPage][1] ?
         });
     });
 
+    const sidebarToggle = document.getElementById('participantSidebarToggle');
     const settingsMenus = Array.from(document.querySelectorAll('.participant-settings'));
-
-    settingsMenus.forEach(function (settings) {
-        settings.addEventListener('toggle', function () {
-            if (settings.open) {
-                settingsMenus.forEach(function (other) {
-                    if (other !== settings) other.open = false;
-                });
-            }
-        });
-    });
-
-    function closeSettingsOutside(target) {
-        settingsMenus.forEach(function (settings) {
-            if (settings.open && !settings.contains(target)) {
-                settings.open = false;
-            }
-        });
-    }
-
-    document.addEventListener('pointerdown', function (event) {
-        closeSettingsOutside(event.target);
-    });
-
+    const mobileMenu = document.querySelector('.participant-mobile-menu');
+    const menus = settingsMenus.concat(mobileMenu ? [mobileMenu] : []);
     const participantSidebar = document.querySelector('.participant-sidebar');
+
     function syncSettingsSidebarState() {
         if (!participantSidebar) return;
-        participantSidebar.classList.toggle('has-open-settings', settingsMenus.some(function (settings) { return settings.open; }));
+        const desktopSettingsOpen = settingsMenus.some(function (settings) {
+            return settings.open && !settings.classList.contains('participant-mobile-settings');
+        });
+        participantSidebar.classList.toggle('has-open-settings', desktopSettingsOpen);
     }
-    settingsMenus.forEach(function (settings) {
-        settings.addEventListener('toggle', syncSettingsSidebarState);
+
+    menus.forEach(function (menu) {
+        menu.addEventListener('toggle', function () {
+            if (menu.open) {
+                menus.forEach(function (other) {
+                    if (other !== menu) other.open = false;
+                });
+            }
+            syncSettingsSidebarState();
+        });
     });
+
+    /* Close on an intentional outside click, never on pointer movement or hover-out. */
+    document.addEventListener('click', function (event) {
+        menus.forEach(function (menu) {
+            if (menu.open && !menu.contains(event.target)) menu.open = false;
+        });
+        syncSettingsSidebarState();
+    });
+
+    document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape') {
+            menus.forEach(function (menu) { menu.open = false; });
+            syncSettingsSidebarState();
+        }
+    });
+
+    function setSidebarExpanded(expanded) {
+        document.body.classList.toggle('participant-sidebar-expanded', expanded);
+        if (sidebarToggle) {
+            sidebarToggle.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+            sidebarToggle.setAttribute('aria-label', expanded ? 'Collapse navigation' : 'Expand navigation');
+            sidebarToggle.title = expanded ? 'Collapse navigation' : 'Expand navigation';
+            const icon = sidebarToggle.querySelector('i');
+            if (icon) icon.className = expanded ? 'bi bi-chevron-left' : 'bi bi-chevron-right';
+        }
+        if (!expanded) {
+            settingsMenus.forEach(function (menu) {
+                if (!menu.classList.contains('participant-mobile-settings')) menu.open = false;
+            });
+            syncSettingsSidebarState();
+        }
+    }
+
+    if (sidebarToggle) {
+        sidebarToggle.addEventListener('click', function () {
+            setSidebarExpanded(!document.body.classList.contains('participant-sidebar-expanded'));
+        });
+    }
+
+    settingsMenus.forEach(function (menu) {
+        if (!menu.classList.contains('participant-mobile-settings')) {
+            menu.addEventListener('toggle', function () {
+                if (menu.open) setSidebarExpanded(true);
+            });
+        }
+    });
+
     syncSettingsSidebarState();
 })();
 </script>
 
-<script>
-(function () {
-    // Keep the mobile settings popover and navigation menu mutually exclusive.
-    const menus = document.querySelectorAll('.participant-settings, .participant-mobile-settings, .participant-mobile-menu');
-    menus.forEach(function (menu) {
-        menu.addEventListener('toggle', function () {
-            if (!menu.open) return;
-            menus.forEach(function (other) {
-                if (other !== menu) other.open = false;
-            });
-        });
-    });
-    document.addEventListener('pointerdown', function (event) {
-        menus.forEach(function (menu) {
-            if (menu.open && !menu.contains(event.target)) menu.open = false;
-        });
-    });
-    document.addEventListener('keydown', function (event) {
-        if (event.key === 'Escape') menus.forEach(function (menu) { menu.open = false; });
-    });
-})();
-</script>
+
 <script src="../js/participant-page-modules.js?v=20261213-stage2"></script>
 <script src="../js/participant-router.js?v=20261213-stage2"></script>

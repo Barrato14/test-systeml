@@ -1,17 +1,5 @@
 /* Zentrix participant dashboard — reference layout. All selectors are scoped to this page. */
 body.participant-page.zentrix-dashboard{--zpx-bg:#09070f;--zpx-panel:#17132a;--zpx-panel-2:#211b3b;--zpx-border:rgba(190,174,238,.18);--zpx-text:#f6f2ff;--zpx-muted:#b5abc8;--zpx-violet:#9b7ce8;--zpx-blue:#a68ae6;--zpx-green:#6fc58b;background:radial-gradient(ellipse at 48% 20%,#24154a 0%,#120d25 42%,#09070f 82%)!important;color:var(--zpx-text)!important;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:0}
-body.participant-page.zentrix-dashboard{padding-left:205px!important}
-body.participant-page.zentrix-dashboard .participant-sidebar{width:205px!important;background:linear-gradient(180deg,#11101d 0%,#21152f 55%,#2b1735 100%)!important;border-right:1px solid var(--zpx-border)!important}
-body.participant-page.zentrix-dashboard .participant-sidebar:hover,body.participant-page.zentrix-dashboard .participant-sidebar:focus-within{width:218px!important}
-body.participant-page.zentrix-dashboard .participant-sidebar-inner{width:218px!important;padding:22px 12px 18px!important}
-body.participant-page.zentrix-dashboard .participant-sidebar .participant-brand{margin-bottom:26px!important}
-body.participant-page.zentrix-dashboard .participant-sidebar .participant-brand-copy,body.participant-page.zentrix-dashboard .participant-sidebar-caption,body.participant-page.zentrix-dashboard .participant-sidebar-link>span:not(.participant-notification-count),body.participant-page.zentrix-dashboard .participant-sidebar-profile span{opacity:1!important}
-body.participant-page.zentrix-dashboard .participant-sidebar-caption{color:#9d91b4!important}
-body.participant-page.zentrix-dashboard .participant-sidebar-link{min-height:44px!important;border-radius:9px!important;color:#e1d8ef!important}
-body.participant-page.zentrix-dashboard .participant-sidebar-link>i{color:#c6b7e5!important}
-body.participant-page.zentrix-dashboard .participant-sidebar-link:hover{background:rgba(166,138,230,.11)!important;border-color:rgba(166,138,230,.16)!important;color:#fff!important;box-shadow:none!important}\nbody.participant-page.zentrix-dashboard .participant-sidebar-link.is-active:not(:hover){background:rgba(166,138,230,.13)!important;border-color:rgba(166,138,230,.18)!important;color:#f4edff!important;box-shadow:inset 3px 0 #a68ae6!important}
-body.participant-page.zentrix-dashboard .participant-sidebar-link.is-active>i{color:#fff!important}
-body.participant-page.zentrix-dashboard .participant-sidebar-profile{border-color:var(--zpx-border)!important;color:#ddd2ed!important}
 body.participant-page.zentrix-dashboard .participant-dashboard-shell{width:100%;max-width:none!important;margin:0!important;padding:0 22px 38px!important}
 body.participant-page.zentrix-dashboard .zpx-topbar{min-height:70px;display:flex;align-items:center;justify-content:space-between;gap:16px;border-bottom:1px solid var(--zpx-border);margin:0 -22px 18px;padding:0 24px;background:rgba(9,7,15,.7)}
 body.participant-page.zentrix-dashboard .zpx-welcome{display:flex;align-items:center;gap:12px;min-width:0}
