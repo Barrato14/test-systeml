@@ -1,12 +1,11 @@
-/* Zentrix participant soft-navigation pilot.
- * Only pages with a single main region and no page-specific inline JS are routed here.
- * Complex maps, camera, geolocation and form workflows retain normal PHP navigation
- * until their scripts have explicit mount/unmount lifecycles.
+/* Zentrix participant SPA shell.
+ * Core workspace pages share persistent navigation and swap their main view.
+ * Camera, geolocation, check-in and time-out workflows retain normal PHP navigation.
  */
 (function () {
   'use strict';
 
-  var safeRoutes = new Set(['attendance.php', 'my-borrowings.php', 'browse-events.php', 'my-events.php', 'equipment.php']);
+  var safeRoutes = new Set(['dashboard.php', 'attendance.php', 'my-borrowings.php', 'browse-events.php', 'my-events.php', 'equipment.php']);
   var softNavigationSources = new Set(['dashboard.php', 'attendance.php', 'my-borrowings.php', 'browse-events.php', 'my-events.php', 'equipment.php']);
   var routeExtras = ['browseEventMapOverlay', 'myEventMapOverlay', 'borrowModal'];
   var activeRouteStyles = [];
@@ -43,6 +42,8 @@
     var incoming = doc.querySelector('.participant-page-topbar');
     if (current && incoming) {
       current.innerHTML = incoming.innerHTML;
+    } else if (current && !incoming) {
+      current.remove();
     } else if (!current && incoming) {
       var dashboardShell = document.querySelector('.participant-dashboard-shell');
       var anchor = dashboardShell || document.querySelector('body.participant-page main');
@@ -82,6 +83,24 @@
       else document.head.appendChild(copy);
       activeRouteStyles.push(copy);
     });
+  }
+
+  async function loadPageScripts(doc, baseUrl) {
+    var scripts = Array.from(doc.querySelectorAll('script[src]'));
+    for (var i = 0; i < scripts.length; i++) {
+      var source = new URL(scripts[i].getAttribute('src'), baseUrl.href).href;
+      var exists = Array.from(document.scripts).some(function (script) { return script.src === source; });
+      if (exists) continue;
+      await new Promise(function (resolve, reject) {
+        var script = document.createElement('script');
+        script.src = source;
+        script.async = false;
+        script.dataset.zentrixLoaded = 'true';
+        script.onload = resolve;
+        script.onerror = function () { reject(new Error('Unable to load page dependency: ' + source)); };
+        document.body.appendChild(script);
+      });
+    }
   }
 
   function showProgress() {
@@ -134,8 +153,10 @@
       var doc = new DOMParser().parseFromString(html, 'text/html');
       var nextUrl = new URL(response.url, window.location.href);
       var nextMain = doc.querySelector('body.participant-page main');
+      var nextDashboardShell = routeName(nextUrl) === 'dashboard.php' ? doc.querySelector('.participant-dashboard-shell') : null;
+      var nextView = nextDashboardShell || nextMain;
 
-      if (!isSafeUrl(nextUrl) || !nextMain || doc.querySelector('body:not(.participant-page)')) {
+      if (!isSafeUrl(nextUrl) || !nextMain || !nextView || doc.querySelector('body:not(.participant-page)')) {
         window.location.assign(url.href);
         return;
       }
@@ -148,7 +169,7 @@
 
       nextMain.setAttribute('data-zentrix-view', '');
       nextMain.setAttribute('aria-busy', 'false');
-      currentView.replaceWith(nextMain);
+      currentView.replaceWith(document.importNode(nextView, true));
 
       routeExtras.forEach(function (id) {
         var currentExtra = document.getElementById(id);
@@ -159,6 +180,8 @@
           document.body.appendChild(importedExtra);
         }
       });
+
+      await loadPageScripts(doc, nextUrl);
 
       if (options.push !== false) {
         window.history.pushState({ zentrixParticipant: true }, '', url.href);

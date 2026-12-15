@@ -1,0 +1,156 @@
+/* Zentrix unified participant workspace layout.
+   This is the single final layout layer for dashboard, events and equipment. */
+body.participant-page{
+  --workspace-bg:#0b0912;
+  --workspace-surface:#171421;
+  --workspace-surface-raised:#1d1929;
+  --workspace-border:rgba(191,176,224,.15);
+  --workspace-text:#f5f1fb;
+  --workspace-muted:#aaa1b8;
+  --workspace-accent:#a78bfa;
+  background:var(--workspace-bg)!important;
+  color:var(--workspace-text);
+}
+body.participant-page .participant-page-topbar{
+  min-height:88px!important;
+  padding:18px clamp(24px,3vw,52px)!important;
+  border-bottom:1px solid var(--workspace-border)!important;
+  background:rgba(15,12,22,.94)!important;
+}
+body.participant-page .participant-page-topbar h1{font-size:clamp(24px,2vw,32px)!important;letter-spacing:-.035em!important}
+body.participant-page .participant-page-topbar p{font-size:14px!important}
+body.participant-page>main:not(.participant-dashboard-shell),
+body.participant-page .browse-events-main,
+body.participant-page .my-events-main{
+  width:min(100% - 64px,1640px)!important;
+  max-width:1640px!important;
+  margin-inline:auto!important;
+  padding:38px 0 64px!important;
+}
+body.participant-page main.container{
+  width:min(100% - 64px,1640px)!important;
+  max-width:1640px!important;
+  padding-left:0!important;
+  padding-right:0!important;
+}
+body.participant-page .browse-events-main,
+body.participant-page .my-events-main{min-width:0}
+body.participant-page .browse-events-main h1,
+body.participant-page .my-events-main h1,
+body.participant-page main.container h1{
+  color:var(--workspace-text)!important;
+  font-size:clamp(28px,2.2vw,36px)!important;
+  line-height:1.18!important;
+  letter-spacing:-.035em!important;
+}
+body.participant-page .browse-event-grid,
+body.participant-page .my-events-grid,
+body.participant-page .row.g-4{
+  --bs-gutter-x:24px;
+  --bs-gutter-y:24px;
+}
+body.participant-page .browse-event-card,
+body.participant-page .my-event-card,
+body.participant-page .equipment-card{
+  border:1px solid var(--workspace-border)!important;
+  border-radius:18px!important;
+  background:var(--workspace-surface)!important;
+  color:var(--workspace-text)!important;
+  box-shadow:0 10px 34px rgba(0,0,0,.16)!important;
+}
+body.participant-page .equipment-card .card-body{padding:26px!important}
+body.participant-page .equipment-photo,
+body.participant-page .equipment-placeholder{height:230px!important;min-height:230px!important}
+body.participant-page .equipment-card h5{font-size:19px!important;line-height:1.35!important}
+body.participant-page .equipment-card p{font-size:14px!important;line-height:1.65!important}
+body.participant-page .participant-dashboard-shell{
+  width:100%!important;
+  max-width:none!important;
+  margin:0!important;
+  padding:0 clamp(24px,2.8vw,54px) 64px!important;
+}
+body.participant-page.zentrix-dashboard .zpx-topbar{
+  min-height:88px!important;
+  margin:0 calc(clamp(24px,2.8vw,54px)*-1) 26px!important;
+  padding:0 clamp(24px,2.8vw,54px)!important;
+}
+body.participant-page.zentrix-dashboard .zpx-welcome strong{font-size:20px!important}
+body.participant-page.zentrix-dashboard .zpx-welcome small{font-size:13px!important}
+body.participant-page.zentrix-dashboard .zpx-avatar{width:46px!important;height:46px!important;flex-basis:46px!important}
+body.participant-page.zentrix-dashboard .zpx-avatar-small{width:36px!important;height:36px!important;flex-basis:36px!important}
+body.participant-page.zentrix-dashboard .zpx-weather-strip{margin:0 0 28px!important}
+body.participant-page.zentrix-dashboard .emis-weather-trigger{min-height:76px!important;padding:14px 20px!important}
+body.participant-page.zentrix-dashboard .zpx-dashboard-grid{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr) minmax(330px,390px)!important;
+  gap:clamp(22px,2.2vw,38px)!important;
+  align-items:start!important;
+}
+body.participant-page.zentrix-dashboard .zpx-main-column{min-width:0!important}
+body.participant-page.zentrix-dashboard .zpx-stat-grid{
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  gap:18px!important;
+  margin:0 0 34px!important;
+}
+body.participant-page.zentrix-dashboard .zpx-stat-card{
+  min-width:0!important;
+  min-height:190px!important;
+  padding:24px!important;
+  border-radius:18px!important;
+}
+body.participant-page.zentrix-dashboard .zpx-stat-heading{font-size:14px!important;gap:12px!important}
+body.participant-page.zentrix-dashboard .zpx-stat-card>strong{font-size:34px!important;margin:16px 0!important}
+body.participant-page.zentrix-dashboard .zpx-stat-foot{font-size:12px!important;line-height:1.5!important}
+body.participant-page.zentrix-dashboard .zpx-right-rail{min-width:0!important;gap:20px!important}
+body.participant-page.zentrix-dashboard .zpx-calendar-panel{
+  width:100%!important;
+  padding:24px!important;
+  border-radius:20px!important;
+}
+body.participant-page.zentrix-dashboard .zpx-calendar-heading{margin-bottom:20px!important}
+body.participant-page.zentrix-dashboard .zpx-calendar-heading h2{font-size:17px!important}
+body.participant-page.zentrix-dashboard .zpx-calendar-heading button{width:36px!important;height:36px!important}
+body.participant-page.zentrix-dashboard .zpx-weekdays{font-size:12px!important;padding-bottom:14px!important}
+body.participant-page.zentrix-dashboard .zpx-calendar-days{row-gap:10px!important;padding:12px 0!important}
+body.participant-page.zentrix-dashboard .zpx-day{min-height:38px!important;font-size:13px!important}
+body.participant-page.zentrix-dashboard .zpx-calendar-legend{font-size:11px!important;padding:14px 0!important}
+body.participant-page.zentrix-dashboard .zpx-calendar-open{padding:13px!important;font-size:12px!important}
+body.participant-page.zentrix-dashboard .zpx-feature-grid{gap:22px!important}
+body.participant-page.zentrix-dashboard .zpx-feature-card{padding:24px!important;border-radius:18px!important}
+body.participant-page.zentrix-dashboard .zpx-section-heading h2{font-size:23px!important}
+body.participant-page.zentrix-dashboard .zpx-section-heading p{font-size:13px!important}
+body.participant-page.zentrix-dashboard .zpx-right-rail .zpx-calendar-panel,
+body.participant-page.zentrix-dashboard .zpx-right-rail>*{min-width:0!important}
+body.participant-page .participant-sidebar,
+body.participant-page .participant-sidebar:hover,
+body.participant-page .participant-sidebar:focus-within{
+  z-index:1200!important;
+}
+body.participant-page .participant-router-progress{z-index:3000!important}
+@media(max-width:1450px){
+  body.participant-page.zentrix-dashboard .zpx-dashboard-grid{grid-template-columns:minmax(0,1fr) 340px!important}
+  body.participant-page.zentrix-dashboard .zpx-stat-grid{gap:12px!important}
+  body.participant-page.zentrix-dashboard .zpx-stat-card{padding:20px!important}
+}
+@media(max-width:1120px){
+  body.participant-page.zentrix-dashboard .zpx-dashboard-grid{grid-template-columns:1fr!important}
+  body.participant-page.zentrix-dashboard .zpx-right-rail{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  body.participant-page.zentrix-dashboard .zpx-stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+@media(max-width:760px){
+  body.participant-page>main:not(.participant-dashboard-shell),
+  body.participant-page .browse-events-main,
+  body.participant-page .my-events-main,
+  body.participant-page main.container{width:calc(100% - 32px)!important;padding:24px 0 42px!important}
+  body.participant-page .participant-page-topbar{padding:14px 18px!important}
+  body.participant-page .participant-dashboard-shell{padding:0 16px 40px!important}
+  body.participant-page.zentrix-dashboard .zpx-topbar{margin:0 -16px 20px!important;padding:0 16px!important}
+  body.participant-page.zentrix-dashboard .zpx-stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}
+  body.participant-page.zentrix-dashboard .zpx-stat-card{min-height:160px!important;padding:17px!important}
+  body.participant-page.zentrix-dashboard .zpx-stat-card>strong{font-size:29px!important}
+  body.participant-page.zentrix-dashboard .zpx-right-rail{grid-template-columns:1fr!important}
+}
+@media(max-width:430px){
+  body.participant-page.zentrix-dashboard .zpx-stat-grid{grid-template-columns:1fr!important}
+  body.participant-page.zentrix-dashboard .zpx-welcome strong{font-size:16px!important}
+}
