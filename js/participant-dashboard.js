@@ -12,8 +12,7 @@ window.participantCalendarEvents = [];
 function initParticipantDashboardCalendar() {
     const participantCalendarEvents = readParticipantCalendarEvents();
     window.participantCalendarEvents = participantCalendarEvents;
-    const calendarModalElement = document.getElementById('participantCalendarModal');
-    const detailsModalElement = document.getElementById('participantEventDetailsModal');
+
     if (!calendarModalElement || !detailsModalElement || !window.bootstrap || !window.FullCalendar) return;
     if (calendarModalElement.dataset.zentrixCalendarMounted === 'true') return;
     calendarModalElement.dataset.zentrixCalendarMounted = 'true';
