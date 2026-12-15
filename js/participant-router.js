@@ -89,8 +89,9 @@
     var scripts = Array.from(doc.querySelectorAll('script[src]'));
     for (var i = 0; i < scripts.length; i++) {
       var source = new URL(scripts[i].getAttribute('src'), baseUrl.href).href;
-      var exists = Array.from(document.scripts).some(function (script) { return script.src === source; });
-      if (exists) continue;
+      var existingScript = Array.from(document.scripts).find(function (script) { return script.src === source; });
+      if (existingScript && source.indexOf('weather-widget.js') !== -1) existingScript.remove();
+      else if (existingScript) continue;
       await new Promise(function (resolve, reject) {
         var script = document.createElement('script');
         script.src = source;
