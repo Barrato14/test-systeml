@@ -245,62 +245,48 @@ $participantPageDescription = $participantPageMeta[$currentParticipantPage][1] ?
     });
 
     const settingsMenus = Array.from(document.querySelectorAll('.participant-settings'));
-
-    settingsMenus.forEach(function (settings) {
-        settings.addEventListener('toggle', function () {
-            if (settings.open) {
-                settingsMenus.forEach(function (other) {
-                    if (other !== settings) other.open = false;
-                });
-            }
-        });
-    });
-
-    function closeSettingsOutside(target) {
-        settingsMenus.forEach(function (settings) {
-            if (settings.open && !settings.contains(target)) {
-                settings.open = false;
-            }
-        });
-    }
-
-    document.addEventListener('pointerdown', function (event) {
-        closeSettingsOutside(event.target);
-    });
-
+    const mobileMenu = document.querySelector('.participant-mobile-menu');
+    const menus = settingsMenus.concat(mobileMenu ? [mobileMenu] : []);
     const participantSidebar = document.querySelector('.participant-sidebar');
+
     function syncSettingsSidebarState() {
         if (!participantSidebar) return;
-        participantSidebar.classList.toggle('has-open-settings', settingsMenus.some(function (settings) { return settings.open; }));
+        const desktopSettingsOpen = settingsMenus.some(function (settings) {
+            return settings.open && !settings.classList.contains('participant-mobile-settings');
+        });
+        participantSidebar.classList.toggle('has-open-settings', desktopSettingsOpen);
     }
-    settingsMenus.forEach(function (settings) {
-        settings.addEventListener('toggle', syncSettingsSidebarState);
+
+    menus.forEach(function (menu) {
+        menu.addEventListener('toggle', function () {
+            if (menu.open) {
+                menus.forEach(function (other) {
+                    if (other !== menu) other.open = false;
+                });
+            }
+            syncSettingsSidebarState();
+        });
     });
+
+    /* Close on an intentional outside click, never on pointer movement or hover-out. */
+    document.addEventListener('click', function (event) {
+        menus.forEach(function (menu) {
+            if (menu.open && !menu.contains(event.target)) menu.open = false;
+        });
+        syncSettingsSidebarState();
+    });
+
+    document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape') {
+            menus.forEach(function (menu) { menu.open = false; });
+            syncSettingsSidebarState();
+        }
+    });
+
     syncSettingsSidebarState();
 })();
 </script>
 
-<script>
-(function () {
-    // Keep the mobile settings popover and navigation menu mutually exclusive.
-    const menus = document.querySelectorAll('.participant-settings, .participant-mobile-settings, .participant-mobile-menu');
-    menus.forEach(function (menu) {
-        menu.addEventListener('toggle', function () {
-            if (!menu.open) return;
-            menus.forEach(function (other) {
-                if (other !== menu) other.open = false;
-            });
-        });
-    });
-    document.addEventListener('pointerdown', function (event) {
-        menus.forEach(function (menu) {
-            if (menu.open && !menu.contains(event.target)) menu.open = false;
-        });
-    });
-    document.addEventListener('keydown', function (event) {
-        if (event.key === 'Escape') menus.forEach(function (menu) { menu.open = false; });
-    });
-})();
-</script>
+
 <script src="../js/participant-page-modules.js?v=20261213-stage2"></script>
 <script src="../js/participant-router.js?v=20261213-stage2"></script>
