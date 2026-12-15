@@ -1543,3 +1543,31 @@ html[data-participant-theme="light"] body.participant-page.zentrix-dashboard .zp
   body.participant-page.zentrix-dashboard .participant-sidebar.has-open-settings{display:none!important}
   body.participant-page.zentrix-dashboard .participant-mobile-topbar{display:flex!important}
 }
+
+/* Match dashboard type scale to the shared participant page hierarchy. */
+body.participant-page.zentrix-dashboard .zpx-section-heading h1,
+body.participant-page.zentrix-dashboard .zpx-section-heading h2{font-size:19px!important;font-weight:750!important}
+body.participant-page.zentrix-dashboard .zpx-panel-heading h2,
+body.participant-page.zentrix-dashboard .zpx-calendar-heading h2,
+body.participant-page.zentrix-dashboard .zpx-today-heading h2{font-size:14px!important;font-weight:750!important}
+body.participant-page.zentrix-dashboard .zpx-stat-heading,
+body.participant-page.zentrix-dashboard .zpx-quick-links a{font-size:12px!important}
+body.participant-page.zentrix-dashboard .zpx-stat-card>strong{font-size:25px!important}
+body.participant-page.zentrix-dashboard .zpx-news-item strong,
+body.participant-page.zentrix-dashboard .zpx-event-copy strong,
+body.participant-page.zentrix-dashboard .zpx-activity-card>strong,
+body.participant-page.zentrix-dashboard .zpx-empty strong,
+body.participant-page.zentrix-dashboard .zpx-profile-panel strong{font-size:12px!important}
+body.participant-page.zentrix-dashboard .zpx-news-item p,
+body.participant-page.zentrix-dashboard .zpx-activity-card p,
+body.participant-page.zentrix-dashboard .zpx-profile-panel p,
+body.participant-page.zentrix-dashboard .zpx-event-copy small,
+body.participant-page.zentrix-dashboard .zpx-today-event small,
+body.participant-page.zentrix-dashboard .zpx-no-today{font-size:11px!important;line-height:1.55!important}
+body.participant-page.zentrix-dashboard .zpx-stat-foot,
+body.participant-page.zentrix-dashboard .zpx-activity-kind,
+body.participant-page.zentrix-dashboard .zpx-news-item time,
+body.participant-page.zentrix-dashboard .zpx-weekdays,
+body.participant-page.zentrix-dashboard .zpx-calendar-legend{font-size:10px!important}
+body.participant-page.zentrix-dashboard .zpx-panel{padding:18px!important}
+body.participant-page.zentrix-dashboard .zpx-activity-card{padding:16px!important;min-height:150px!important}
