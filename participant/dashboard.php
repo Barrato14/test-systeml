@@ -392,6 +392,7 @@ $calendarJson = json_encode(
 <link rel="stylesheet" href="../css/weather-widget.css?v=20261113-2">
 <link rel="stylesheet" href="../css/participant-dashboard.css?v=20261215-dashboard-calendar">
 <link rel="stylesheet" href="../css/participant-system.css?v=20261215-sidebar-toggle">
+<link rel="stylesheet" href="../css/participant-unified.css?v=20261215-spa-layout">
 </head>
 <body class="bg-light participant-page zentrix-dashboard">
 
