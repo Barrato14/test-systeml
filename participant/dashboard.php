@@ -516,7 +516,7 @@ $calendarJson = json_encode(
                 <div class="zpx-weekdays"><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span></div>
                 <div class="zpx-calendar-days" id="zpxCalendarDays" aria-label="Event calendar"></div>
                 <div class="zpx-calendar-legend"><span><i></i> Scheduled event</span></div>
-                <button type="button" class="zpx-calendar-open" data-bs-toggle="modal" data-bs-target="#participantCalendarModal"><i class="bi bi-calendar3"></i> Open full calendar</button>
+                <button type="button" class="zpx-calendar-open" data-bs-target="#participantCalendarModal"><i class="bi bi-calendar3"></i> Open full calendar</button>
             </section>
 
             <section class="zpx-panel zpx-today-panel">
