@@ -1389,13 +1389,14 @@ body.participant-page.zentrix-dashboard{
   font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif!important;
   letter-spacing:normal!important;
 }
-body.participant-page.zentrix-dashboard .participant-sidebar,
+body.participant-page.zentrix-dashboard .participant-sidebar{
+  width:72px!important;min-width:72px!important;max-width:252px!important;
+  overflow:hidden!important;
+}
 body.participant-page.zentrix-dashboard .participant-sidebar:hover,
 body.participant-page.zentrix-dashboard .participant-sidebar:focus-within,
 body.participant-page.zentrix-dashboard .participant-sidebar.has-open-settings{
   width:252px!important;min-width:252px!important;max-width:252px!important;
-}
-body.participant-page.zentrix-dashboard .participant-sidebar.has-open-settings{
   overflow:visible!important;
 }
 body.participant-page.zentrix-dashboard .participant-sidebar-inner{
