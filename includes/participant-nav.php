@@ -28,7 +28,7 @@ $participantNavItems = [
     // My Borrowings is intentionally omitted from the shared navigation.
 ];
 ?>
-<aside class="participant-sidebar" aria-label="Participant sidebar">
+<aside class="participant-sidebar" id="participantSidebar" aria-label="Participant sidebar">
  <div class="participant-sidebar-inner">
   <a class="participant-brand" href="dashboard.php" aria-label="Zentrix Participant Dashboard">
    <span class="participant-brand-mark"><i class="bi bi-calendar2-check"></i></span>
@@ -56,6 +56,9 @@ $participantNavItems = [
   </div>
  </div>
 </aside>
+<button type="button" class="participant-sidebar-toggle" id="participantSidebarToggle" aria-controls="participantSidebar" aria-expanded="false" aria-label="Expand navigation" title="Expand navigation">
+ <i class="bi bi-chevron-right" aria-hidden="true"></i>
+</button>
 
 <?php
 $participantPageMeta = [
@@ -244,6 +247,7 @@ $participantPageDescription = $participantPageMeta[$currentParticipantPage][1] ?
         });
     });
 
+    const sidebarToggle = document.getElementById('participantSidebarToggle');
     const settingsMenus = Array.from(document.querySelectorAll('.participant-settings'));
     const mobileMenu = document.querySelector('.participant-mobile-menu');
     const menus = settingsMenus.concat(mobileMenu ? [mobileMenu] : []);
@@ -280,6 +284,37 @@ $participantPageDescription = $participantPageMeta[$currentParticipantPage][1] ?
         if (event.key === 'Escape') {
             menus.forEach(function (menu) { menu.open = false; });
             syncSettingsSidebarState();
+        }
+    });
+
+    function setSidebarExpanded(expanded) {
+        document.body.classList.toggle('participant-sidebar-expanded', expanded);
+        if (sidebarToggle) {
+            sidebarToggle.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+            sidebarToggle.setAttribute('aria-label', expanded ? 'Collapse navigation' : 'Expand navigation');
+            sidebarToggle.title = expanded ? 'Collapse navigation' : 'Expand navigation';
+            const icon = sidebarToggle.querySelector('i');
+            if (icon) icon.className = expanded ? 'bi bi-chevron-left' : 'bi bi-chevron-right';
+        }
+        if (!expanded) {
+            settingsMenus.forEach(function (menu) {
+                if (!menu.classList.contains('participant-mobile-settings')) menu.open = false;
+            });
+            syncSettingsSidebarState();
+        }
+    }
+
+    if (sidebarToggle) {
+        sidebarToggle.addEventListener('click', function () {
+            setSidebarExpanded(!document.body.classList.contains('participant-sidebar-expanded'));
+        });
+    }
+
+    settingsMenus.forEach(function (menu) {
+        if (!menu.classList.contains('participant-mobile-settings')) {
+            menu.addEventListener('toggle', function () {
+                if (menu.open) setSidebarExpanded(true);
+            });
         }
     });
 
