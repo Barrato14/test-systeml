@@ -15,6 +15,8 @@ function initParticipantDashboardCalendar() {
     const calendarModalElement = document.getElementById('participantCalendarModal');
     const detailsModalElement = document.getElementById('participantEventDetailsModal');
     if (!calendarModalElement || !detailsModalElement || !window.bootstrap || !window.FullCalendar) return;
+    if (calendarModalElement.dataset.zentrixCalendarMounted === 'true') return;
+    calendarModalElement.dataset.zentrixCalendarMounted = 'true';
     const calendarModalElement = document.getElementById('participantCalendarModal');
     const detailsModalElement = document.getElementById('participantEventDetailsModal');
     const calendarModal = bootstrap.Modal.getOrCreateInstance(calendarModalElement);
@@ -160,7 +162,8 @@ function initZpxMiniCalendar(){
  window.participantCalendarEvents=events;
  const root=document.getElementById('zpxCalendarDays');
  const title=document.getElementById('zpxCalendarMonth');
- if(!root||!title)return;
+ if(!root||!title||root.dataset.zentrixMiniMounted==='true')return;
+ root.dataset.zentrixMiniMounted='true';
 
  let view=new Date(); view.setDate(1);
  let selected=new Date();
