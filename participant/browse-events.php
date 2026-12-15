@@ -105,7 +105,7 @@ foreach ($allEvents as $event) {
     <link rel="stylesheet" href="../css/style.css?v=20261117-5">
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
-<link rel="stylesheet" href="../css/participant-system.css?v=20261215-unified">
+<link rel="stylesheet" href="../css/participant-system.css?v=20261215-sidebar-toggle">
 </head>
 <body class="participant-page browse-events-page">
 <?php include '../includes/participant-nav.php'; ?>
