@@ -1376,3 +1376,170 @@ body.participant-page .participant-sidebar.has-open-settings .participant-sideba
     width:min(280px,calc(100vw - 32px))!important;
   }
 }
+
+
+/* =========================================================
+   PARTICIPANT PORTAL UNIFICATION
+   Dashboard keeps its information layout, but shares the same
+   surfaces, typography, spacing rhythm, colors and navigation.
+   ========================================================= */
+body.participant-page.zentrix-dashboard{
+  background:var(--p-bg)!important;
+  color:var(--p-text)!important;
+  font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif!important;
+  letter-spacing:normal!important;
+}
+body.participant-page.zentrix-dashboard .participant-sidebar,
+body.participant-page.zentrix-dashboard .participant-sidebar:hover,
+body.participant-page.zentrix-dashboard .participant-sidebar:focus-within,
+body.participant-page.zentrix-dashboard .participant-sidebar.has-open-settings{
+  width:252px!important;min-width:252px!important;max-width:252px!important;
+}
+body.participant-page.zentrix-dashboard .participant-sidebar.has-open-settings{
+  overflow:visible!important;
+}
+body.participant-page.zentrix-dashboard .participant-sidebar-inner{
+  width:252px!important;min-width:252px!important;
+}
+body.participant-page.zentrix-dashboard .participant-sidebar .participant-settings-panel{
+  left:252px!important;
+}
+body.participant-page.zentrix-dashboard .participant-dashboard-shell{
+  background:transparent!important;
+  padding-bottom:48px!important;
+}
+body.participant-page.zentrix-dashboard .zpx-topbar{
+  min-height:76px!important;height:76px!important;
+  margin:0 -22px 24px!important;padding:0 26px!important;
+  background:var(--p-surface)!important;
+  border-bottom:1px solid var(--p-border)!important;
+  box-shadow:0 1px 0 rgba(255,255,255,.015)!important;
+}
+body.participant-page.zentrix-dashboard .zpx-welcome strong{
+  color:var(--p-text)!important;font-size:16px!important;font-weight:750!important;
+}
+body.participant-page.zentrix-dashboard .zpx-welcome small{
+  color:var(--p-muted)!important;font-size:12px!important;
+}
+body.participant-page.zentrix-dashboard .zpx-avatar{
+  background:var(--p-accent-soft)!important;border:1px solid var(--p-border)!important;
+  color:var(--p-accent)!important;
+}
+/* Shared sidebar already owns notifications and appearance controls. */
+body.participant-page.zentrix-dashboard .zpx-top-actions{display:none!important}
+body.participant-page.zentrix-dashboard .zpx-stat-card,
+body.participant-page.zentrix-dashboard .zpx-panel,
+body.participant-page.zentrix-dashboard .zpx-activity-card,
+body.participant-page.zentrix-dashboard .zpx-calendar-panel,
+body.participant-page.zentrix-dashboard .zpx-quick-links a{
+  background:var(--p-surface)!important;
+  border:1px solid var(--p-border)!important;
+  border-radius:17px!important;
+  box-shadow:0 8px 24px rgba(0,0,0,.10)!important;
+}
+body.participant-page.zentrix-dashboard .zpx-stat-card{
+  min-height:104px!important;padding:17px 18px!important;
+}
+body.participant-page.zentrix-dashboard .zpx-stat-heading,
+body.participant-page.zentrix-dashboard .zpx-stat-foot,
+body.participant-page.zentrix-dashboard .zpx-activity-kind,
+body.participant-page.zentrix-dashboard .zpx-event-copy small,
+body.participant-page.zentrix-dashboard .zpx-news-item time,
+body.participant-page.zentrix-dashboard .zpx-calendar-legend,
+body.participant-page.zentrix-dashboard .zpx-weekdays,
+body.participant-page.zentrix-dashboard .zpx-today-event small,
+body.participant-page.zentrix-dashboard .zpx-no-today{
+  color:var(--p-muted)!important;
+}
+body.participant-page.zentrix-dashboard .zpx-stat-card>strong,
+body.participant-page.zentrix-dashboard .zpx-section-heading h1,
+body.participant-page.zentrix-dashboard .zpx-section-heading h2,
+body.participant-page.zentrix-dashboard .zpx-panel-heading h2,
+body.participant-page.zentrix-dashboard .zpx-news-item strong,
+body.participant-page.zentrix-dashboard .zpx-event-copy strong,
+body.participant-page.zentrix-dashboard .zpx-activity-card>strong,
+body.participant-page.zentrix-dashboard .zpx-calendar-heading h2,
+body.participant-page.zentrix-dashboard .zpx-today-heading h2,
+body.participant-page.zentrix-dashboard .zpx-today-event strong,
+body.participant-page.zentrix-dashboard .zpx-profile-panel strong,
+body.participant-page.zentrix-dashboard .zpx-empty strong{
+  color:var(--p-text)!important;
+}
+body.participant-page.zentrix-dashboard .zpx-news-item p,
+body.participant-page.zentrix-dashboard .zpx-activity-card p,
+body.participant-page.zentrix-dashboard .zpx-profile-panel p,
+body.participant-page.zentrix-dashboard .zpx-event-copy small{
+  color:var(--p-muted)!important;
+}
+body.participant-page.zentrix-dashboard .zpx-eyebrow,
+body.participant-page.zentrix-dashboard .zpx-stat-heading i,
+body.participant-page.zentrix-dashboard .zpx-panel-heading h2 i,
+body.participant-page.zentrix-dashboard .zpx-news-icon,
+body.participant-page.zentrix-dashboard .zpx-panel-link,
+body.participant-page.zentrix-dashboard .zpx-section-heading>a,
+body.participant-page.zentrix-dashboard .zpx-quick-links a>i:first-child,
+body.participant-page.zentrix-dashboard .zpx-empty>i,
+body.participant-page.zentrix-dashboard .zpx-empty a{
+  color:var(--p-accent)!important;
+}
+body.participant-page.zentrix-dashboard .zpx-news-icon,
+body.participant-page.zentrix-dashboard .zpx-activity-icon,
+body.participant-page.zentrix-dashboard .zpx-event-date,
+body.participant-page.zentrix-dashboard .zpx-today-date,
+body.participant-page.zentrix-dashboard .zpx-profile-shield{
+  background:var(--p-accent-soft)!important;color:var(--p-accent)!important;
+}
+body.participant-page.zentrix-dashboard .zpx-event-row,
+body.participant-page.zentrix-dashboard .zpx-quick-links a,
+body.participant-page.zentrix-dashboard .zpx-calendar-open{
+  color:var(--p-text)!important;border-color:var(--p-border)!important;
+}
+body.participant-page.zentrix-dashboard .zpx-day{color:var(--p-text)!important}
+body.participant-page.zentrix-dashboard .zpx-day.is-selected:not(.is-today){
+  background:var(--p-accent-strong)!important;color:#fff!important;
+}
+body.participant-page.zentrix-dashboard .zpx-day.is-today{
+  background:var(--p-accent-soft)!important;color:var(--p-accent)!important;
+}
+body.participant-page.zentrix-dashboard .zpx-stat-track{background:var(--p-soft)!important}
+body.participant-page.zentrix-dashboard .zpx-stat-track i{background:var(--p-accent)!important}
+body.participant-page.zentrix-dashboard .zpx-news-item,
+body.participant-page.zentrix-dashboard .zpx-weekdays,
+body.participant-page.zentrix-dashboard .zpx-calendar-legend{
+  border-color:var(--p-border)!important;
+}
+body.participant-page.zentrix-dashboard .emis-weather-trigger{
+  background:var(--p-surface)!important;border-color:var(--p-border)!important;
+  border-radius:15px!important;
+}
+body.participant-page.zentrix-dashboard #participantCalendar{
+  background:var(--p-surface)!important;border-color:var(--p-border)!important;
+  color:var(--p-text)!important;border-radius:14px!important;
+}
+body.participant-page.zentrix-dashboard #participantCalendar .fc-toolbar-title,
+body.participant-page.zentrix-dashboard #participantCalendar .fc-col-header-cell-cushion,
+body.participant-page.zentrix-dashboard #participantCalendar .fc-daygrid-day-number{
+  color:var(--p-text)!important;
+}
+body.participant-page.zentrix-dashboard #participantCalendar .fc-scrollgrid,
+body.participant-page.zentrix-dashboard #participantCalendar td,
+body.participant-page.zentrix-dashboard #participantCalendar th{
+  border-color:var(--p-border)!important;
+}
+body.participant-page.zentrix-dashboard #participantCalendar .fc-button-primary{
+  background:var(--p-raised)!important;border-color:var(--p-border)!important;color:var(--p-text)!important;
+}
+html[data-participant-theme="light"] body.participant-page.zentrix-dashboard .zpx-stat-card,
+html[data-participant-theme="light"] body.participant-page.zentrix-dashboard .zpx-panel,
+html[data-participant-theme="light"] body.participant-page.zentrix-dashboard .zpx-activity-card,
+html[data-participant-theme="light"] body.participant-page.zentrix-dashboard .zpx-calendar-panel,
+html[data-participant-theme="light"] body.participant-page.zentrix-dashboard .zpx-quick-links a{
+  box-shadow:0 8px 24px rgba(30,31,48,.055)!important;
+}
+@media(max-width:900px){
+  body.participant-page.zentrix-dashboard .participant-sidebar,
+  body.participant-page.zentrix-dashboard .participant-sidebar:hover,
+  body.participant-page.zentrix-dashboard .participant-sidebar:focus-within,
+  body.participant-page.zentrix-dashboard .participant-sidebar.has-open-settings{display:none!important}
+  body.participant-page.zentrix-dashboard .participant-mobile-topbar{display:flex!important}
+}
