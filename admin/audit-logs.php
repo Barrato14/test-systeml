@@ -92,6 +92,7 @@ $filteredCount = count($filteredLogs);
 .audit-empty{padding:45px 20px;text-align:center;color:var(--admin-muted,#b8acc8)}
 @media(max-width:767px){.audit-page{padding:18px 12px}.audit-intro{padding:18px}}
 </style>
+    <link rel="stylesheet" href="../css/admin-portal-polish.css?v=20261215-1">
 </head>
 <body class="admin-portal">
 <?php require_once __DIR__ . '/../includes/admin-nav.php'; ?>
