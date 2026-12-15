@@ -630,9 +630,13 @@ $calendarJson = json_encode(
 </div>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 <script>
-const participantCalendarEvents = <?= $calendarJson ?: '[]' ?>;
+window.participantCalendarEvents = <?= $calendarJson ?: '[]' ?>;
 
-document.addEventListener('DOMContentLoaded', function () {
+function initParticipantDashboardCalendar() {
+    const participantCalendarEvents = window.participantCalendarEvents || [];
+    const calendarModalElement = document.getElementById('participantCalendarModal');
+    const detailsModalElement = document.getElementById('participantEventDetailsModal');
+    if (!calendarModalElement || !detailsModalElement || !window.bootstrap || !window.FullCalendar) return;
     const calendarModalElement = document.getElementById('participantCalendarModal');
     const detailsModalElement = document.getElementById('participantEventDetailsModal');
     const calendarModal = bootstrap.Modal.getOrCreateInstance(calendarModalElement);
@@ -766,15 +770,19 @@ document.addEventListener('DOMContentLoaded', function () {
             window.participantVenueMap = null;
         }
     });
-});
+}
+
+window.addEventListener('zentrix:pagechange', initParticipantDashboardCalendar);
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initParticipantDashboardCalendar, { once: true });
+else initParticipantDashboardCalendar();
 </script>
 
 <script>
-(function(){
+function initZpxMiniCalendar(){
  const root=document.getElementById('zpxCalendarDays');
  const title=document.getElementById('zpxCalendarMonth');
  if(!root||!title)return;
- const events=Array.isArray(window.participantCalendarEvents)?window.participantCalendarEvents:(typeof participantCalendarEvents!=='undefined'?participantCalendarEvents:[]);
+ const events=Array.isArray(window.participantCalendarEvents)?window.participantCalendarEvents:[];
  let view=new Date(); view.setDate(1);
  let selected=new Date();
  const key=d=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Manila',year:'numeric',month:'2-digit',day:'2-digit'}).format(d);
@@ -803,7 +811,10 @@ document.addEventListener('DOMContentLoaded', function () {
  document.querySelector('[data-mini-next]')?.addEventListener('click',()=>{view.setMonth(view.getMonth()+1);render();});
  document.querySelectorAll('[data-open-calendar]').forEach(button=>button.addEventListener('click',()=>document.querySelector('[data-bs-target="#participantCalendarModal"]')?.click()));
  render();
-})();
+}
+window.addEventListener('zentrix:pagechange', initZpxMiniCalendar);
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initZpxMiniCalendar, { once: true });
+else initZpxMiniCalendar();
 </script>
 
 <script src="../js/weather-widget.js?v=20261115-10" defer></script>
