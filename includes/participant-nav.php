@@ -323,5 +323,5 @@ $participantPageDescription = $participantPageMeta[$currentParticipantPage][1] ?
 </script>
 
 
-<script src="../js/participant-page-modules.js?v=20261213-stage2"></script>
-<script src="../js/participant-router.js?v=20261213-stage2"></script>
+<script src="../js/participant-page-modules.js?v=20261215-spa-shell"></script>
+<script src="../js/participant-router.js?v=20261215-spa-shell"></script>
