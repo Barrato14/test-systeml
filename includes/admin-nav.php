@@ -142,6 +142,39 @@ if ($adminRole === 'event organizer') {
             if (settings.open && !settings.contains(event.target)) settings.open = false;
         });
     });
+
+    const sidebarToggle = document.getElementById('adminSidebarToggle');
+    const sidebar = document.getElementById('emis-admin-sidebar');
+    function setAdminSidebarExpanded(expanded) {
+        document.body.classList.toggle('admin-sidebar-expanded', expanded);
+        if (sidebarToggle) {
+            sidebarToggle.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+            sidebarToggle.setAttribute('aria-label', expanded ? 'Collapse navigation' : 'Expand navigation');
+            sidebarToggle.title = expanded ? 'Collapse navigation' : 'Expand navigation';
+            const icon = sidebarToggle.querySelector('i');
+            if (icon) icon.className = expanded ? 'bi bi-chevron-left' : 'bi bi-chevron-right';
+        }
+    }
+    if (sidebarToggle) {
+        sidebarToggle.addEventListener('click', function () {
+            setAdminSidebarExpanded(!document.body.classList.contains('admin-sidebar-expanded'));
+        });
+    }
+    document.querySelectorAll('.admin-settings').forEach(function (menu) {
+        menu.addEventListener('toggle', function () {
+            if (menu.open) setAdminSidebarExpanded(true);
+            else if (!sidebar || !sidebar.contains(document.activeElement)) setAdminSidebarExpanded(false);
+        });
+    });
+    document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape') setAdminSidebarExpanded(false);
+    });
+    if (sidebar) {
+        sidebar.addEventListener('mouseleave', function () {
+            if (!sidebar.querySelector('.admin-settings[open]')) setAdminSidebarExpanded(false);
+        });
+    }
+    setAdminSidebarExpanded(false);
 })();
 </script>
 
