@@ -196,7 +196,6 @@ body.participant-page.zentrix-dashboard .zpx-main-column{
  background:transparent!important;background-color:transparent!important;
 }
 body.participant-page.zentrix-dashboard .participant-dashboard-shell{isolation:isolate}
-body.participant-page.zentrix-dashboard .zpx-topbar{background:#100d19!important}
 body.participant-page.zentrix-dashboard .zpx-weather-strip .emis-weather-trigger{
  background:#1b1725!important;border-color:rgba(190,174,238,.18)!important;color:#eee8f7!important;
 }
@@ -230,7 +229,6 @@ body.participant-page .participant-page-topbar-copy h1{
 body.participant-page .participant-page-topbar-copy p{font-size:11px!important;line-height:1.4!important}
 body.participant-page .participant-dashboard-shell{min-width:0!important}
 body.participant-page.zentrix-dashboard{padding-left:72px!important}
-body.participant-page.zentrix-dashboard .zpx-topbar{min-height:70px!important;height:70px!important}
 @media(max-width:900px){
  body.participant-page,body.participant-page.zentrix-dashboard{padding-left:0!important}
 }
@@ -245,85 +243,11 @@ body.participant-page.zentrix-dashboard .participant-dashboard-shell{
   width:100%!important;max-width:1760px!important;margin:0 auto!important;
   padding:0 clamp(24px,3.1vw,54px) 58px!important;
 }
-body.participant-page.zentrix-dashboard .zpx-topbar{
-  min-height:82px!important;height:82px!important;
-  margin:0 calc(-1 * clamp(24px,3.1vw,54px)) 26px!important;
-  padding:0 clamp(24px,3.1vw,54px)!important;
-}
-body.participant-page.zentrix-dashboard .zpx-welcome strong{font-size:17px!important}
-body.participant-page.zentrix-dashboard .zpx-welcome small{font-size:12px!important}
-body.participant-page.zentrix-dashboard .zpx-dashboard-grid{
-  grid-template-columns:minmax(0,1fr) minmax(310px,350px)!important;
-  gap:24px!important;align-items:start!important;
-}
-body.participant-page.zentrix-dashboard .zpx-weather-strip{margin-bottom:24px!important}
 body.participant-page.zentrix-dashboard .emis-weather-trigger{min-height:78px!important;padding:13px 18px!important}
-body.participant-page.zentrix-dashboard .zpx-stat-grid{gap:16px!important;margin-bottom:30px!important}
-body.participant-page.zentrix-dashboard .zpx-stat-card{
-  min-height:126px!important;padding:20px 21px!important;border-radius:17px!important;
-}
-body.participant-page.zentrix-dashboard .zpx-stat-heading{font-size:13px!important}
-body.participant-page.zentrix-dashboard .zpx-stat-heading i{font-size:18px!important}
-body.participant-page.zentrix-dashboard .zpx-stat-card>strong{font-size:29px!important;margin:13px 0 12px!important}
-body.participant-page.zentrix-dashboard .zpx-stat-foot{font-size:11px!important}
-body.participant-page.zentrix-dashboard .zpx-stat-track{width:58px!important;height:6px!important}
-body.participant-page.zentrix-dashboard .zpx-section{margin-bottom:32px!important}
-body.participant-page.zentrix-dashboard .zpx-section-heading{margin-bottom:17px!important}
-body.participant-page.zentrix-dashboard .zpx-eyebrow{font-size:10px!important;margin-bottom:7px!important}
-body.participant-page.zentrix-dashboard .zpx-section-heading h1,
-body.participant-page.zentrix-dashboard .zpx-section-heading h2{font-size:23px!important}
-body.participant-page.zentrix-dashboard .zpx-section-heading>a{font-size:12px!important}
-body.participant-page.zentrix-dashboard .zpx-feature-grid{gap:18px!important}
-body.participant-page.zentrix-dashboard .zpx-panel{
-  padding:22px!important;border-radius:18px!important;
-}
-body.participant-page.zentrix-dashboard .zpx-panel-heading{margin-bottom:18px!important}
-body.participant-page.zentrix-dashboard .zpx-panel-heading h2{font-size:15px!important}
-body.participant-page.zentrix-dashboard .zpx-panel-heading>button,
-body.participant-page.zentrix-dashboard .zpx-panel-heading>a{width:32px!important;height:32px!important}
-body.participant-page.zentrix-dashboard .zpx-news-item{gap:12px!important;padding:15px 0!important}
-body.participant-page.zentrix-dashboard .zpx-news-icon{width:36px!important;height:36px!important;flex-basis:36px!important;font-size:15px!important}
-body.participant-page.zentrix-dashboard .zpx-news-item strong,
-body.participant-page.zentrix-dashboard .zpx-event-copy strong{font-size:13px!important}
+body.participant-page.zentrix-dashboard .zpx-eyebrow{margin-bottom:7px!important}
 body.participant-page.zentrix-dashboard .zpx-news-item p{font-size:12px!important;line-height:1.6!important}
-body.participant-page.zentrix-dashboard .zpx-news-item time{font-size:10px!important}
-body.participant-page.zentrix-dashboard .zpx-event-row{gap:13px!important;padding:12px!important}
-body.participant-page.zentrix-dashboard .zpx-event-date{width:44px!important;height:48px!important;flex-basis:44px!important}
-body.participant-page.zentrix-dashboard .zpx-event-date b{font-size:16px!important}
-body.participant-page.zentrix-dashboard .zpx-event-date small{font-size:10px!important}
 body.participant-page.zentrix-dashboard .zpx-event-copy small{font-size:11px!important}
-body.participant-page.zentrix-dashboard .zpx-empty{gap:9px!important;padding:24px 8px!important}
-body.participant-page.zentrix-dashboard .zpx-empty>i{font-size:23px!important}
-body.participant-page.zentrix-dashboard .zpx-empty strong{font-size:13px!important}
-body.participant-page.zentrix-dashboard .zpx-empty span,
-body.participant-page.zentrix-dashboard .zpx-empty a{font-size:11px!important}
-body.participant-page.zentrix-dashboard .zpx-panel-link{font-size:11px!important}
-body.participant-page.zentrix-dashboard .zpx-activity-grid{gap:15px!important}
-body.participant-page.zentrix-dashboard .zpx-activity-card{min-height:176px!important;padding:19px!important;border-radius:16px!important}
-body.participant-page.zentrix-dashboard .zpx-activity-icon{width:38px!important;height:38px!important;font-size:16px!important}
-body.participant-page.zentrix-dashboard .zpx-activity-kind{font-size:10px!important}
-body.participant-page.zentrix-dashboard .zpx-activity-card>strong{font-size:14px!important}
-body.participant-page.zentrix-dashboard .zpx-activity-card p{font-size:11px!important;line-height:1.6!important}
-body.participant-page.zentrix-dashboard .zpx-activity-card>small{font-size:10px!important}
-body.participant-page.zentrix-dashboard .zpx-quick-links{gap:12px!important}
-body.participant-page.zentrix-dashboard .zpx-quick-links a{padding:14px!important;font-size:11px!important;border-radius:12px!important}
-body.participant-page.zentrix-dashboard .zpx-right-rail{gap:18px!important;top:22px!important}
-body.participant-page.zentrix-dashboard .zpx-calendar-panel{padding:22px!important}
-body.participant-page.zentrix-dashboard .zpx-calendar-heading{margin-bottom:18px!important}
-body.participant-page.zentrix-dashboard .zpx-calendar-heading h2{font-size:15px!important}
-body.participant-page.zentrix-dashboard .zpx-calendar-heading button{width:32px!important;height:32px!important}
-body.participant-page.zentrix-dashboard .zpx-weekdays{font-size:10px!important;padding-bottom:12px!important}
-body.participant-page.zentrix-dashboard .zpx-calendar-days{row-gap:8px!important;padding:14px 0!important}
-body.participant-page.zentrix-dashboard .zpx-day,
-body.participant-page.zentrix-dashboard .zpx-day-blank{height:36px!important}
-body.participant-page.zentrix-dashboard .zpx-day{font-size:11px!important}
-body.participant-page.zentrix-dashboard .zpx-calendar-legend{font-size:10px!important;padding:12px 0!important}
-body.participant-page.zentrix-dashboard .zpx-calendar-open{padding:12px!important;font-size:11px!important;border-radius:11px!important}
 body.participant-page.zentrix-dashboard .zpx-today-heading h2{font-size:15px!important}
-body.participant-page.zentrix-dashboard .zpx-today-event strong{font-size:12px!important}
-body.participant-page.zentrix-dashboard .zpx-today-event small{font-size:10px!important}
-body.participant-page.zentrix-dashboard .zpx-no-today{font-size:11px!important}
-body.participant-page.zentrix-dashboard .zpx-no-today strong{font-size:12px!important}
 body.participant-page.zentrix-dashboard .zpx-profile-panel strong{font-size:13px!important}
 body.participant-page.zentrix-dashboard .zpx-profile-panel p{font-size:10px!important}
 body.participant-page.zentrix-dashboard .zpx-profile-panel>a{font-size:11px!important}

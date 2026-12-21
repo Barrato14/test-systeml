@@ -1075,7 +1075,6 @@ body.participant-page.zentrix-dashboard .participant-dashboard-shell{
   width:100%!important;max-width:none!important;margin:0!important;padding:0 22px 38px!important;
 }
 body.participant-page.zentrix-dashboard .zpx-topbar{
-  background:rgba(9,7,15,.58)!important;
   border-bottom-color:rgba(190,174,238,.14)!important;
 }
 
@@ -1263,18 +1262,16 @@ body.participant-page.zentrix-dashboard .participant-dashboard-shell{
   background:transparent!important;
   padding-bottom:48px!important;
 }
-body.participant-page.zentrix-dashboard .zpx-topbar{
-  min-height:76px!important;height:76px!important;
-  margin:0 -22px 24px!important;padding:0 26px!important;
+body.participant-page.zentrix-dashboard .zpx-topbar{height:76px!important;
   background:var(--p-surface)!important;
   border-bottom:1px solid var(--p-border)!important;
   box-shadow:0 1px 0 rgba(255,255,255,.015)!important;
 }
 body.participant-page.zentrix-dashboard .zpx-welcome strong{
-  color:var(--p-text)!important;font-size:16px!important;font-weight:750!important;
+  color:var(--p-text)!important;font-weight:750!important;
 }
 body.participant-page.zentrix-dashboard .zpx-welcome small{
-  color:var(--p-muted)!important;font-size:12px!important;
+  color:var(--p-muted)!important;
 }
 body.participant-page.zentrix-dashboard .zpx-avatar{
   background:var(--p-accent-soft)!important;border:1px solid var(--p-border)!important;
@@ -1291,9 +1288,6 @@ body.participant-page.zentrix-dashboard .zpx-quick-links a{
   border:1px solid var(--p-border)!important;
   border-radius:17px!important;
   box-shadow:0 8px 24px rgba(0,0,0,.10)!important;
-}
-body.participant-page.zentrix-dashboard .zpx-stat-card{
-  min-height:104px!important;padding:17px 18px!important;
 }
 body.participant-page.zentrix-dashboard .zpx-stat-heading,
 body.participant-page.zentrix-dashboard .zpx-stat-foot,
@@ -1401,13 +1395,12 @@ html[data-participant-theme="light"] body.participant-page.zentrix-dashboard .zp
 
 /* Match dashboard type scale to the shared participant page hierarchy. */
 body.participant-page.zentrix-dashboard .zpx-section-heading h1,
-body.participant-page.zentrix-dashboard .zpx-section-heading h2{font-size:19px!important;font-weight:750!important}
+body.participant-page.zentrix-dashboard .zpx-section-heading h2{font-weight:750!important}
 body.participant-page.zentrix-dashboard .zpx-panel-heading h2,
 body.participant-page.zentrix-dashboard .zpx-calendar-heading h2,
 body.participant-page.zentrix-dashboard .zpx-today-heading h2{font-size:14px!important;font-weight:750!important}
 body.participant-page.zentrix-dashboard .zpx-stat-heading,
 body.participant-page.zentrix-dashboard .zpx-quick-links a{font-size:12px!important}
-body.participant-page.zentrix-dashboard .zpx-stat-card>strong{font-size:25px!important}
 body.participant-page.zentrix-dashboard .zpx-news-item strong,
 body.participant-page.zentrix-dashboard .zpx-event-copy strong,
 body.participant-page.zentrix-dashboard .zpx-activity-card>strong,
@@ -1424,8 +1417,6 @@ body.participant-page.zentrix-dashboard .zpx-activity-kind,
 body.participant-page.zentrix-dashboard .zpx-news-item time,
 body.participant-page.zentrix-dashboard .zpx-weekdays,
 body.participant-page.zentrix-dashboard .zpx-calendar-legend{font-size:10px!important}
-body.participant-page.zentrix-dashboard .zpx-panel{padding:18px!important}
-body.participant-page.zentrix-dashboard .zpx-activity-card{padding:16px!important;min-height:150px!important}
 
 
 /* SINGLE AUTHORITATIVE PARTICIPANT SIDEBAR: click to open, click again to close. */

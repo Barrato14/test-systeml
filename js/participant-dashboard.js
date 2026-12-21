@@ -35,6 +35,29 @@ function initParticipantDashboardCalendar() {
 
     let calendar = null;
     let pendingEventDetails = false;
+    const compactCalendar = window.matchMedia('(max-width: 640px)');
+    const calendarToolbar = () => compactCalendar.matches
+        ? { left: 'prev,next', center: 'title', right: 'today' }
+        : { left: 'prev,next today', center: 'title', right: '' };
+    const calendarFooter = () => compactCalendar.matches
+        ? { center: 'dayGridMonth,listMonth' }
+        : false;
+    function updateCalendarLayout() {
+        if (!calendar) return;
+        calendar.setOption('headerToolbar', calendarToolbar());
+        calendar.setOption('footerToolbar', calendarFooter());
+        calendar.setOption('dayMaxEvents', compactCalendar.matches ? 1 : true);
+        calendar.changeView(compactCalendar.matches ? 'listMonth' : 'dayGridMonth');
+        if (calendarModalElement.classList.contains('show')) calendar.updateSize();
+    }
+    compactCalendar.addEventListener('change', updateCalendarLayout);
+    function releaseCalendarLayout() {
+        if (calendarModalElement.isConnected) return;
+        compactCalendar.removeEventListener('change', updateCalendarLayout);
+        document.removeEventListener('zentrix:pagechange', releaseCalendarLayout);
+        if (calendar) calendar.destroy();
+    }
+    document.addEventListener('zentrix:pagechange', releaseCalendarLayout);
 
     function formatPHT(date) {
         if (!date) return 'Not specified';
@@ -126,16 +149,14 @@ function initParticipantDashboardCalendar() {
             calendar = new FullCalendar.Calendar(
                 document.getElementById('participantCalendar'),
                 {
-                    initialView: 'dayGridMonth',
+                    initialView: compactCalendar.matches ? 'listMonth' : 'dayGridMonth',
                     timeZone: 'Asia/Manila',
                     height: 'auto',
                     fixedWeekCount: false,
-                    dayMaxEvents: true,
-                    headerToolbar: {
-                        left: 'prev,next today',
-                        center: 'title',
-                        right: ''
-                    },
+                    dayMaxEvents: compactCalendar.matches ? 1 : true,
+                    buttonText: { dayGridMonth: 'Month', listMonth: 'List', today: 'Today' },
+                    headerToolbar: calendarToolbar(),
+                    footerToolbar: calendarFooter(),
                     events: participantCalendarEvents,
                     eventClick: function (info) {
                         info.jsEvent.preventDefault();

@@ -823,7 +823,7 @@ $totalUsers = count($allUsers);
         href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css"
     >
 
-    <link rel="stylesheet" href="../css/portal-theme.css?v=20261117-2">
+    <link rel="stylesheet" href="../css/portal-theme.css?v=20261221-graphite">
 
     <style>
 
@@ -846,7 +846,7 @@ $totalUsers = count($allUsers);
         }
 
         .users-header p {
-            color: var(--text-muted, #aa9dbd);
+            color: var(--text-muted, #a2a2a2);
             margin: 6px 0 0;
         }
 
@@ -861,14 +861,14 @@ $totalUsers = count($allUsers);
 
         .users-stat {
             padding: 20px;
-            border: 1px solid var(--border-color, #382b50);
+            border: 1px solid var(--border-color, #303030);
             border-radius: 15px;
-            background: var(--card-bg, #1a1328);
+            background: var(--card-bg, #161616);
         }
 
         .users-stat span {
             display: block;
-            color: var(--text-muted, #aa9dbd);
+            color: var(--text-muted, #a2a2a2);
             font-size: 12px;
             margin-bottom: 9px;
         }
@@ -883,9 +883,9 @@ $totalUsers = count($allUsers);
 
         .users-panel {
             padding: 22px;
-            border: 1px solid var(--border-color, #382b50);
+            border: 1px solid var(--border-color, #303030);
             border-radius: 15px;
-            background: var(--card-bg, #1a1328);
+            background: var(--card-bg, #161616);
         }
 
         /* Toolbar */
@@ -906,7 +906,7 @@ $totalUsers = count($allUsers);
         .users-field label {
             display: block;
             margin-bottom: 7px;
-            color: var(--text-muted, #cbb8f2);
+            color: var(--text-muted, #c0c0c0);
             font-size: 12px;
             font-weight: 700;
         }
@@ -917,16 +917,16 @@ $totalUsers = count($allUsers);
             width: 100%;
             min-height: 42px;
             padding: 9px 12px;
-            color: var(--text-color, #f4efff);
-            background: var(--input-bg, #120d1d);
-            border: 1px solid var(--border-color, #423254);
+            color: var(--text-color, #f1f1f1);
+            background: var(--input-bg, #0f0f0f);
+            border: 1px solid var(--border-color, #383838);
             border-radius: 9px;
         }
 
         .users-field input:focus,
         .users-field select:focus,
         .role-select:focus {
-            outline: 2px solid #8b5cf6;
+            outline: 2px solid #717171;
             outline-offset: 1px;
         }
 
@@ -949,19 +949,19 @@ $totalUsers = count($allUsers);
         }
 
         .users-btn-primary {
-            background: #7c3aed;
+            background: #555555;
         }
 
         .users-btn-primary:hover {
-            background: #6d28d9;
+            background: #434343;
         }
 
         .users-btn-secondary {
-            background: #514363;
+            background: #484848;
         }
 
         .users-btn-secondary:hover {
-            background: #665477;
+            background: #5a5a5a;
         }
 
         .users-btn-info {
@@ -992,7 +992,7 @@ $totalUsers = count($allUsers);
 
         .users-table-wrap {
             overflow-x: auto;
-            border: 1px solid var(--border-color, #382b50);
+            border: 1px solid var(--border-color, #303030);
             border-radius: 12px;
         }
 
@@ -1005,8 +1005,8 @@ $totalUsers = count($allUsers);
         .users-table th {
             padding: 15px;
             text-align: left;
-            color: var(--text-muted, #cbb8f2);
-            background: var(--table-header-bg, #211832);
+            color: var(--text-muted, #c0c0c0);
+            background: var(--table-header-bg, #1c1c1c);
             font-size: 11px;
             text-transform: uppercase;
             letter-spacing: .05em;
@@ -1015,13 +1015,13 @@ $totalUsers = count($allUsers);
 
         .users-table td {
             padding: 14px 15px;
-            border-top: 1px solid var(--border-color, #382b50);
-            color: var(--text-color, #e9e1f4);
+            border-top: 1px solid var(--border-color, #303030);
+            color: var(--text-color, #e4e4e4);
             vertical-align: middle;
         }
 
         .users-table tbody tr:hover td {
-            background: rgba(139, 92, 246, .06);
+            background: rgba(113,113,113, .06);
         }
 
         .user-name {
@@ -1030,7 +1030,7 @@ $totalUsers = count($allUsers);
         }
 
         .user-email {
-            color: var(--text-muted, #aa9dbd);
+            color: var(--text-muted, #a2a2a2);
             font-size: 12px;
             margin-top: 4px;
         }
@@ -1049,8 +1049,8 @@ $totalUsers = count($allUsers);
         }
 
         .role-badge {
-            background: #302244;
-            color: #d8c3ff;
+            background: #272727;
+            color: #cccccc;
         }
 
         .status-active {
@@ -1103,7 +1103,7 @@ $totalUsers = count($allUsers);
         }
 
         .your-account {
-            color: var(--text-muted, #aa9dbd);
+            color: var(--text-muted, #a2a2a2);
             font-size: 12px;
         }
 
@@ -1131,7 +1131,7 @@ $totalUsers = count($allUsers);
         .users-empty {
             padding: 35px;
             text-align: center;
-            color: var(--text-muted, #aa9dbd);
+            color: var(--text-muted, #a2a2a2);
         }
 
         /* User audit history */
@@ -1139,9 +1139,9 @@ $totalUsers = count($allUsers);
         .user-audit-panel {
             margin-top: 22px;
             padding: 22px;
-            border: 1px solid var(--border-color, #382b50);
+            border: 1px solid var(--border-color, #303030);
             border-radius: 15px;
-            background: var(--card-bg, #1a1328);
+            background: var(--card-bg, #161616);
         }
 
         .user-audit-header {
@@ -1161,13 +1161,13 @@ $totalUsers = count($allUsers);
 
         .user-audit-header p {
             margin: 5px 0 0;
-            color: var(--text-muted, #aa9dbd);
+            color: var(--text-muted, #a2a2a2);
             font-size: 12px;
         }
 
         .user-audit-table-wrap {
             overflow-x: auto;
-            border: 1px solid var(--border-color, #382b50);
+            border: 1px solid var(--border-color, #303030);
             border-radius: 10px;
         }
 
@@ -1180,36 +1180,36 @@ $totalUsers = count($allUsers);
         .user-audit-table th,
         .user-audit-table td {
             padding: 12px 14px;
-            border-bottom: 1px solid var(--border-color, #382b50);
+            border-bottom: 1px solid var(--border-color, #303030);
             text-align: left;
             vertical-align: top;
             font-size: 12px;
         }
 
         .user-audit-table th {
-            color: var(--text-muted, #cbb8f2);
-            background: var(--table-header-bg, #211832);
+            color: var(--text-muted, #c0c0c0);
+            background: var(--table-header-bg, #1c1c1c);
             text-transform: uppercase;
             letter-spacing: .04em;
             font-size: 10px;
         }
 
         .user-audit-table td {
-            color: var(--text-color, #e9e1f4);
+            color: var(--text-color, #e4e4e4);
         }
 
         .audit-action { font-weight: 700; color: var(--text-color, #fff); }
-        .audit-muted { color: var(--text-muted, #aa9dbd); }
+        .audit-muted { color: var(--text-muted, #a2a2a2); }
 
         /* Notes */
 
         .users-note {
             margin-top: 17px;
             padding: 14px 16px;
-            border: 1px solid var(--border-color, #49365e);
+            border: 1px solid var(--border-color, #3d3d3d);
             border-radius: 12px;
-            color: var(--text-muted, #cbb8f2);
-            background: var(--table-header-bg, #211832);
+            color: var(--text-muted, #c0c0c0);
+            background: var(--table-header-bg, #1c1c1c);
             font-size: 12px;
             line-height: 1.6;
         }
@@ -1236,9 +1236,9 @@ $totalUsers = count($allUsers);
             max-width: 560px;
             max-height: 85vh;
             overflow-y: auto;
-            border: 1px solid var(--border-color, #49365e);
+            border: 1px solid var(--border-color, #3d3d3d);
             border-radius: 16px;
-            background: var(--card-bg, #1a1328);
+            background: var(--card-bg, #161616);
             color: var(--text-color, #fff);
             box-shadow: 0 20px 60px rgba(0, 0, 0, .35);
         }
@@ -1248,7 +1248,7 @@ $totalUsers = count($allUsers);
             justify-content: space-between;
             align-items: center;
             padding: 19px 22px;
-            border-bottom: 1px solid var(--border-color, #382b50);
+            border-bottom: 1px solid var(--border-color, #303030);
         }
 
         .users-modal-header h3 {
@@ -1270,7 +1270,7 @@ $totalUsers = count($allUsers);
 
         .detail-row {
             padding: 12px 0;
-            border-bottom: 1px solid var(--border-color, #382b50);
+            border-bottom: 1px solid var(--border-color, #303030);
         }
 
         .detail-row:last-child {
@@ -1280,7 +1280,7 @@ $totalUsers = count($allUsers);
         .detail-label {
             display: block;
             margin-bottom: 5px;
-            color: var(--text-muted, #aa9dbd);
+            color: var(--text-muted, #a2a2a2);
             font-size: 11px;
         }
 
@@ -1311,14 +1311,14 @@ $totalUsers = count($allUsers);
 
 
         html[data-admin-theme="light"] body.admin-portal .users-page {
-            color: #352640;
+            color: #2b2b2b;
         }
 
         html[data-admin-theme="light"] body.admin-portal .users-header h2,
         html[data-admin-theme="light"] body.admin-portal .users-stat strong,
         html[data-admin-theme="light"] body.admin-portal .user-name,
         html[data-admin-theme="light"] body.admin-portal .detail-value {
-            color: #352640 !important;
+            color: #2b2b2b !important;
         }
 
         html[data-admin-theme="light"] body.admin-portal .users-header p,
@@ -1328,53 +1328,53 @@ $totalUsers = count($allUsers);
         html[data-admin-theme="light"] body.admin-portal .your-account,
         html[data-admin-theme="light"] body.admin-portal .users-empty,
         html[data-admin-theme="light"] body.admin-portal .detail-label {
-            color: #766b80 !important;
+            color: #6f6f6f !important;
         }
 
         html[data-admin-theme="light"] body.admin-portal .users-stat,
         html[data-admin-theme="light"] body.admin-portal .users-panel,
         html[data-admin-theme="light"] body.admin-portal .users-modal {
             background: #ffffff !important;
-            border-color: #e5dbea !important;
-            color: #352640 !important;
-            box-shadow: 0 7px 22px rgba(57, 39, 72, .055);
+            border-color: #dedede !important;
+            color: #2b2b2b !important;
+            box-shadow: 0 7px 22px rgba(45,45,45, .055);
         }
 
         html[data-admin-theme="light"] body.admin-portal .users-field input,
         html[data-admin-theme="light"] body.admin-portal .users-field select,
         html[data-admin-theme="light"] body.admin-portal .role-select {
-            background: #fbf9fd !important;
-            border-color: #ded2e8 !important;
-            color: #352640 !important;
+            background: #fafafa !important;
+            border-color: #d6d6d6 !important;
+            color: #2b2b2b !important;
         }
 
         html[data-admin-theme="light"] body.admin-portal .users-field input::placeholder {
-            color: #978ba1;
+            color: #8f8f8f;
         }
 
         html[data-admin-theme="light"] body.admin-portal .users-table-wrap {
-            border-color: #e5dbea;
+            border-color: #dedede;
             background: #ffffff;
         }
 
         html[data-admin-theme="light"] body.admin-portal .users-table th {
-            background: #f1eaf6 !important;
-            color: #655572 !important;
+            background: #ececec !important;
+            color: #5a5a5a !important;
         }
 
         html[data-admin-theme="light"] body.admin-portal .users-table td {
             background: #ffffff;
-            border-color: #eee7f2;
-            color: #493a55 !important;
+            border-color: #e9e9e9;
+            color: #3f3f3f !important;
         }
 
         html[data-admin-theme="light"] body.admin-portal .users-table tbody tr:hover td {
-            background: #f8f3fb !important;
+            background: #f5f5f5 !important;
         }
 
         html[data-admin-theme="light"] body.admin-portal .role-badge {
-            background: #eee5f8;
-            color: #69439a;
+            background: #e8e8e8;
+            color: #515151;
         }
 
         html[data-admin-theme="light"] body.admin-portal .status-active,
@@ -1394,23 +1394,23 @@ $totalUsers = count($allUsers);
         }
 
         html[data-admin-theme="light"] body.admin-portal .users-btn-secondary {
-            background: #e9e1ef;
-            color: #514363;
+            background: #e4e4e4;
+            color: #484848;
         }
 
         html[data-admin-theme="light"] body.admin-portal .users-note {
-            background: #f2ebf7;
-            border-color: #e2d6eb;
-            color: #6f627b;
+            background: #ededed;
+            border-color: #dadada;
+            color: #676767;
         }
 
         html[data-admin-theme="light"] body.admin-portal .users-modal-header,
         html[data-admin-theme="light"] body.admin-portal .detail-row {
-            border-color: #eee7f2;
+            border-color: #e9e9e9;
         }
 
         html[data-admin-theme="light"] body.admin-portal .users-modal-close {
-            color: #514363;
+            color: #484848;
         }
 
         html[data-admin-theme="light"] body.admin-portal .users-alert.success {
@@ -1427,7 +1427,7 @@ $totalUsers = count($allUsers);
 
     </style>
 
-    <link rel="stylesheet" href="../css/admin-portal-polish.css?v=20261221-3">
+    <link rel="stylesheet" href="../css/admin-portal-polish.css?v=20261221-graphite">
 </head>
 
 <body class="admin-portal">
@@ -2025,16 +2025,16 @@ $totalUsers = count($allUsers);
     </section>
 </div>
 <style>
-.users-confirm-overlay{position:fixed;inset:0;z-index:3000;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(7,4,13,.78);backdrop-filter:blur(6px)}
+.users-confirm-overlay{position:fixed;inset:0;z-index:3000;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(5,5,5,.78);backdrop-filter:blur(6px)}
 .users-confirm-overlay.is-open{display:flex}
-.users-confirm-dialog{width:min(100%,430px);padding:28px;border:1px solid #49345f;border-radius:18px;background:#171222;color:#f7f0ff;box-shadow:0 24px 80px rgba(0,0,0,.5);text-align:center}
-.users-confirm-icon{width:54px;height:54px;display:grid;place-items:center;margin:0 auto 15px;border-radius:15px;background:rgba(124,58,237,.18);color:#c4a5fd;font-size:23px}
-.users-confirm-dialog h3{margin:0 0 9px;color:#f7f0ff;font-size:20px;font-weight:800}
-.users-confirm-dialog p{margin:0;color:#bbaecb;font-size:13px;line-height:1.65}
+.users-confirm-dialog{width:min(100%,430px);padding:28px;border:1px solid #3c3c3c;border-radius:18px;background:#141414;color:#f3f3f3;box-shadow:0 24px 80px rgba(0,0,0,.5);text-align:center}
+.users-confirm-icon{width:54px;height:54px;display:grid;place-items:center;margin:0 auto 15px;border-radius:15px;background:rgba(85,85,85,.18);color:#b2b2b2;font-size:23px}
+.users-confirm-dialog h3{margin:0 0 9px;color:#f3f3f3;font-size:20px;font-weight:800}
+.users-confirm-dialog p{margin:0;color:#b3b3b3;font-size:13px;line-height:1.65}
 .users-confirm-actions{display:flex;justify-content:center;gap:10px;margin-top:24px}
 .users-confirm-actions button{min-width:112px;padding:10px 16px;border-radius:9px;font-size:13px;font-weight:750;cursor:pointer}
-.users-confirm-cancel{border:1px solid #59436d;background:#261b32;color:#e8d8f8}
-.users-confirm-submit{border:1px solid #7c3aed;background:#7c3aed;color:#fff}
+.users-confirm-cancel{border:1px solid #4b4b4b;background:#1f1f1f;color:#dedede}
+.users-confirm-submit{border:1px solid #555555;background:#555555;color:#fff}
 .users-confirm-submit.is-danger{border-color:#dc3545;background:#dc3545}
 .users-confirm-actions button:hover{filter:brightness(1.12)}
 @media(max-width:480px){.users-confirm-dialog{padding:22px}.users-confirm-actions{flex-direction:column-reverse}.users-confirm-actions button{width:100%}}

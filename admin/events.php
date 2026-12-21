@@ -610,9 +610,9 @@ $calendarJson = json_encode(
             background: #fff; border: 1px solid #dce3ed; color: #475569;
             border-radius: 8px; padding: 8px 12px; font-weight: 600; box-shadow: none !important;
         }
-        .fc .fc-button-primary:hover { background: #eef2ff; border-color: #c7d2fe; color: #4f46e5; }
+        .fc .fc-button-primary:hover { background: #eef2ff; border-color: #c7d2fe; color: #535353; }
         .fc .fc-button-primary:active, .fc .fc-button-primary.fc-button-active {
-            background: #4f46e5 !important; border-color: #4f46e5 !important; color: #fff !important;
+            background: #535353 !important; border-color: #535353 !important; color: #fff !important;
         }
         .fc .fc-col-header-cell { background: #f8fafc; padding: 11px 0; }
         .fc .fc-col-header-cell-cushion {
@@ -623,7 +623,7 @@ $calendarJson = json_encode(
             color: #475569; font-size: .88rem; font-weight: 600; padding: 9px; text-decoration: none;
         }
         .fc .fc-day-today { background: #eef2ff !important; }
-        .fc .fc-day-today .fc-daygrid-day-number { color: #4f46e5; font-weight: 800; }
+        .fc .fc-day-today .fc-daygrid-day-number { color: #535353; font-weight: 800; }
         .fc .fc-day-other .fc-daygrid-day-number { color: #cbd5e1; }
         .fc-theme-standard td, .fc-theme-standard th { border-color: #edf0f5; }
         .fc-theme-standard .fc-scrollgrid { border: 1px solid #edf0f5; border-radius: 10px; overflow: hidden; }
@@ -635,12 +635,12 @@ $calendarJson = json_encode(
         .fc .fc-daygrid-event:hover { transform: translateY(-1px); box-shadow: 0 3px 8px rgba(0,0,0,.12); }
         .fc .fc-event-title { font-size: .78rem; font-weight: 600; }
         .fc .fc-event-time { font-size: .72rem; font-weight: 500; }
-        .fc .fc-daygrid-more-link { color: #4f46e5; font-weight: 600; text-decoration: none; }
+        .fc .fc-daygrid-more-link { color: #535353; font-weight: 600; text-decoration: none; }
         #searchEvents {
             min-height: 44px; border: 1px solid #dce3ed; border-radius: 9px;
             padding: 10px 14px; box-shadow: none;
         }
-        #searchEvents:focus { border-color: #818cf8; box-shadow: 0 0 0 3px rgba(99,102,241,.12); }
+        #searchEvents:focus { border-color: #818cf8; box-shadow: 0 0 0 3px rgba(111,111,111,.12); }
         /* Keep the event details dialog content-sized instead of stretching it to the viewport. */
         #eventDetailsModal {
             overflow-y: auto;
@@ -659,7 +659,7 @@ $calendarJson = json_encode(
             overflow: hidden;
         }
         .event-modal-header {
-            background: linear-gradient(135deg, #4338ca, #6366f1);
+            background: linear-gradient(135deg, #454545, #6f6f6f);
             border: 0; padding: 20px 25px; color: white;
             flex: 0 0 auto;
         }
@@ -733,8 +733,8 @@ $calendarJson = json_encode(
             .event-info-grid { grid-template-columns: 1fr; }
         }
     </style>
-    <link rel="stylesheet" href="../css/portal-theme.css?v=20261117-2">
-    <link rel="stylesheet" href="../css/admin-portal-polish.css?v=20261221-3">
+    <link rel="stylesheet" href="../css/portal-theme.css?v=20261221-graphite">
+    <link rel="stylesheet" href="../css/admin-portal-polish.css?v=20261221-graphite">
 </head>
 <body class="admin-portal">
 <?php require_once __DIR__ . '/../includes/admin-nav.php'; ?>
@@ -779,7 +779,7 @@ $calendarJson = json_encode(
 
             <div class="calendar-legend">
                 <strong class="me-1">Event Status:</strong>
-                <span class="legend-item"><span class="legend-dot" style="background:#4f46e5"></span> Upcoming</span>
+                <span class="legend-item"><span class="legend-dot" style="background:#535353"></span> Upcoming</span>
                 <span class="legend-item"><span class="legend-dot" style="background:#0f9d75"></span> Ongoing</span>
                 <span class="legend-item"><span class="legend-dot" style="background:#64748b"></span> Completed</span>
             </div>
