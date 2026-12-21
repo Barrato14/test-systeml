@@ -1427,7 +1427,7 @@ $totalUsers = count($allUsers);
 
     </style>
 
-    <link rel="stylesheet" href="../css/admin-portal-polish.css?v=20261215-1">
+    <link rel="stylesheet" href="../css/admin-portal-polish.css?v=20261221-1">
 </head>
 
 <body class="admin-portal">
