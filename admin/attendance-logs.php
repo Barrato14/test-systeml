@@ -272,12 +272,13 @@ function formatManilaTime($utcString) {
     <link rel="stylesheet" href="../css/admin-portal-polish.css?v=20261221-system">
 <link rel="stylesheet" href="../css/zentrix-design.css?v=20261221-system">
 <script defer src="../js/zentrix-commands.js?v=20261221-system"></script>
+<link rel="stylesheet" href="../css/zentrix-workspaces.css?v=20261221-1">
 </head>
 <body class="admin-portal">
 <?php require_once __DIR__ . '/../includes/admin-nav.php'; ?>
 <main class="content-area admin-main-content">
 
-        <div class="admin-page-heading admin-section-heading d-flex justify-content-between align-items-center mb-4">
+        <div class="zx-page-intro">
             <h2><i class="bi bi-person-bounding-box text-primary me-2"></i> Course Attendance Logs</h2>
             <div class="d-flex align-items-center gap-2 flex-wrap"><span class="badge bg-secondary fs-6" id="attendanceRecordCount">Showing: <?= count($attendanceLogs) ?> Records</span><button type="button" class="btn btn-outline-primary" id="printAttendanceLogs"><i class="bi bi-printer me-1"></i> Print Logs</button></div>
         </div>
@@ -358,7 +359,7 @@ function formatManilaTime($utcString) {
         <div class="card shadow-sm border-0" id="attendanceLogsCard">
             <div class="card-body p-4">
                 <div id="attendancePrintHeading" class="d-none d-print-block mb-3"><h2>Zentrix — Attendance Logs</h2><p>Printed: <?= htmlspecialchars((new DateTimeImmutable('now', new DateTimeZone('Asia/Manila')))->format('M j, Y g:i A')) ?> (PHT)</p><p>Filters: Course <?= $filterCourse !== '' ? htmlspecialchars($filterCourse) : 'All' ?> · Event <?= $filterEvent !== '' ? htmlspecialchars($eventsMap[$filterEvent] ?? 'Selected event') : 'All' ?> · Section <?= $filterSection !== '' ? htmlspecialchars($filterSection) : 'All' ?> · <?= count($attendanceLogs) ?> records</p></div>
-                <div class="table-responsive">
+                <div class="table-responsive zx-data-panel">
                     <table class="table table-hover align-middle">
                         <thead class="table-light">
                             <tr>

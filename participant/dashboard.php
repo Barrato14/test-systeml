@@ -395,58 +395,63 @@ $calendarJson = json_encode(
 <link rel="stylesheet" href="../css/participant-unified.css?v=20261221-system">
 <link rel="stylesheet" href="../css/zentrix-design.css?v=20261221-system">
 <script defer src="../js/zentrix-commands.js?v=20261221-system"></script>
+<link rel="stylesheet" href="../css/zentrix-workspaces.css?v=20261221-1">
 </head>
 <body class="participant-page zentrix-dashboard">
 
 <?php $showParticipantNotifications = true; include '../includes/participant-nav.php'; ?>
 
-<div class="participant-dashboard-shell zentrix-dashboard">
-    <header class="zpx-topbar">
-        <div class="zpx-welcome">
-            <div class="zpx-avatar"><?= htmlspecialchars(strtoupper(substr((string)$firstName, 0, 1))) ?></div>
-            <div><strong>Hi, <?= htmlspecialchars((string)$firstName) ?>! <span aria-hidden="true">👋</span></strong><small>Welcome back to Zentrix</small></div>
+<div class="participant-dashboard-shell zentrix-dashboard zx-participant-workspace">
+    <header class="zx-participant-intro">
+        <div class="zx-intro-copy">
+            <span class="zx-intro-label">Participant workspace</span>
+            <h1>Hi, <?= htmlspecialchars((string)$firstName) ?>!</h1>
+            <p>Here’s your campus activity at a glance.</p>
         </div>
-        <div class="zpx-top-actions">
-            <div class="zpx-profile-chip"><span class="zpx-avatar zpx-avatar-small"><?= htmlspecialchars(strtoupper(substr((string)$firstName, 0, 1))) ?></span><span><?= htmlspecialchars((string)$firstName) ?></span></div>
+        <div class="zx-intro-weather">
+            <?php include __DIR__ . '/../includes/weather-widget.php'; ?>
         </div>
     </header>
 
     <?php if ($successMsg): ?><div class="alert alert-success"><?= htmlspecialchars($successMsg) ?></div><?php endif; ?>
     <?php if ($errorMsg): ?><div class="alert alert-danger"><?= htmlspecialchars($errorMsg) ?></div><?php endif; ?>
 
-    <div class="zpx-weather-strip">
-        <?php include __DIR__ . '/../includes/weather-widget.php'; ?>
-    </div>
-
-    <div class="zpx-dashboard-grid">
-        <main class="zpx-main-column">
-            <section class="zpx-stat-grid" aria-label="Participation summary">
-                <article class="zpx-stat-card">
-                    <div class="zpx-stat-heading"><span>Registered events</span><i class="bi bi-ticket-perforated"></i></div>
+            <section class="zx-summary-grid" aria-label="Participation summary">
+                <article class="zx-summary-item">
+                    <div class="zx-summary-label"><span>Registered events</span><i class="bi bi-ticket-perforated"></i></div>
                     <strong><?= number_format($dashboardRegistrationCount) ?></strong>
-                    <div class="zpx-stat-foot"><span>Events you've joined</span><span class="zpx-stat-track"><i style="width:<?= min(100, $dashboardRegistrationCount * 10) ?>%"></i></span></div>
+                    <div class="zx-summary-foot"><span>Events you've joined</span></div>
                 </article>
-                <article class="zpx-stat-card">
-                    <div class="zpx-stat-heading"><span>Attendance</span><i class="bi bi-check2-circle"></i></div>
+                <article class="zx-summary-item">
+                    <div class="zx-summary-label"><span>Attendance</span><i class="bi bi-check2-circle"></i></div>
                     <strong><?= $dashboardAttendanceRate ?>%</strong>
-                    <div class="zpx-stat-foot"><span><?= number_format($dashboardAttendedCount) ?> attended</span><span class="zpx-stat-track"><i style="width:<?= max(0,min(100,(int)$dashboardAttendanceRate)) ?>%"></i></span></div>
+                    <div class="zx-summary-foot"><span><?= number_format($dashboardAttendedCount) ?> attended</span></div>
                 </article>
-                <article class="zpx-stat-card">
-                    <div class="zpx-stat-heading"><span>Upcoming events</span><i class="bi bi-calendar-week"></i></div>
+                <article class="zx-summary-item">
+                    <div class="zx-summary-label"><span>Upcoming events</span><i class="bi bi-calendar-week"></i></div>
                     <strong><?= number_format($dashboardUpcomingCount) ?></strong>
-                    <div class="zpx-stat-foot"><span>Still ahead on your calendar</span><span class="zpx-stat-track"><i style="width:<?= min(100, $dashboardUpcomingCount * 12) ?>%"></i></span></div>
+                    <div class="zx-summary-foot"><span>Still ahead on your calendar</span></div>
                 </article>
-                <article class="zpx-stat-card">
-                    <div class="zpx-stat-heading"><span>Attendance hours</span><i class="bi bi-clock-history"></i></div>
+                <article class="zx-summary-item">
+                    <div class="zx-summary-label"><span>Attendance hours</span><i class="bi bi-clock-history"></i></div>
                     <strong><?= number_format($dashboardAttendanceHours, 1) ?><small> hrs</small></strong>
-                    <div class="zpx-stat-foot"><span><?= number_format($dashboardAttendanceSessionCount) ?> attendance days</span><span class="zpx-stat-track"><i style="width:<?= min(100, $dashboardAttendanceHours * 2) ?>%"></i></span></div>
+                    <div class="zx-summary-foot"><span><?= number_format($dashboardAttendanceSessionCount) ?> attendance days</span></div>
                 </article>
             </section>
 
-            <section class="zpx-section">
-                <div class="zpx-section-heading"><div><span class="zpx-eyebrow">DISCOVER & PLAN</span><h1>Special for you</h1></div><a href="browse-events.php">Browse events <i class="bi bi-arrow-up-right"></i></a></div>
-                <div class="zpx-feature-grid">
-                    <article class="zpx-panel zpx-news-panel">
+            <section class="zx-quick-actions">
+                <a href="browse-events.php"><i class="bi bi-compass"></i><span>Browse events</span><i class="bi bi-arrow-up-right"></i></a>
+                <a href="my-events.php"><i class="bi bi-ticket-perforated"></i><span>My events</span><i class="bi bi-arrow-up-right"></i></a>
+                <a href="equipment.php"><i class="bi bi-box-seam"></i><span>Equipment</span><i class="bi bi-arrow-up-right"></i></a>
+                <a href="face-registration.php"><i class="bi bi-person-bounding-box"></i><span>Face registration</span><i class="bi bi-arrow-up-right"></i></a>
+            </section>
+
+    <div class="zx-participant-layout">
+        <main class="zx-participant-main">
+            <section class="zx-work-section">
+                <div class="zx-section-head"><div><span class="zx-section-kicker">YOUR WORKSPACE</span><h2>Upcoming &amp; updates</h2></div><a href="browse-events.php">Browse events <i class="bi bi-arrow-up-right"></i></a></div>
+                <div class="zx-feature-grid">
+                    <article class="zx-work-panel zx-news-panel">
                         <div class="zpx-panel-heading"><h2><i class="bi bi-megaphone"></i> Campus news</h2><button type="button" data-open-notifications aria-label="Open notifications"><i class="bi bi-arrow-up-right"></i></button></div>
                         <?php if (empty($notifications)): ?>
                             <div class="zpx-empty"><i class="bi bi-inbox"></i><strong>No new announcements</strong><span>Campus updates will appear here.</span></div>
@@ -465,7 +470,7 @@ $calendarJson = json_encode(
                         <button type="button" class="zpx-panel-link" data-open-notifications>View all updates <i class="bi bi-arrow-right"></i></button>
                     </article>
 
-                    <article class="zpx-panel zpx-upcoming-panel">
+                    <article class="zx-work-panel zx-upcoming-panel">
                         <div class="zpx-panel-heading"><h2><i class="bi bi-calendar2-event"></i> Upcoming events</h2><a href="my-events.php" aria-label="View my events"><i class="bi bi-arrow-up-right"></i></a></div>
                         <?php $zpxUpcomingEvents = array_slice($calendarEvents, 0, 3); ?>
                         <?php if (empty($zpxUpcomingEvents)): ?>
@@ -486,14 +491,14 @@ $calendarJson = json_encode(
                 </div>
             </section>
 
-            <section class="zpx-section zpx-activity-section">
-                <div class="zpx-section-heading"><div><span class="zpx-eyebrow">YOUR CAMPUS JOURNEY</span><h2>Recent activity</h2></div><a href="attendance.php">Attendance history <i class="bi bi-arrow-up-right"></i></a></div>
-                <div class="zpx-activity-grid">
+            <section class="zx-work-section zx-activity-section">
+                <div class="zx-section-head"><div><span class="zx-section-kicker">ACTIVITY</span><h2>Recent activity</h2></div><a href="attendance.php">Attendance history <i class="bi bi-arrow-up-right"></i></a></div>
+                <div class="zx-timeline">
                     <?php if (empty($dashboardActivities)): ?>
                         <div class="zpx-panel zpx-empty"><i class="bi bi-activity"></i><strong>No activity yet</strong><span>Your event and attendance updates will appear here.</span></div>
                     <?php else: ?>
                         <?php foreach (array_slice($dashboardActivities, 0, 3) as $activity): ?>
-                            <article class="zpx-activity-card">
+                            <article class="zx-timeline-item">
                                 <div class="zpx-activity-top"><span class="zpx-activity-icon"><i class="bi <?= htmlspecialchars($activity['icon'] ?? 'bi-activity') ?>"></i></span><span class="zpx-activity-kind"><?= htmlspecialchars(strtoupper($activity['kind'] ?? 'UPDATE')) ?></span></div>
                                 <strong><?= htmlspecialchars($activity['title'] ?? 'Activity update') ?></strong>
                                 <p><?= htmlspecialchars($activity['message'] ?? '') ?></p>
@@ -504,15 +509,10 @@ $calendarJson = json_encode(
                 </div>
             </section>
 
-            <section class="zpx-quick-links">
-                <a href="browse-events.php"><i class="bi bi-compass"></i><span>Browse events</span><i class="bi bi-arrow-up-right"></i></a>
-                <a href="my-events.php"><i class="bi bi-ticket-perforated"></i><span>My events</span><i class="bi bi-arrow-up-right"></i></a>
-                <a href="equipment.php"><i class="bi bi-box-seam"></i><span>Equipment</span><i class="bi bi-arrow-up-right"></i></a>
-                <a href="face-registration.php"><i class="bi bi-person-bounding-box"></i><span>Face registration</span><i class="bi bi-arrow-up-right"></i></a>
-            </section>
+
         </main>
 
-        <aside class="zpx-right-rail">
+        <aside class="zx-participant-aside">
             <section class="zpx-panel zpx-calendar-panel">
                 <div class="zpx-calendar-heading"><h2 id="zpxCalendarMonth">Calendar</h2><div><button type="button" data-mini-prev aria-label="Previous month"><i class="bi bi-chevron-left"></i></button><button type="button" data-mini-next aria-label="Next month"><i class="bi bi-chevron-right"></i></button></div></div>
                 <div class="zpx-weekdays"><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span></div>
@@ -522,7 +522,7 @@ $calendarJson = json_encode(
             </section>
 
             <section class="zpx-panel zpx-today-panel">
-                <div class="zpx-today-heading"><div><span class="zpx-eyebrow">YOUR SCHEDULE</span><h2>Today & upcoming</h2></div><span class="zpx-today-date"><?= htmlspecialchars(date('d')) ?><small><?= htmlspecialchars(date('D')) ?></small></span></div>
+                <div class="zpx-today-heading"><div><span class="zx-section-kicker">YOUR SCHEDULE</span><h2>Today & upcoming</h2></div><span class="zpx-today-date"><?= htmlspecialchars(date('d')) ?><small><?= htmlspecialchars(date('D')) ?></small></span></div>
                 <div class="zpx-today-list" id="zpxTodayList">
                     <?php
                     $zpxTodayEvents = array_slice(array_values(array_filter($calendarEvents, function ($event) use ($manilaTimezone) {

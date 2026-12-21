@@ -52,6 +52,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <link rel="stylesheet" href="../css/participant-system.css?v=20261221-system">
 <link rel="stylesheet" href="../css/zentrix-design.css?v=20261221-system">
 <script defer src="../js/zentrix-commands.js?v=20261221-system"></script>
+<link rel="stylesheet" href="../css/zentrix-workspaces.css?v=20261221-1">
 </head>
 <body class="bg-light d-flex align-items-center justify-content-center participant-page" style="min-height: 100vh;">
     <div class="card shadow-sm p-4" style="max-width: 450px; width: 100%;">

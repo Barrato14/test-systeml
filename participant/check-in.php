@@ -83,6 +83,7 @@ $faceRegistrationRequired = empty($faceProfileCheck['data']);
 <link rel="stylesheet" href="../css/participant-system.css?v=20261221-system">
 <link rel="stylesheet" href="../css/zentrix-design.css?v=20261221-system">
 <script defer src="../js/zentrix-commands.js?v=20261221-system"></script>
+<link rel="stylesheet" href="../css/zentrix-workspaces.css?v=20261221-1">
 </head>
 <body class="participant-page">
 <?php include '../includes/participant-nav.php'; ?>

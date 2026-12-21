@@ -7,7 +7,7 @@
 
   function update(tools) {
     var browse = tools.dataset.zxListTools === 'browse';
-    var container = document.querySelector(browse ? '.browse-event-grid' : '.my-events-list');
+    var container = document.querySelector(browse ? '.zx-discovery-list' : '.my-events-list');
     if (!container) return;
     if (!originalOrder.has(container)) originalOrder.set(container, Array.from(container.children));
     var cards = originalOrder.get(container);

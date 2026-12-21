@@ -175,12 +175,13 @@ try {
 <link rel="stylesheet" href="../css/participant-unified.css?v=20261221-system">
 <link rel="stylesheet" href="../css/zentrix-design.css?v=20261221-system">
 <script defer src="../js/zentrix-commands.js?v=20261221-system"></script>
+<link rel="stylesheet" href="../css/zentrix-workspaces.css?v=20261221-1">
 </head>
 <body class="participant-page">
 <?php include '../includes/participant-nav.php'; ?>
 
 <main class="container py-4 py-md-5">
-    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-3 mb-4">
+    <div class="zx-page-intro">
         <div>
             <div class="text-primary fw-semibold small text-uppercase mb-1">Equipment & Services</div>
             <h1 class="h3 fw-bold mb-1">Borrow Equipment</h1>

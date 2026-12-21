@@ -80,6 +80,12 @@ if ($adminRole === 'event organizer') {
  </div>
 </header>
 
+<?php if ($adminCurrentPage !== 'dashboard.php'): ?>
+<header class="zx-workspace-bar">
+ <nav class="zx-breadcrumb" aria-label="Breadcrumb"><span>Workspace</span><i class="bi bi-chevron-right" aria-hidden="true"></i><strong>Operations</strong></nav>
+</header>
+<?php endif; ?>
+
 <script data-turbo-eval="false">
 (function () {
     // Warm same-origin workspace pages before a click to reduce navigation delay.

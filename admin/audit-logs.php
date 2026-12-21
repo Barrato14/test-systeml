@@ -95,11 +95,12 @@ $filteredCount = count($filteredLogs);
     <link rel="stylesheet" href="../css/admin-portal-polish.css?v=20261221-system">
 <link rel="stylesheet" href="../css/zentrix-design.css?v=20261221-system">
 <script defer src="../js/zentrix-commands.js?v=20261221-system"></script>
+<link rel="stylesheet" href="../css/zentrix-workspaces.css?v=20261221-1">
 </head>
 <body class="admin-portal">
 <?php require_once __DIR__ . '/../includes/admin-nav.php'; ?>
 <main class="content-area admin-main-content audit-page">
-    <div class="admin-page-heading admin-section-heading d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+    <div class="zx-page-intro">
         <div><h2 class="mb-1"><i class="bi bi-shield-exclamation me-2"></i>Audit Log</h2><p class="text-muted mb-0">Administrative accountability and sensitive activity history</p></div>
         <span class="badge bg-secondary fs-6"><?= $filteredCount ?> / <?= $totalLogs ?> records</span>
     </div>
@@ -126,7 +127,7 @@ $filteredCount = count($filteredLogs);
         <?php if (empty($filteredLogs)): ?>
             <div class="audit-empty"><i class="bi bi-journal-x" style="font-size:30px"></i><h5 class="mt-2">No audit records found</h5><p class="mb-0">Recorded actions will appear here when staff or organizers perform tracked operations.</p></div>
         <?php else: ?>
-        <div class="audit-table-wrap">
+        <div class="audit-table-wrap zx-data-panel">
             <table class="audit-table">
                 <thead><tr><th>Date &amp; time</th><th>Performed by</th><th>Action</th><th>Details</th><th>IP address</th></tr></thead>
                 <tbody>

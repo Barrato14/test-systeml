@@ -106,13 +106,14 @@ usort($myEvents, function($a, $b) {
 <link rel="stylesheet" href="../css/participant-unified.css?v=20261221-system">
 <link rel="stylesheet" href="../css/zentrix-design.css?v=20261221-system">
 <script defer src="../js/zentrix-commands.js?v=20261221-system"></script>
-<script defer src="../js/zentrix-event-lists.js?v=20261221-system"></script>
+<script defer src="../js/zentrix-event-lists.js?v=20261221-composition"></script>
+<link rel="stylesheet" href="../css/zentrix-workspaces.css?v=20261221-1">
 </head>
 <body class="participant-page">
 <?php include '../includes/participant-nav.php'; ?>
 
 <main class="my-events-main">
- <header class="my-events-heading"><div><span class="my-events-kicker">YOUR CAMPUS ACTIVITY</span><h1>My Events</h1><p>Keep track of the events you have joined and your check-in access.</p></div><div class="my-events-total"><i class="bi bi-ticket-perforated"></i><span><strong><?= count($myEvents) ?></strong> registered</span></div></header>
+ <header class="zx-page-intro"><div><span class="my-events-kicker">YOUR CAMPUS ACTIVITY</span><h1>My Events</h1><p>Keep track of the events you have joined and your check-in access.</p></div><div class="my-events-total"><i class="bi bi-ticket-perforated"></i><span><strong><?= count($myEvents) ?></strong> registered</span></div></header>
  <?php if(empty($myEvents)): ?>
   <section class="my-events-empty"><div><i class="bi bi-calendar2-plus"></i></div><h2>No registered events yet</h2><p>When you register for an event, it will show up here.</p><a href="browse-events.php">Browse events <i class="bi bi-arrow-right"></i></a></section>
  <?php else: ?>
@@ -128,7 +129,7 @@ usort($myEvents, function($a, $b) {
    $status=strtolower($event['registration_status']);
    $statusClass=$status==='pending'?'pending':($status==='rejected'?'rejected':'approved');
   ?>
-   <article class="my-event-card">
+   <article class="zx-registration-row">
     <div class="my-event-icon"><i class="bi bi-calendar-event"></i></div>
     <div class="my-event-info"><h2><?= htmlspecialchars($event['title']) ?></h2><p><i class="bi bi-clock"></i><?= $event['start_datetime']?date('M d, Y · h:i A',strtotime($event['start_datetime'])):'Date unavailable' ?></p><p class="my-event-venue"><i class="bi bi-geo-alt"></i><?= htmlspecialchars($event['venue']) ?>
      <?php if (is_numeric($event['latitude']) && is_numeric($event['longitude']) && (float)$event['latitude'] >= -90 && (float)$event['latitude'] <= 90 && (float)$event['longitude'] >= -180 && (float)$event['longitude'] <= 180): ?>
