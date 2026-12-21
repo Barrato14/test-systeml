@@ -61,11 +61,12 @@ function statusClass($status) {
 <link rel="stylesheet" href="../css/participant-unified.css?v=20261221-system">
 <link rel="stylesheet" href="../css/zentrix-design.css?v=20261221-system">
 <script defer src="../js/zentrix-commands.js?v=20261221-system"></script>
+<link rel="stylesheet" href="../css/zentrix-workspaces.css?v=20261221-1">
 </head>
 <body class="participant-page borrowings-page">
 <?php include '../includes/participant-nav.php'; ?>
 <main class="borrowings-main">
- <header class="borrowings-page-intro"><div><span class="borrowings-kicker">EQUIPMENT CENTER</span><h1>My Borrowings</h1><p>Everything you have requested, with its current status and return details.</p></div><div class="borrowings-total"><span>REQUESTS</span><strong><?= count($requests) ?></strong></div></header>
+ <header class="zx-page-intro"><div><span class="borrowings-kicker">EQUIPMENT CENTER</span><h1>My Borrowings</h1><p>Everything you have requested, with its current status and return details.</p></div><div class="borrowings-total"><span>REQUESTS</span><strong><?= count($requests) ?></strong></div></header>
  <?php if ($errorMsg): ?><div class="borrowings-alert" role="alert"><i class="bi bi-exclamation-circle"></i><?= h($errorMsg) ?></div><?php endif; ?>
  <?php if (!$requests): ?>
   <section class="borrowings-empty"><div class="borrowings-empty-icon"><i class="bi bi-box-seam"></i></div><h2>No borrowings yet</h2><p>Your equipment requests will appear here after you submit one.</p><a href="equipment.php">Explore equipment <i class="bi bi-arrow-up-right"></i></a></section>

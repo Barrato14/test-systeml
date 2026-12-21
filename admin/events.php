@@ -737,12 +737,13 @@ $calendarJson = json_encode(
     <link rel="stylesheet" href="../css/admin-portal-polish.css?v=20261221-system">
 <link rel="stylesheet" href="../css/zentrix-design.css?v=20261221-system">
 <script defer src="../js/zentrix-commands.js?v=20261221-system"></script>
+<link rel="stylesheet" href="../css/zentrix-workspaces.css?v=20261221-1">
 </head>
 <body class="admin-portal">
 <?php require_once __DIR__ . '/../includes/admin-nav.php'; ?>
 <main class="content-area admin-main-content">
 
-        <div class="admin-page-heading admin-section-heading d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+        <div class="zx-page-intro">
             <div>
                 <h2 class="mb-1">Event Management</h2>
                 <p class="text-muted mb-0">View your schedule and manage Zentrix events.</p>
@@ -795,7 +796,7 @@ $calendarJson = json_encode(
                 <h4 class="section-heading mb-1">All Events</h4>
                 <small class="text-muted">Your existing event records and management actions.</small>
             </div>
-            <div class="table-responsive">
+            <div class="table-responsive zx-data-panel">
                 <table class="table table-hover mb-0 align-middle" id="eventsTable">
                     <thead class="table-light">
                         <tr>

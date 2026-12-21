@@ -74,11 +74,12 @@ $totalRecordedRemainder = $totalRecordedMinutes % 60;
 <link rel="stylesheet" href="../css/participant-unified.css?v=20261221-system">
 <link rel="stylesheet" href="../css/zentrix-design.css?v=20261221-system">
 <script defer src="../js/zentrix-commands.js?v=20261221-system"></script>
+<link rel="stylesheet" href="../css/zentrix-workspaces.css?v=20261221-1">
 </head>
 <body class="participant-page">
 <?php include '../includes/participant-nav.php'; ?>
 <main class="attendance-page">
-<header class="attendance-heading"><div><span class="attendance-kicker">YOUR PERSONAL RECORD</span><h1>My Attendance</h1><p>See every event you attended and your daily check-in and check-out history.</p><?php if ($selectedEventId !== ''): ?><a href="attendance.php" style="display:inline-block;margin-top:9px;color:#c5c5c5;font-size:12px;text-decoration:none">&larr; View all event attendance</a><?php endif; ?></div><div class="attendance-summary"><strong><?= number_format($totalDays) ?></strong><span>attendance days</span><div style="margin-top:8px;font-size:17px;font-weight:800"><?= $totalRecordedHours ?>h <?= $totalRecordedRemainder ?>m</div><span>completed recorded time</span></div></header>
+<header class="zx-page-intro"><div><span class="attendance-kicker">YOUR PERSONAL RECORD</span><h1>My Attendance</h1><p>See every event you attended and your daily check-in and check-out history.</p><?php if ($selectedEventId !== ''): ?><a href="attendance.php" style="display:inline-block;margin-top:9px;color:#c5c5c5;font-size:12px;text-decoration:none">&larr; View all event attendance</a><?php endif; ?></div><div class="attendance-summary"><strong><?= number_format($totalDays) ?></strong><span>attendance days</span><div style="margin-top:8px;font-size:17px;font-weight:800"><?= $totalRecordedHours ?>h <?= $totalRecordedRemainder ?>m</div><span>completed recorded time</span></div></header>
 <section class="attendance-guide"><strong><i class="bi bi-info-circle me-1"></i> How daily attendance works</strong><p>Single-day events have one attendance record. Multi-day events have a separate record for each event date. Each day has its own timer: it starts at your actual time-in and stops at your actual time-out. Only completed time-in/time-out pairs count toward recorded hours. If you miss time-out, that day is marked as missing and adds no hours; the next day's attendance is separate.</p></section>
 <?php if (!$myAttendanceEvents): ?>
 <div class="attendance-event"><div class="attendance-empty">Your registered events and attendance records will appear here.</div></div>

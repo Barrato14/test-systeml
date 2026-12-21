@@ -76,15 +76,9 @@ $participantPageTitle = $participantPageMeta[$currentParticipantPage][0] ?? 'Par
 $participantPageDescription = $participantPageMeta[$currentParticipantPage][1] ?? 'Your campus activities, events and attendance.';
 ?>
 <?php if ($currentParticipantPage !== 'dashboard.php'): ?>
-<header class="participant-page-topbar">
- <div class="participant-page-topbar-copy">
-  <span>ZENTRIX <i class="bi bi-chevron-right"></i> WORKSPACE</span>
-  <h1><?= htmlspecialchars($participantPageTitle) ?></h1>
-  <p><?= htmlspecialchars($participantPageDescription) ?></p>
- </div>
- <div class="participant-page-topbar-actions">
-  <div class="participant-page-user"><span><?= htmlspecialchars(strtoupper(substr((string)$participantName, 0, 1))) ?></span><strong><?= htmlspecialchars((string)$participantName) ?></strong></div>
- </div>
+<header class="participant-page-topbar zx-workspace-bar">
+ <nav class="zx-breadcrumb" aria-label="Breadcrumb"><span>Workspace</span><i class="bi bi-chevron-right" aria-hidden="true"></i><strong><?= htmlspecialchars($participantPageTitle) ?></strong></nav>
+ <div class="participant-page-topbar-actions"><div class="participant-page-user"><span><?= htmlspecialchars(strtoupper(substr((string)$participantName, 0, 1))) ?></span><strong><?= htmlspecialchars((string)$participantName) ?></strong></div></div>
 </header>
 <?php endif; ?>
 

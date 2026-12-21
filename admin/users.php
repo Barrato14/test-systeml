@@ -1430,6 +1430,7 @@ $totalUsers = count($allUsers);
     <link rel="stylesheet" href="../css/admin-portal-polish.css?v=20261221-system">
 <link rel="stylesheet" href="../css/zentrix-design.css?v=20261221-system">
 <script defer src="../js/zentrix-commands.js?v=20261221-system"></script>
+<link rel="stylesheet" href="../css/zentrix-workspaces.css?v=20261221-1">
 </head>
 
 <body class="admin-portal">
@@ -1442,7 +1443,7 @@ $totalUsers = count($allUsers);
 
     <!-- PAGE HEADER -->
 
-    <header class="users-header admin-section-heading">
+    <header class="zx-page-intro">
 
         <div>
             <h2>
@@ -1599,7 +1600,7 @@ $totalUsers = count($allUsers);
 
         <!-- USERS TABLE -->
 
-        <div class="users-table-wrap">
+        <div class="users-table-wrap zx-data-panel">
 
             <table class="users-table">
 
@@ -1902,7 +1903,7 @@ $totalUsers = count($allUsers);
             <?php elseif (empty($userAuditLogs)): ?>
                 <div class="users-empty">No audit records are available yet.</div>
             <?php else: ?>
-                <div class="user-audit-table-wrap">
+                <div class="user-audit-table-wrap zx-data-panel">
                     <table class="user-audit-table">
                         <thead>
                             <tr>

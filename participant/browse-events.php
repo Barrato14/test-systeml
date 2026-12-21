@@ -109,17 +109,18 @@ foreach ($allEvents as $event) {
 <link rel="stylesheet" href="../css/participant-unified.css?v=20261221-system">
 <link rel="stylesheet" href="../css/zentrix-design.css?v=20261221-system">
 <script defer src="../js/zentrix-commands.js?v=20261221-system"></script>
-<script defer src="../js/zentrix-event-lists.js?v=20261221-system"></script>
+<script defer src="../js/zentrix-event-lists.js?v=20261221-composition"></script>
+<link rel="stylesheet" href="../css/zentrix-workspaces.css?v=20261221-1">
 </head>
 <body class="participant-page browse-events-page">
 <?php include '../includes/participant-nav.php'; ?>
 
 <main class="browse-events-main">
-    <section class="portal-page-heading">
+    <section class="zx-page-intro">
 <div class="portal-page-heading-copy"><span class="portal-page-eyebrow"><i class="bi bi-calendar2-week"></i> PARTICIPANT PORTAL</span><h1>Discover campus events</h1><p>Find something happening on campus, explore the details, and save your spot.</p></div>
 
 </section>
-<section class="browse-events-summary" aria-label="Available events summary">
+<section class="zx-list-overview" aria-label="Available events summary">
         <div class="browse-summary-icon"><i class="bi bi-calendar-check"></i></div>
         <div>
             <span class="browse-summary-label">OPEN FOR PARTICIPATION</span>
@@ -159,7 +160,7 @@ foreach ($allEvents as $event) {
   <span class="zx-list-count" data-zx-list-count aria-live="polite"></span>
 </div>
 <p class="zx-list-empty" data-zx-list-empty hidden>No events match your filters.</p>
-<div class="browse-event-grid">
+<div class="zx-discovery-list">
                 <?php foreach ($events as $event):
                     $eventTitle = $event['title'] ?? 'Untitled Event';
                     $eventVenue = $event['venue'] ?? 'Venue to be announced';
@@ -186,8 +187,8 @@ foreach ($allEvents as $event) {
                         }
                     }
                 ?>
-                    <article class="browse-event-card">
-                        <div class="browse-event-visual">
+                    <article class="zx-discovery-card">
+                        <div class="zx-discovery-media">
                             <?php if ($eventImage !== ''): ?>
                                 <img src="<?= htmlspecialchars($eventImage, ENT_QUOTES, 'UTF-8') ?>" alt="<?= htmlspecialchars($eventTitle, ENT_QUOTES, 'UTF-8') ?>" loading="lazy">
                             <?php else: ?>
@@ -199,7 +200,7 @@ foreach ($allEvents as $event) {
                                 <span class="browse-event-status"><span></span> Available</span>
                             <?php endif; ?>
                         </div>
-                        <div class="browse-event-content">
+                        <div class="zx-discovery-copy">
                             <div class="browse-event-date"><i class="bi bi-calendar3"></i><?= htmlspecialchars($eventDateLabel) ?><?php if ($eventTimeLabel !== ''): ?><span class="browse-date-divider">·</span><?= htmlspecialchars($eventTimeLabel) ?><?php endif; ?></div>
                             <h3><?= htmlspecialchars($eventTitle) ?></h3>
                             <p class="browse-event-description"><?= htmlspecialchars($eventDescription !== '' ? $eventDescription : 'No event description has been provided yet.') ?></p>

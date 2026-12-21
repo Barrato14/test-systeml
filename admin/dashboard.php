@@ -578,48 +578,52 @@ if (!$isEventOrganizer) {
     <link rel="stylesheet" href="../css/admin-portal-polish.css?v=20261221-system">
 <link rel="stylesheet" href="../css/zentrix-design.css?v=20261221-system">
 <script defer src="../js/zentrix-commands.js?v=20261221-system"></script>
+<link rel="stylesheet" href="../css/zentrix-workspaces.css?v=20261221-1">
 </head>
 
 <body class="admin-portal admin-dashboard-page">
 
 <?php require_once __DIR__ . '/../includes/admin-nav.php'; ?>
 
-<main class="content-area admin-main-content">
+<main class="content-area admin-main-content zx-ops-workspace">
 
-    <section class="admin-page-heading admin-dashboard-heading">
-        <div class="admin-heading-copy">
-            <span class="admin-eyebrow"><i class="bi bi-grid-1x2-fill"></i> ZENTRIX WORKSPACE</span>
+    <section class="zx-ops-intro">
+        <div class="zx-intro-copy">
+            <span class="zx-intro-label"><i class="bi bi-grid-1x2-fill"></i> ZENTRIX WORKSPACE</span>
             <h1><?= $isEventOrganizer ? 'Event Organizer Overview' : ($isStaff ? 'Staff Overview' : 'Dashboard Overview') ?></h1>
             <p>Here's what's happening across your workspace today.</p>
         </div>
-        <div class="admin-welcome-chip">
-            <span class="admin-welcome-avatar"><i class="bi bi-person"></i></span>
-            <span><small>Signed in as</small><strong><?= htmlspecialchars($_SESSION['user_name'] ?? ($isEventOrganizer ? 'Event Organizer' : 'Admin')) ?></strong></span>
+        <div class="zx-ops-intro-side">
+            <div class="zx-intro-meta">
+                <span class="zx-intro-avatar"><i class="bi bi-person"></i></span>
+                <span><small>Signed in as</small><strong><?= htmlspecialchars($_SESSION['user_name'] ?? ($isEventOrganizer ? 'Event Organizer' : 'Admin')) ?></strong></span>
+            </div>
+            <?php include __DIR__ . '/../includes/weather-widget.php'; ?>
         </div>
     </section>
 
-    <?php include __DIR__ . '/../includes/weather-widget.php'; ?>
+
 
 
     <!-- ROLE-SPECIFIC DASHBOARD METRICS -->
-    <section class="admin-metrics-grid" aria-label="Workspace overview metrics">
+    <section class="zx-ops-metrics" aria-label="Workspace overview metrics">
         <?php if ($isStaff): ?>
-            <article class="card stat-card admin-metric-card"><div class="card-body"><span class="admin-metric-icon violet"><i class="bi bi-box-seam"></i></span><div class="admin-metric-label">Equipment Types</div><div class="admin-metric-value"><?= count($equipmentItems) ?></div><span class="admin-metric-foot">Items in inventory</span></div></article>
-            <article class="card stat-card admin-metric-card"><div class="card-body"><span class="admin-metric-icon green"><i class="bi bi-check2-circle"></i></span><div class="admin-metric-label">Available Units</div><div class="admin-metric-value"><?= $availableEquipmentUnits ?></div><span class="admin-metric-foot">Ready to borrow</span></div></article>
-            <article class="card stat-card admin-metric-card"><div class="card-body"><span class="admin-metric-icon amber"><i class="bi bi-inbox"></i></span><div class="admin-metric-label">Pending Borrow Requests</div><div class="admin-metric-value"><?= $pendingBorrowRequests ?></div><span class="admin-metric-foot">Awaiting review</span></div></article>
-            <article class="card stat-card admin-metric-card"><div class="card-body"><span class="admin-metric-icon blue"><i class="bi bi-arrow-left-right"></i></span><div class="admin-metric-label">Currently Borrowed Units</div><div class="admin-metric-value"><?= $currentBorrowedUnits ?></div><span class="admin-metric-foot">Currently in use</span></div></article>
+            <article class="zx-ops-metric"><div class="zx-metric-body"><span class="zx-metric-icon violet"><i class="bi bi-box-seam"></i></span><div class="zx-metric-label">Equipment Types</div><div class="zx-metric-value"><?= count($equipmentItems) ?></div><span class="zx-metric-foot">Items in inventory</span></div></article>
+            <article class="zx-ops-metric"><div class="zx-metric-body"><span class="zx-metric-icon green"><i class="bi bi-check2-circle"></i></span><div class="zx-metric-label">Available Units</div><div class="zx-metric-value"><?= $availableEquipmentUnits ?></div><span class="zx-metric-foot">Ready to borrow</span></div></article>
+            <article class="zx-ops-metric"><div class="zx-metric-body"><span class="zx-metric-icon amber"><i class="bi bi-inbox"></i></span><div class="zx-metric-label">Pending Borrow Requests</div><div class="zx-metric-value"><?= $pendingBorrowRequests ?></div><span class="zx-metric-foot">Awaiting review</span></div></article>
+            <article class="zx-ops-metric"><div class="zx-metric-body"><span class="zx-metric-icon blue"><i class="bi bi-arrow-left-right"></i></span><div class="zx-metric-label">Currently Borrowed Units</div><div class="zx-metric-value"><?= $currentBorrowedUnits ?></div><span class="zx-metric-foot">Currently in use</span></div></article>
         <?php else: ?>
-            <article class="card stat-card admin-metric-card"><div class="card-body"><span class="admin-metric-icon violet"><i class="bi bi-people"></i></span><div class="admin-metric-label">Total Users</div><div class="admin-metric-value"><?= $totalUsers ?></div><span class="admin-metric-foot">Registered accounts</span></div></article>
-            <article class="card stat-card admin-metric-card"><div class="card-body"><span class="admin-metric-icon green"><i class="bi bi-calendar2-check"></i></span><div class="admin-metric-label"><?= $isEventOrganizer ? 'Ongoing Events' : 'Active Events' ?></div><div class="admin-metric-value"><?= $isEventOrganizer ? count($ongoingEvents) : $activeEvents ?></div><span class="admin-metric-foot">Events in progress</span></div></article>
+            <article class="zx-ops-metric"><div class="zx-metric-body"><span class="zx-metric-icon violet"><i class="bi bi-people"></i></span><div class="zx-metric-label">Total Users</div><div class="zx-metric-value"><?= $totalUsers ?></div><span class="zx-metric-foot">Registered accounts</span></div></article>
+            <article class="zx-ops-metric"><div class="zx-metric-body"><span class="zx-metric-icon green"><i class="bi bi-calendar2-check"></i></span><div class="zx-metric-label"><?= $isEventOrganizer ? 'Ongoing Events' : 'Active Events' ?></div><div class="zx-metric-value"><?= $isEventOrganizer ? count($ongoingEvents) : $activeEvents ?></div><span class="zx-metric-foot">Events in progress</span></div></article>
             <?php if (!$isEventOrganizer): ?>
-                <article class="card stat-card admin-metric-card"><div class="card-body"><span class="admin-metric-icon amber"><i class="bi bi-box-seam"></i></span><div class="admin-metric-label">Pending Equipment</div><div class="admin-metric-value"><?= $pendingEquipment ?></div><span class="admin-metric-foot">Requests to review</span></div></article>
+                <article class="zx-ops-metric"><div class="zx-metric-body"><span class="zx-metric-icon amber"><i class="bi bi-box-seam"></i></span><div class="zx-metric-label">Pending Equipment</div><div class="zx-metric-value"><?= $pendingEquipment ?></div><span class="zx-metric-foot">Requests to review</span></div></article>
             <?php endif; ?>
-            <article class="card stat-card admin-metric-card"><div class="card-body"><span class="admin-metric-icon blue"><i class="bi bi-person-check"></i></span><div class="admin-metric-label">Active Event Check-Ins</div><div class="admin-metric-value"><?= $totalCheckIns ?></div><span class="admin-metric-foot">Attendance records</span></div></article>
+            <article class="zx-ops-metric"><div class="zx-metric-body"><span class="zx-metric-icon blue"><i class="bi bi-person-check"></i></span><div class="zx-metric-label">Active Event Check-Ins</div><div class="zx-metric-value"><?= $totalCheckIns ?></div><span class="zx-metric-foot">Attendance records</span></div></article>
         <?php endif; ?>
     </section>
 
     <?php if (!$isEventOrganizer && !$isStaff): ?>
-    <section class="card shadow-sm mb-4" style="border-left:4px solid #7e7e7e;">
+    <section class="zx-ops-notice">
         <div class="card-body d-flex flex-wrap align-items-center justify-content-between gap-3">
             <div>
                 <h5 class="mb-1"><i class="bi bi-shield-exclamation me-2"></i>Audit &amp; Accountability</h5>
@@ -634,9 +638,9 @@ if (!$isEventOrganizer) {
          RECENT ACTIVITY / VENUE OCCUPANCY AND QUICK ACTIONS
          ==================================================== -->
 
-    <div class="row g-4">
+    <div class="zx-ops-panels">
 
-        <div class="col-lg-8">
+        <div class="zx-ops-main">
 
 
             <?php if ($isEventOrganizer): ?>
@@ -1171,7 +1175,7 @@ if (!$isEventOrganizer) {
              QUICK ACTIONS
              ================================================= -->
 
-        <div class="col-lg-4">
+        <div class="zx-ops-side">
 
             <div class="card shadow-sm h-100">
 

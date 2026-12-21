@@ -547,12 +547,13 @@ if (!in_array($activeTab, ['inventory', 'requests', 'history'], true)) {
 <link rel="stylesheet" href="../css/zentrix-design.css?v=20261221-system">
 <script defer src="../js/zentrix-commands.js?v=20261221-system"></script>
 <script defer src="../js/zentrix-resource-matrix.js?v=20261221-system"></script>
+<link rel="stylesheet" href="../css/zentrix-workspaces.css?v=20261221-1">
 </head>
 <body class="admin-portal">
 <?php require_once __DIR__ . '/../includes/admin-nav.php'; ?>
 <main class="content-area admin-main-content">
 
-        <div class="admin-page-heading admin-section-heading d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+        <div class="zx-page-intro">
             <div>
                 <h2 class="fw-bold mb-1">Equipment &amp; Services</h2>
                 <div class="text-muted">Manage inventory, availability, and borrowing requests.</div>
@@ -667,7 +668,7 @@ if (!in_array($activeTab, ['inventory', 'requests', 'history'], true)) {
 
             <?php elseif ($activeTab === 'requests'): ?>
                 <h5 class="fw-bold mb-3">Borrowing Requests</h5>
-                <div class="table-responsive">
+                <div class="table-responsive zx-data-panel">
                     <table class="table align-middle">
                         <thead><tr><th>Equipment ID</th><th>Participant ID</th><th>Quantity</th><th>Borrow / Return</th><th>Purpose</th><th>Status</th><th>Action</th></tr></thead>
                         <tbody>
@@ -708,7 +709,7 @@ if (!in_array($activeTab, ['inventory', 'requests', 'history'], true)) {
 
             <?php else: ?>
                 <h5 class="fw-bold mb-3">Borrowing History</h5>
-                <div class="table-responsive">
+                <div class="table-responsive zx-data-panel">
                     <table class="table align-middle">
                         <thead><tr><th>Equipment ID</th><th>Participant ID</th><th>Quantity</th><th>Borrow / Return</th><th>Purpose</th><th>Status</th><th>Action</th></tr></thead>
                         <tbody>
