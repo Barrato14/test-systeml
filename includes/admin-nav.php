@@ -128,23 +128,39 @@ if ($adminRole === 'event organizer') {
         });
     });
 
-    document.querySelectorAll('.admin-settings, .admin-mobile-settings, .admin-mobile-menu').forEach(function (settings) {
-        settings.addEventListener('toggle', function () {
-            if (settings.open) {
-                document.querySelectorAll('.admin-settings, .admin-mobile-settings, .admin-mobile-menu').forEach(function (other) {
-                    if (other !== settings) other.open = false;
+    const settingsMenus = Array.from(document.querySelectorAll('.admin-settings, .admin-mobile-settings, .admin-mobile-menu'));
+    const desktopSettingsMenus = settingsMenus.filter(function (menu) {
+        return menu.classList.contains('admin-settings');
+    });
+    const sidebarToggle = document.getElementById('adminSidebarToggle');
+
+    function syncAdminSettingsState() {
+        const sidebar = document.getElementById('emis-admin-sidebar');
+        if (!sidebar) return;
+        const open = desktopSettingsMenus.some(function (menu) { return menu.open; });
+        sidebar.classList.toggle('has-open-settings', open);
+    }
+
+    settingsMenus.forEach(function (menu) {
+        menu.addEventListener('toggle', function () {
+            if (menu.open) {
+                settingsMenus.forEach(function (other) {
+                    if (other !== menu) other.open = false;
                 });
             }
-        });
-    });
-    document.addEventListener('pointerdown', function (event) {
-        document.querySelectorAll('.admin-settings, .admin-mobile-settings, .admin-mobile-menu').forEach(function (settings) {
-            if (settings.open && !settings.contains(event.target)) settings.open = false;
+            syncAdminSettingsState();
         });
     });
 
-    const sidebarToggle = document.getElementById('adminSidebarToggle');
-    const sidebar = document.getElementById('emis-admin-sidebar');
+    /* Match participant behavior: close popovers on an intentional outside click,
+       never on pointer movement or hover-out. */
+    document.addEventListener('click', function (event) {
+        settingsMenus.forEach(function (menu) {
+            if (menu.open && !menu.contains(event.target)) menu.open = false;
+        });
+        syncAdminSettingsState();
+    });
+
     function setAdminSidebarExpanded(expanded) {
         document.body.classList.toggle('admin-sidebar-expanded', expanded);
         if (sidebarToggle) {
@@ -154,26 +170,33 @@ if ($adminRole === 'event organizer') {
             const icon = sidebarToggle.querySelector('i');
             if (icon) icon.className = expanded ? 'bi bi-chevron-left' : 'bi bi-chevron-right';
         }
+        if (!expanded) {
+            desktopSettingsMenus.forEach(function (menu) { menu.open = false; });
+            syncAdminSettingsState();
+        }
     }
+
     if (sidebarToggle) {
         sidebarToggle.addEventListener('click', function () {
             setAdminSidebarExpanded(!document.body.classList.contains('admin-sidebar-expanded'));
         });
     }
-    document.querySelectorAll('.admin-settings').forEach(function (menu) {
+
+    desktopSettingsMenus.forEach(function (menu) {
         menu.addEventListener('toggle', function () {
             if (menu.open) setAdminSidebarExpanded(true);
-            else if (!sidebar || !sidebar.contains(document.activeElement)) setAdminSidebarExpanded(false);
         });
     });
+
     document.addEventListener('keydown', function (event) {
-        if (event.key === 'Escape') setAdminSidebarExpanded(false);
+        if (event.key === 'Escape') {
+            settingsMenus.forEach(function (menu) { menu.open = false; });
+            setAdminSidebarExpanded(false);
+            syncAdminSettingsState();
+        }
     });
-    if (sidebar) {
-        sidebar.addEventListener('mouseleave', function () {
-            if (!sidebar.querySelector('.admin-settings[open]')) setAdminSidebarExpanded(false);
-        });
-    }
+
+    syncAdminSettingsState();
     setAdminSidebarExpanded(false);
 })();
 </script>
