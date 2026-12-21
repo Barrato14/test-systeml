@@ -390,11 +390,11 @@ $calendarJson = json_encode(
 <script src="https://cdn.jsdelivr.net/npm/@turf/turf@6/turf.min.js"></script>
 <link rel="stylesheet" href="../css/style.css?v=20261221-participant-graphite">
 <link rel="stylesheet" href="../css/weather-widget.css?v=20261113-2">
-<link rel="stylesheet" href="../css/participant-dashboard.css?v=20261221-graphite">
+<link rel="stylesheet" href="../css/participant-dashboard.css?v=20261221-canvas">
 <link rel="stylesheet" href="../css/participant-system.css?v=20261221-graphite">
 <link rel="stylesheet" href="../css/participant-unified.css?v=20261221-graphite">
 </head>
-<body class="bg-light participant-page zentrix-dashboard">
+<body class="participant-page zentrix-dashboard">
 
 <?php $showParticipantNotifications = true; include '../includes/participant-nav.php'; ?>
 
