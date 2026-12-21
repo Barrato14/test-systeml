@@ -171,7 +171,7 @@ try {
         .equipment-placeholder { height:210px; display:flex; align-items:center; justify-content:center; background:#edf1f6; color:#94a3b8; font-size:3rem; }
     </style>
 <link rel="stylesheet" href="../css/style.css?v=20261117-5">
-<link rel="stylesheet" href="../css/participant-system.css?v=20261215-sidebar-fixed">
+<link rel="stylesheet" href="../css/participant-system.css?v=20261221-design-audit">
 <link rel="stylesheet" href="../css/participant-unified.css?v=20261215-calendar-design-fix">
 </head>
 <body class="participant-page">
