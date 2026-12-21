@@ -188,7 +188,10 @@ body.participant-page.zentrix-dashboard{
  background-image:linear-gradient(135deg,#0a0a0a 0%,#0f0f0f 58%,#0a0a0a 100%)!important;
  background-color:var(--p-bg)!important;
 }
-body.participant-page.zentrix-dashboard.bg-light,
+body.participant-page.zentrix-dashboard.bg-light{
+ background:var(--p-bg)!important;background-image:none!important;
+}
+
 body.participant-page.zentrix-dashboard .participant-dashboard-shell,
 body.participant-page.zentrix-dashboard .zpx-main-column{
  background:transparent!important;background-color:transparent!important;
