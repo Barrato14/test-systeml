@@ -575,7 +575,7 @@ if (!$isEventOrganizer) {
         href="../css/weather-widget.css?v=20261113-2"
     >
 
-    <link rel="stylesheet" href="../css/admin-portal-polish.css?v=20261221-2">
+    <link rel="stylesheet" href="../css/admin-portal-polish.css?v=20261221-3">
 </head>
 
 <body class="admin-portal admin-dashboard-page">
