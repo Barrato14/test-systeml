@@ -74,25 +74,25 @@ $filteredCount = count($filteredLogs);
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Audit Log - Zentrix</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
-<link rel="stylesheet" href="../css/portal-theme.css?v=20261117-2">
+<link rel="stylesheet" href="../css/portal-theme.css?v=20261221-graphite">
 <style>
-.audit-page{padding:30px;min-height:100vh;background:var(--admin-bg,#100b18);color:var(--admin-text,#f4efff)}
-.audit-intro,.audit-panel{background:var(--admin-surface,#1a1328);border:1px solid var(--admin-border,#49375e);border-radius:16px}
+.audit-page{padding:30px;min-height:100vh;background:var(--admin-bg,#0d0d0d);color:var(--admin-text,#f1f1f1)}
+.audit-intro,.audit-panel{background:var(--admin-surface,#161616);border:1px solid var(--admin-border,#3e3e3e);border-radius:16px}
 .audit-intro{padding:22px;margin-bottom:22px}.audit-panel{overflow:hidden}
-.audit-toolbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding:18px;border-bottom:1px solid var(--admin-border,#49375e)}
-.audit-toolbar input,.audit-toolbar select{min-height:42px;border:1px solid var(--admin-border,#49375e);border-radius:9px;background:var(--admin-bg,#100b18);color:var(--admin-text,#f4efff);padding:8px 12px}
+.audit-toolbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding:18px;border-bottom:1px solid var(--admin-border,#3e3e3e)}
+.audit-toolbar input,.audit-toolbar select{min-height:42px;border:1px solid var(--admin-border,#3e3e3e);border-radius:9px;background:var(--admin-bg,#0d0d0d);color:var(--admin-text,#f1f1f1);padding:8px 12px}
 .audit-toolbar input{flex:1;min-width:210px}
 .audit-table-wrap{overflow-x:auto}.audit-table{width:100%;border-collapse:collapse;min-width:850px}
-.audit-table th,.audit-table td{padding:14px 16px;text-align:left;vertical-align:top;border-bottom:1px solid var(--admin-border,#49375e)}
-.audit-table th{font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--admin-muted,#b8acc8);white-space:nowrap}
-.audit-table td{font-size:13px;color:var(--admin-text,#f4efff)}
-.audit-actor{font-weight:700}.audit-meta{display:block;color:var(--admin-muted,#b8acc8);font-size:11px;margin-top:4px}
-.audit-action{display:inline-flex;padding:5px 9px;border-radius:20px;background:rgba(155,107,232,.14);color:#c7a7ff;font-size:11px;font-weight:700}
-.audit-details{max-width:520px;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--admin-muted,#d0c5df)}
-.audit-empty{padding:45px 20px;text-align:center;color:var(--admin-muted,#b8acc8)}
+.audit-table th,.audit-table td{padding:14px 16px;text-align:left;vertical-align:top;border-bottom:1px solid var(--admin-border,#3e3e3e)}
+.audit-table th{font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--admin-muted,#b1b1b1);white-space:nowrap}
+.audit-table td{font-size:13px;color:var(--admin-text,#f1f1f1)}
+.audit-actor{font-weight:700}.audit-meta{display:block;color:var(--admin-muted,#b1b1b1);font-size:11px;margin-top:4px}
+.audit-action{display:inline-flex;padding:5px 9px;border-radius:20px;background:rgba(126,126,126,.14);color:#b4b4b4;font-size:11px;font-weight:700}
+.audit-details{max-width:520px;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--admin-muted,#c9c9c9)}
+.audit-empty{padding:45px 20px;text-align:center;color:var(--admin-muted,#b1b1b1)}
 @media(max-width:767px){.audit-page{padding:18px 12px}.audit-intro{padding:18px}}
 </style>
-    <link rel="stylesheet" href="../css/admin-portal-polish.css?v=20261221-3">
+    <link rel="stylesheet" href="../css/admin-portal-polish.css?v=20261221-graphite">
 </head>
 <body class="admin-portal">
 <?php require_once __DIR__ . '/../includes/admin-nav.php'; ?>
@@ -103,7 +103,7 @@ $filteredCount = count($filteredLogs);
     </div>
     <section class="audit-intro">
         <div class="d-flex align-items-start gap-3">
-            <i class="bi bi-shield-lock-fill" style="font-size:25px;color:#c7a7ff"></i>
+            <i class="bi bi-shield-lock-fill" style="font-size:25px;color:#b4b4b4"></i>
             <div><h5 class="mb-1">Administrator-only activity review</h5><p class="mb-0 text-muted small">Review who changed attendance, approved or rejected borrowing requests, handled equipment inventory, or performed other recorded administrative actions. Audit entries are historical records; they do not automatically prove misconduct.</p></div>
         </div>
     </section>

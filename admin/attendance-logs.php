@@ -248,8 +248,8 @@ function formatManilaTime($utcString) {
         .snapshot-thumb:hover { transform: scale(3); }
         .attendance-map-trigger { display:inline-flex; align-items:center; gap:4px; padding:0; border:0; background:transparent; color:#0d6efd; font:inherit; font-size:.875rem; cursor:pointer; }
         .attendance-map-trigger:hover { color:#084298; text-decoration:underline; }
-        .attendance-location-map { display:block; width:100%; height:min(58vh,460px); min-height:280px; border:0; border-radius:12px; background:#f1edf5; }
-        .attendance-map-coordinate { color:#a99bbd; font-size:.78rem; }
+        .attendance-location-map { display:block; width:100%; height:min(58vh,460px); min-height:280px; border:0; border-radius:12px; background:#eeeeee; }
+        .attendance-map-coordinate { color:#a0a0a0; font-size:.78rem; }
         @media print {
             @page { size: landscape; margin: 12mm; }
             body, .content-area { background:#fff!important; color:#111!important; min-height:0!important; padding:0!important; }
@@ -268,8 +268,8 @@ function formatManilaTime($utcString) {
             code { color:#111!important; }
         }
     </style>
-    <link rel="stylesheet" href="../css/portal-theme.css?v=20261117-2">
-    <link rel="stylesheet" href="../css/admin-portal-polish.css?v=20261221-3">
+    <link rel="stylesheet" href="../css/portal-theme.css?v=20261221-graphite">
+    <link rel="stylesheet" href="../css/admin-portal-polish.css?v=20261221-graphite">
 </head>
 <body class="admin-portal">
 <?php require_once __DIR__ . '/../includes/admin-nav.php'; ?>
@@ -280,20 +280,20 @@ function formatManilaTime($utcString) {
             <div class="d-flex align-items-center gap-2 flex-wrap"><span class="badge bg-secondary fs-6" id="attendanceRecordCount">Showing: <?= count($attendanceLogs) ?> Records</span><button type="button" class="btn btn-outline-primary" id="printAttendanceLogs"><i class="bi bi-printer me-1"></i> Print Logs</button></div>
         </div>
 
-        <section id="attendanceInfoCard" class="card shadow-sm border-0 mb-4" style="background:#21172f;color:#e9ddf7;border:1px solid #49335f!important">
+        <section id="attendanceInfoCard" class="card shadow-sm border-0 mb-4" style="background:#1b1b1b;color:#e1e1e1;border:1px solid #3b3b3b!important">
             <div class="card-body p-3 p-md-4">
                 <div class="d-flex align-items-start gap-3">
-                    <i class="bi bi-info-circle-fill" style="color:#c5a0ff;font-size:1.35rem"></i>
+                    <i class="bi bi-info-circle-fill" style="color:#afafaf;font-size:1.35rem"></i>
                     <div>
                         <h5 class="mb-2" style="color:#fff">How attendance records work</h5>
-                        <p class="mb-2 small" style="color:#d0c0e1">This page lists actual participant check-ins. Event registrations alone do not create an attendance record. A record appears after a participant successfully checks in.</p>
-                        <div class="small" style="color:#e4d6f2"><strong>Single-day event:</strong> one row per participant with time-in and time-out. <strong>Multi-day event:</strong> a separate row for each participant and event date. The event column shows the date for daily records.</div>
+                        <p class="mb-2 small" style="color:#c6c6c6">This page lists actual participant check-ins. Event registrations alone do not create an attendance record. A record appears after a participant successfully checks in.</p>
+                        <div class="small" style="color:#dbdbdb"><strong>Single-day event:</strong> one row per participant with time-in and time-out. <strong>Multi-day event:</strong> a separate row for each participant and event date. The event column shows the date for daily records.</div>
                         <div class="d-flex flex-wrap gap-2 mt-3">
                             <span class="badge rounded-pill" style="background:#244b36;color:#a8f0bd">Present</span>
                             <span class="badge rounded-pill" style="background:#5a4020;color:#ffdb9b">Missing Time Out</span>
                             <span class="badge rounded-pill" style="background:#542b32;color:#ffb7c0">Absent</span>
                         </div>
-                        <p class="small mb-0 mt-2" style="color:#bcaaca">Missing Time Out means the participant checked in but did not time out before that attendance day or the event ended. It does not automatically create a time-out time.</p>
+                        <p class="small mb-0 mt-2" style="color:#b0b0b0">Missing Time Out means the participant checked in but did not time out before that attendance day or the event ended. It does not automatically create a time-out time.</p>
                     </div>
                 </div>
             </div>

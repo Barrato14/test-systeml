@@ -567,15 +567,15 @@ if (!$isEventOrganizer) {
         href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css"
     >
 
-    <link rel="stylesheet" href="../css/portal-theme.css?v=20261117-2">
-    <link rel="stylesheet" href="../css/admin-dashboard-redesign.css?v=20261118-1">
+    <link rel="stylesheet" href="../css/portal-theme.css?v=20261221-graphite">
+    <link rel="stylesheet" href="../css/admin-dashboard-redesign.css?v=20261221-graphite">
 
     <link
         rel="stylesheet"
         href="../css/weather-widget.css?v=20261113-2"
     >
 
-    <link rel="stylesheet" href="../css/admin-portal-polish.css?v=20261221-3">
+    <link rel="stylesheet" href="../css/admin-portal-polish.css?v=20261221-graphite">
 </head>
 
 <body class="admin-portal admin-dashboard-page">
@@ -617,7 +617,7 @@ if (!$isEventOrganizer) {
     </section>
 
     <?php if (!$isEventOrganizer && !$isStaff): ?>
-    <section class="card shadow-sm mb-4" style="border-left:4px solid #9b6be8;">
+    <section class="card shadow-sm mb-4" style="border-left:4px solid #7e7e7e;">
         <div class="card-body d-flex flex-wrap align-items-center justify-content-between gap-3">
             <div>
                 <h5 class="mb-1"><i class="bi bi-shield-exclamation me-2"></i>Audit &amp; Accountability</h5>
