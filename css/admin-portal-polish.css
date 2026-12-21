@@ -240,3 +240,125 @@ html[data-admin-theme="light"] body.admin-portal .admin-mobile-menu-panel{border
 
 /* Keep the page content aligned to the 28px collapsed rail without horizontal overflow. */
 @media(min-width:901px){body.admin-portal main.admin-main-content,body.admin-portal main:not(.admin-main-content),body.admin-portal .audit-page{width:auto!important;max-width:none!important}}
+
+
+/* Shared Zentrix navigation contract — keep admin and participant behavior identical. */
+body.admin-portal{
+  padding-left:28px!important;
+  font-family:Aptos,"Segoe UI",system-ui,sans-serif!important;
+  transition:none!important;
+}
+body.admin-portal.admin-sidebar-expanded{padding-left:28px!important}
+body.admin-portal .admin-sidebar{
+  width:0!important;min-width:0!important;max-width:252px!important;
+  visibility:hidden!important;opacity:0!important;overflow:hidden!important;
+}
+body.admin-portal.admin-sidebar-expanded .admin-sidebar,
+body.admin-portal .admin-sidebar.has-open-settings{
+  width:252px!important;min-width:252px!important;max-width:252px!important;
+  visibility:visible!important;opacity:1!important;overflow:visible!important;
+}
+body.admin-portal .admin-sidebar-inner{
+  position:absolute!important;inset:0 auto 0 0!important;
+  width:252px!important;min-width:252px!important;height:100%!important;
+  box-sizing:border-box!important;
+}
+body.admin-portal .admin-brand-copy,
+body.admin-portal .admin-sidebar-caption,
+body.admin-portal .admin-sidebar-link>span,
+body.admin-portal .admin-sidebar-profile>span{
+  opacity:0!important;visibility:hidden!important;
+}
+body.admin-portal.admin-sidebar-expanded .admin-brand-copy,
+body.admin-portal.admin-sidebar-expanded .admin-sidebar-caption,
+body.admin-portal.admin-sidebar-expanded .admin-sidebar-link>span,
+body.admin-portal.admin-sidebar-expanded .admin-sidebar-profile>span,
+body.admin-portal .admin-sidebar.has-open-settings .admin-brand-copy,
+body.admin-portal .admin-sidebar.has-open-settings .admin-sidebar-caption,
+body.admin-portal .admin-sidebar.has-open-settings .admin-sidebar-link>span,
+body.admin-portal .admin-sidebar.has-open-settings .admin-sidebar-profile>span{
+  opacity:1!important;visibility:visible!important;
+}
+body.admin-portal .admin-sidebar-toggle{
+  left:0!important;transition:background .16s ease!important;
+}
+body.admin-portal.admin-sidebar-expanded .admin-sidebar-toggle{
+  left:252px!important;
+}
+body.admin-portal .admin-settings-panel{
+  position:fixed!important;left:260px!important;right:auto!important;
+  bottom:18px!important;top:auto!important;width:245px!important;
+  max-width:calc(100vw - 272px)!important;
+}
+body.admin-portal .admin-sidebar-bottom{
+  gap:7px!important;padding-top:16px!important;
+  border-top:1px solid #302440!important;
+}
+body.admin-portal .admin-sidebar-link{
+  min-height:46px!important;border-radius:11px!important;
+  font-size:13px!important;font-weight:650!important;
+}
+body.admin-portal .admin-sidebar-link>i{
+  width:22px!important;min-width:22px!important;flex:0 0 22px!important;
+  font-size:18px!important;
+}
+body.admin-portal .admin-sidebar-link.is-active{
+  box-shadow:inset 3px 0 #a78bfa!important;
+}
+body.admin-portal .admin-sidebar-profile{
+  min-height:44px!important;gap:14px!important;padding:0 12px!important;
+}
+body.admin-portal .admin-sidebar-profile>i{
+  width:22px!important;flex:0 0 22px!important;
+}
+body.admin-portal .admin-sidebar-toggle:focus-visible{
+  outline:2px solid #c7a4f2!important;outline-offset:3px!important;
+}
+body.admin-portal .admin-brand-mark{
+  background:#241735!important;
+  border-color:#493263!important;
+  box-shadow:none!important;
+}
+body.admin-portal .admin-page-heading h1,
+body.admin-portal .admin-page-heading h2,
+body.admin-portal .admin-section-heading h1,
+body.admin-portal .admin-section-heading h2{
+  background:none!important;background-image:none!important;
+  -webkit-text-fill-color:currentColor!important;
+}
+body.admin-portal .admin-page-heading,
+body.admin-portal .admin-section-heading{
+  text-align:left!important;
+}
+body.admin-portal .card,
+body.admin-portal .stat-card,
+body.admin-portal .admin-panel{
+  box-shadow:0 8px 24px rgba(0,0,0,.12)!important;
+}
+@media(max-width:900px){
+  body.admin-portal,body.admin-portal.admin-sidebar-expanded{padding-left:0!important}
+  body.admin-portal .admin-sidebar,body.admin-portal .admin-sidebar-toggle{display:none!important}
+  body.admin-portal .admin-mobile-topbar{
+    position:sticky!important;top:0!important;min-height:68px!important;
+    background:#151020!important;border-bottom:1px solid #302440!important;
+    box-shadow:0 8px 26px rgba(0,0,0,.2)!important;
+  }
+  body.admin-portal .admin-settings-panel{
+    position:absolute!important;left:auto!important;right:0!important;
+    top:calc(100% + 10px)!important;bottom:auto!important;
+    width:min(245px,calc(100vw - 32px))!important;max-width:none!important;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  body.admin-portal .admin-sidebar,
+  body.admin-portal .admin-sidebar-toggle,
+  body.admin-portal .admin-brand-copy,
+  body.admin-portal .admin-sidebar-link>span{transition:none!important}
+}
+html[data-admin-theme="light"] body.admin-portal .admin-sidebar-toggle{
+  background:#f7f3fa!important;color:#65418d!important;
+  border-color:#e4d9ec!important;box-shadow:5px 5px 18px rgba(38,24,54,.08)!important;
+}
+html[data-admin-theme="light"] body.admin-portal .admin-sidebar-toggle:hover{
+  background:#f1eafa!important;color:#4c2d70!important;
+}
