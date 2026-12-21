@@ -106,7 +106,7 @@ if ($adminRole === 'event organizer') {
     });
 
     const root = document.documentElement;
-    const themeKey = 'emis-admin-theme';
+    const themeKey = 'emis-participant-theme';
     function applyAdminTheme(theme) {
         const selected = theme === 'light' ? 'light' : 'dark';
         root.setAttribute('data-admin-theme', selected);
