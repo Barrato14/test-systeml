@@ -306,14 +306,14 @@ body.participant-page.zentrix-dashboard #participantCalendarModal .modal-dialog{
   width:min(94vw,1320px)!important;max-width:1320px!important;margin:3vh auto!important;
 }
 body.participant-page.zentrix-dashboard #participantCalendarModal .modal-content{
-  min-height:min(88vh,900px)!important;overflow:hidden!important;
+  min-height:min(88vh,900px)!important;max-height:94vh!important;overflow:hidden!important;
   background:#171421!important;border:1px solid var(--workspace-border)!important;border-radius:20px!important;
 }
 body.participant-page.zentrix-dashboard #participantCalendarModal .modal-header{
   padding:24px 28px!important;background:#171421!important;border-bottom:1px solid var(--workspace-border)!important;
 }
 body.participant-page.zentrix-dashboard #participantCalendarModal .modal-title{font-size:20px!important}
-body.participant-page.zentrix-dashboard #participantCalendarModal .modal-body{padding:24px 28px!important;background:#171421!important}
+body.participant-page.zentrix-dashboard #participantCalendarModal .modal-body{padding:24px 28px!important;background:#171421!important;min-height:0;overflow:auto;}
 body.participant-page.zentrix-dashboard #participantCalendar{min-height:640px!important;padding:18px!important;background:#100d1a!important;border:1px solid var(--workspace-border)!important;border-radius:14px!important}
 body.participant-page.zentrix-dashboard #participantCalendar .fc-toolbar-title{font-size:23px!important}
 body.participant-page.zentrix-dashboard #participantCalendar .fc-daygrid-day-frame{min-height:112px!important}
@@ -337,7 +337,12 @@ body.participant-page.zentrix-dashboard .modal{z-index:2055!important}
  body.participant-page.zentrix-dashboard .zpx-stat-card{min-height:150px!important;padding:17px!important}
  body.participant-page.zentrix-dashboard .zpx-stat-card>strong{font-size:29px!important}
  body.participant-page.zentrix-dashboard .zpx-right-rail{grid-template-columns:1fr!important}
- body.participant-page.zentrix-dashboard #participantCalendarModal .modal-dialog{width:calc(100vw - 16px)!important;margin:8px auto!important}
+ body.participant-page.zentrix-dashboard #participantCalendarModal .modal-dialog{width:calc(100vw - 16px)!important;margin:8px auto!important;max-height:calc(100% - 16px)!important}
+ body.participant-page.zentrix-dashboard #participantCalendarModal .modal-content{min-height:0!important;max-height:calc(100dvh - 16px)!important}
+ body.participant-page.zentrix-dashboard #participantCalendarModal .modal-header{padding:16px!important}
+ body.participant-page.zentrix-dashboard #participantCalendarModal .modal-body{padding:12px!important}
+ body.participant-page.zentrix-dashboard #participantCalendar .fc-toolbar{flex-wrap:wrap;gap:8px}
+ body.participant-page.zentrix-dashboard #participantCalendar .fc-view-harness{min-width:560px}
  body.participant-page.zentrix-dashboard #participantCalendar{min-height:500px!important;padding:8px!important}
 }
 @media(max-width:480px){
