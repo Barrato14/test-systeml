@@ -115,6 +115,7 @@ $participantPageDescription = $participantPageMeta[$currentParticipantPage][1] ?
 <div class="participant-notifications-overlay" id="participantNotificationsOverlay" aria-hidden="true">
  <section class="participant-notifications-dialog" role="dialog" aria-modal="true" aria-labelledby="participantNotificationsTitle">
   <header class="participant-notifications-header"><div><span class="portal-page-eyebrow">YOUR UPDATES</span><h2 id="participantNotificationsTitle">Notifications</h2><p><span data-unread-label>0 unread notifications</span></p></div><div class="participant-notifications-header-actions"><button type="button" class="participant-notification-action" data-notification-action="mark_all_read"><i class="bi bi-check2-all"></i><span>Mark all read</span></button><button type="button" class="participant-notification-action is-danger" data-notification-action="clear_all"><i class="bi bi-trash3"></i><span>Clear all</span></button><button type="button" class="participant-notifications-close" data-close-notifications aria-label="Close notifications"><i class="bi bi-x-lg"></i></button></div></header>
+  <p class="participant-notifications-feedback" role="alert" hidden></p>
   <div class="participant-notifications-list" id="participantNotificationsList"><div class="participant-notifications-loading">Loading notifications...</div></div>
  </section>
 </div>
@@ -125,8 +126,13 @@ $participantPageDescription = $participantPageMeta[$currentParticipantPage][1] ?
  const list=document.getElementById('participantNotificationsList');
  if(!overlay||!list)return;
  let loaded=false;
- function close(){overlay.classList.remove('is-open');overlay.setAttribute('aria-hidden','true');document.body.classList.remove('notifications-open');}
- function open(){overlay.classList.add('is-open');overlay.setAttribute('aria-hidden','false');document.body.classList.add('notifications-open');loadNotifications();}
+ let requestVersion=0;
+ let notificationTrigger=null;
+ const feedback=overlay.querySelector('.participant-notifications-feedback');
+ function clearFeedback(){feedback.hidden=true;feedback.textContent='';}
+ function showFeedback(error){feedback.textContent=error.message||'Unable to update notifications. Please try again.';feedback.hidden=false;}
+ function close(){overlay.classList.remove('is-open');overlay.setAttribute('aria-hidden','true');document.body.classList.remove('notifications-open');if(notificationTrigger&&notificationTrigger.isConnected)notificationTrigger.focus();}
+ function open(event){notificationTrigger=event.currentTarget;clearFeedback();overlay.classList.add('is-open');overlay.setAttribute('aria-hidden','false');document.body.classList.add('notifications-open');overlay.querySelector('[data-close-notifications]').focus();loadNotifications(true);}
  function updateCount(count){
   document.querySelectorAll('[data-unread-count]').forEach(function(el){el.textContent=count>99?'99+':String(count);el.hidden=count<1;});
   document.querySelectorAll('[data-unread-label]').forEach(function(el){el.textContent=count+' unread notification'+(count===1?'':'s');});
@@ -144,13 +150,15 @@ $participantPageDescription = $participantPageMeta[$currentParticipantPage][1] ?
  }
  async function loadNotifications(force){
   if(loaded&&!force)return;
+  const version=++requestVersion;
   list.innerHTML='<div class="participant-notifications-loading"><i class="bi bi-arrow-repeat"></i> Loading notifications...</div>';
   try{
    const response=await fetch('notifications-data.php',{headers:{'Accept':'application/json'},cache:'no-store'});
    const payload=await response.json();
    if(!response.ok||!payload.success)throw new Error(payload.message||'Unable to load notifications.');
+   if(version!==requestVersion)return;
    render(payload.notifications||[]);loaded=true;
-  }catch(error){list.innerHTML='<div class="participant-notifications-error">'+escapeHtml(error.message||'Unable to load notifications.')+' <button type="button" data-retry-notifications>Try again</button></div>';}
+  }catch(error){if(version!==requestVersion)return;loaded=false;list.innerHTML='<div class="participant-notifications-error">'+escapeHtml(error.message||'Unable to load notifications.')+' <button type="button" data-retry-notifications>Try again</button></div>';}
  }
  // Warm participant pages when the user points at a navigation link.
  const prefetchedPages=new Set();
@@ -171,7 +179,16 @@ $participantPageDescription = $participantPageMeta[$currentParticipantPage][1] ?
  document.querySelectorAll('[data-open-notifications]').forEach(function(button){button.addEventListener('click',open);});
  document.querySelectorAll('[data-close-notifications]').forEach(function(button){button.addEventListener('click',close);});
  overlay.addEventListener('click',function(event){if(event.target===overlay)close();});
- document.addEventListener('keydown',function(event){if(event.key==='Escape'&&overlay.classList.contains('is-open'))close();});
+ document.addEventListener('keydown',function(event){
+  if(!overlay.classList.contains('is-open'))return;
+  if(event.key==='Escape'){event.preventDefault();close();return;}
+  if(event.key!=='Tab')return;
+  const controls=Array.from(overlay.querySelectorAll('button:not(:disabled),a[href],input:not(:disabled)')).filter(function(el){return el.getClientRects().length>0;});
+  if(!controls.length)return;
+  const first=controls[0],last=controls[controls.length-1];
+  if(event.shiftKey&&document.activeElement===first){event.preventDefault();last.focus();}
+  else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus();}
+ });
  async function performNotificationAction(action,notificationId){
   const body=new URLSearchParams({action:action});
   if(notificationId)body.set('notification_id',notificationId);
@@ -189,23 +206,25 @@ $participantPageDescription = $participantPageMeta[$currentParticipantPage][1] ?
   const deleteButton=event.target.closest('[data-delete-notification]');
   const button=markButton||deleteButton;
   if(!button)return;
+  clearFeedback();
   button.disabled=true;
   try{
    await performNotificationAction(markButton?'mark_read':'delete',button.dataset.markRead||button.dataset.deleteNotification);
-  }catch(error){button.disabled=false;button.title=error.message;}
+  }catch(error){button.disabled=false;showFeedback(error);}
  });
  overlay.addEventListener('click',async function(event){
   const button=event.target.closest('[data-notification-action]');
   if(!button)return;
   const action=button.dataset.notificationAction;
   if(action==='clear_all'&&!window.confirm('Clear all your notifications? This cannot be undone.'))return;
+  clearFeedback();
   button.disabled=true;
   try{
    await performNotificationAction(action);
-  }catch(error){button.title=error.message;}
+  }catch(error){showFeedback(error);}
   finally{button.disabled=false;}
  });
- document.addEventListener('DOMContentLoaded',function(){fetch('notifications-data.php',{headers:{'Accept':'application/json'},cache:'no-store'}).then(r=>r.json()).then(p=>{if(p.success){updateCount((p.notifications||[]).filter(n=>n.is_read!==true&&n.is_read!=='true').length);}}).catch(function(){});});
+ document.addEventListener('DOMContentLoaded',function(){fetch('notifications-data.php',{headers:{'Accept':'application/json'},cache:'no-store'}).then(r=>r.json()).then(p=>{if(p.success&&requestVersion===0){updateCount((p.notifications||[]).filter(n=>n.is_read!==true&&n.is_read!=='true').length);}}).catch(function(){});});
 })();
 </script>
 <script>
@@ -323,5 +342,5 @@ $participantPageDescription = $participantPageMeta[$currentParticipantPage][1] ?
 </script>
 
 
-<script src="../js/participant-page-modules.js?v=20261215-spa-shell"></script>
+<script src="../js/participant-page-modules.js?v=20261221-refinement"></script>
 <script src="../js/participant-router.js?v=20261221-style-order"></script>

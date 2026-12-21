@@ -1,3 +1,26 @@
+/* Attendance layout defaults, shared with the participant styles below. */
+:where(body.participant-page) .attendance-page{max-width:1120px;margin:38px auto;padding:0 22px;color:#f0f0f0}
+:where(body.participant-page) .attendance-heading{display:flex;justify-content:space-between;align-items:end;gap:18px;margin-bottom:24px}
+:where(body.participant-page) .attendance-kicker{color:#afafaf;font-size:11px;font-weight:800;letter-spacing:.15em}
+:where(body.participant-page) .attendance-heading h1{font-size:30px;font-weight:800;margin:5px 0}
+:where(body.participant-page) .attendance-heading p{color:#afafaf;margin:0}
+:where(body.participant-page) .attendance-summary{background:#171717;border:1px solid #2d2d2d;border-radius:16px;padding:18px 22px;min-width:140px;text-align:center}
+:where(body.participant-page) .attendance-summary strong{display:block;font-size:27px}:where(body.participant-page) .attendance-summary span{font-size:12px;color:#b0b0b0}
+:where(body.participant-page) .attendance-guide{background:#1b1b1b;border:1px solid #3b3b3b;border-radius:13px;padding:16px 18px;margin-bottom:22px;color:#d0d0d0}
+:where(body.participant-page) .attendance-guide strong{color:#fff}:where(body.participant-page) .attendance-guide p{margin:5px 0 0;color:#b9b9b9;font-size:13px}
+:where(body.participant-page) .attendance-event{background:#131313;border:1px solid #292929;border-radius:16px;margin-bottom:16px;overflow:hidden}
+:where(body.participant-page) .attendance-event-head{padding:17px 20px;border-bottom:1px solid #292929;display:flex;justify-content:space-between;gap:14px;align-items:center}
+:where(body.participant-page) .attendance-event-head h2{font-size:17px;font-weight:750;margin:0 0 5px}:where(body.participant-page) .attendance-event-head p{margin:0;color:#afafaf;font-size:12px}
+:where(body.participant-page) .attendance-type{font-size:10px;font-weight:800;color:#c5c5c5;background:#2c2c2c;border-radius:20px;padding:6px 10px;white-space:nowrap}
+:where(body.participant-page) .attendance-table-wrap{overflow-x:auto;padding:0 16px 12px}
+:where(body.participant-page) .attendance-table{width:100%;border-collapse:collapse;min-width:680px}
+:where(body.participant-page) .attendance-table th{color:#b5b5b5;font-size:10px;letter-spacing:.06em;text-align:left;padding:13px 10px}
+:where(body.participant-page) .attendance-table td{padding:13px 10px;border-top:1px solid #272727;color:#dfdfdf;font-size:12px}
+:where(body.participant-page) .attendance-muted{color:#9d9d9d!important}:where(body.participant-page) .attendance-status{display:inline-block;border-radius:20px;padding:5px 9px;font-size:10px;font-weight:800;background:#253c32;color:#9af0bb}
+:where(body.participant-page) .attendance-status.missing{background:#49331e;color:#ffd08a}:where(body.participant-page) .attendance-status.absent{background:#49252c;color:#ffabb5}
+:where(body.participant-page) .attendance-empty{padding:22px;color:#afafaf;text-align:center;font-size:13px}
+@media(max-width:650px){:where(body.participant-page) .attendance-page{margin:24px auto;padding:0 13px}:where(body.participant-page) .attendance-heading{align-items:start;flex-direction:column}:where(body.participant-page) .attendance-summary{width:100%;text-align:left}:where(body.participant-page) .attendance-summary strong,:where(body.participant-page) .attendance-summary span{display:inline;margin-right:5px}}
+
 /* Zentrix participant portal — content redesign only. Navigation/sidebar rules remain in css/style.css. */
 body.participant-page{
  --p-bg:#090909;--p-surface:#121212;--p-raised:#1a1a1a;--p-soft:#212121;
@@ -1571,3 +1594,5 @@ html[data-participant-theme="light"] body.participant-page .participant-sidebar{
   body.participant-page .participant-sidebar-link,
   body.participant-page .participant-brand-copy{transition:none!important}
 }
+
+body.participant-page .participant-notifications-feedback{margin:12px 20px 0;padding:10px 14px;border:1px solid var(--p-border);border-radius:10px;background:var(--p-raised);color:var(--p-text);font-size:14px}

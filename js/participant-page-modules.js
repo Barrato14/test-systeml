@@ -96,7 +96,7 @@
           if (window.turf) {
             try {
               var area = window.turf.buffer(window.turf.polygon([ring]), 0.05, { units: 'kilometers' });
-              var allowedLayer = window.L.geoJSON(area, { style: { color: '#a78bfa', weight: 2, dashArray: '7 5', fillColor: '#8b5cf6', fillOpacity: .13 } }).addTo(map);
+              var allowedLayer = window.L.geoJSON(area, { style: { color: '#848484', weight: 2, dashArray: '7 5', fillColor: '#848484', fillOpacity: .13 } }).addTo(map);
               bounds.extend(allowedLayer.getBounds());
             } catch (error) {}
           }

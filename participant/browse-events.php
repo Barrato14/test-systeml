@@ -100,13 +100,13 @@ foreach ($allEvents as $event) {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#0d0916">
+    <meta name="theme-color" content="#090909">
     <title>Browse Events - Zentrix</title>
     <link rel="stylesheet" href="../css/style.css?v=20261221-participant-graphite">
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
-<link rel="stylesheet" href="../css/participant-system.css?v=20261221-graphite">
-<link rel="stylesheet" href="../css/participant-unified.css?v=20261221-graphite">
+<link rel="stylesheet" href="../css/participant-system.css?v=20261221-refinement">
+<link rel="stylesheet" href="../css/participant-unified.css?v=20261221-refinement">
 </head>
 <body class="participant-page browse-events-page">
 <?php include '../includes/participant-nav.php'; ?>

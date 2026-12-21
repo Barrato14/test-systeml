@@ -69,30 +69,9 @@ $totalRecordedRemainder = $totalRecordedMinutes % 60;
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
 <link rel="stylesheet" href="../css/style.css?v=20261221-participant-graphite">
-<style>
-.attendance-page{max-width:1120px;margin:38px auto;padding:0 22px;color:#f0f0f0}
-.attendance-heading{display:flex;justify-content:space-between;align-items:end;gap:18px;margin-bottom:24px}
-.attendance-kicker{color:#afafaf;font-size:11px;font-weight:800;letter-spacing:.15em}
-.attendance-heading h1{font-size:30px;font-weight:800;margin:5px 0}
-.attendance-heading p{color:#afafaf;margin:0}
-.attendance-summary{background:#171717;border:1px solid #2d2d2d;border-radius:16px;padding:18px 22px;min-width:140px;text-align:center}
-.attendance-summary strong{display:block;font-size:27px}.attendance-summary span{font-size:12px;color:#b0b0b0}
-.attendance-guide{background:#1b1b1b;border:1px solid #3b3b3b;border-radius:13px;padding:16px 18px;margin-bottom:22px;color:#d0d0d0}
-.attendance-guide strong{color:#fff}.attendance-guide p{margin:5px 0 0;color:#b9b9b9;font-size:13px}
-.attendance-event{background:#131313;border:1px solid #292929;border-radius:16px;margin-bottom:16px;overflow:hidden}
-.attendance-event-head{padding:17px 20px;border-bottom:1px solid #292929;display:flex;justify-content:space-between;gap:14px;align-items:center}
-.attendance-event-head h2{font-size:17px;font-weight:750;margin:0 0 5px}.attendance-event-head p{margin:0;color:#afafaf;font-size:12px}
-.attendance-type{font-size:10px;font-weight:800;color:#c5c5c5;background:#2c2c2c;border-radius:20px;padding:6px 10px;white-space:nowrap}
-.attendance-table-wrap{overflow-x:auto;padding:0 16px 12px}
-.attendance-table{width:100%;border-collapse:collapse;min-width:680px}
-.attendance-table th{color:#b5b5b5;font-size:10px;letter-spacing:.06em;text-align:left;padding:13px 10px}
-.attendance-table td{padding:13px 10px;border-top:1px solid #272727;color:#dfdfdf;font-size:12px}
-.attendance-muted{color:#9d9d9d!important}.attendance-status{display:inline-block;border-radius:20px;padding:5px 9px;font-size:10px;font-weight:800;background:#253c32;color:#9af0bb}
-.attendance-status.missing{background:#49331e;color:#ffd08a}.attendance-status.absent{background:#49252c;color:#ffabb5}
-.attendance-empty{padding:22px;color:#afafaf;text-align:center;font-size:13px}
-@media(max-width:650px){.attendance-page{margin:24px auto;padding:0 13px}.attendance-heading{align-items:start;flex-direction:column}.attendance-summary{width:100%;text-align:left}.attendance-summary strong,.attendance-summary span{display:inline;margin-right:5px}}
-</style>
-<link rel="stylesheet" href="../css/participant-system.css?v=20261221-graphite">
+
+<link rel="stylesheet" href="../css/participant-system.css?v=20261221-refinement">
+<link rel="stylesheet" href="../css/participant-unified.css?v=20261221-refinement">
 </head>
 <body class="participant-page">
 <?php include '../includes/participant-nav.php'; ?>

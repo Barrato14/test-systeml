@@ -116,7 +116,7 @@ function initParticipantDashboardCalendar() {
                     if (ring[0][0] !== ring[ring.length - 1][0] || ring[0][1] !== ring[ring.length - 1][1]) ring.push(ring[0]);
                     const feature = turf.polygon([ring]);
                     const allowedArea = turf.buffer(feature, 0.05, { units: 'kilometers' });
-                    L.geoJSON(allowedArea, { style: { color: '#a78bfa', weight: 2, dashArray: '7 5', fillColor: '#8b5cf6', fillOpacity: .13 } }).addTo(window.participantVenueMap);
+                    L.geoJSON(allowedArea, { style: { color: '#848484', weight: 2, dashArray: '7 5', fillColor: '#848484', fillOpacity: .13 } }).addTo(window.participantVenueMap);
                     L.polygon(boundary, { color: '#4ade80', weight: 3, fillColor: '#22c55e', fillOpacity: .22 }).addTo(window.participantVenueMap).bindPopup('Organizer-marked venue');
                     window.participantVenueMap.fitBounds(L.geoJSON(allowedArea).getBounds(), { padding: [20, 20] });
                 }
