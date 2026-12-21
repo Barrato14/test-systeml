@@ -399,3 +399,218 @@ html[data-admin-theme="light"] body.admin-portal{
   --admin-accent:#8064ad;--admin-accent-strong:#674b91;
   background:#f5f2f8!important;background-image:none!important;
 }
+
+
+/* MOBILE/TABLET RESPONSIVE PASS — keep admin pages usable from 320px upward. */
+@media (max-width: 900px) {
+  html, body.admin-portal {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    overflow-x: clip !important;
+  }
+  body.admin-portal,
+  body.admin-portal.admin-sidebar-expanded {
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+  body.admin-portal .admin-mobile-topbar {
+    box-sizing: border-box !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 64px !important;
+    padding: 9px 16px !important;
+    gap: 10px !important;
+    overflow: visible !important;
+  }
+  body.admin-portal .admin-mobile-brand {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    overflow: hidden !important;
+  }
+  body.admin-portal .admin-mobile-brand .admin-brand-copy {
+    min-width: 0 !important;
+    overflow: hidden !important;
+  }
+  body.admin-portal .admin-mobile-brand .admin-brand-copy strong,
+  body.admin-portal .admin-mobile-brand .admin-brand-copy small {
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+  }
+  body.admin-portal .admin-mobile-actions {
+    flex: 0 0 auto !important;
+    gap: 8px !important;
+  }
+  body.admin-portal .admin-mobile-actions > details > summary {
+    width: 40px !important;
+    height: 40px !important;
+    box-sizing: border-box !important;
+    display: grid !important;
+    place-items: center !important;
+  }
+  body.admin-portal .admin-mobile-menu-panel {
+    max-height: min(70dvh, 520px) !important;
+    overflow-y: auto !important;
+    overscroll-behavior: contain !important;
+  }
+  body.admin-portal .admin-mobile-menu-panel a {
+    min-height: 44px !important;
+  }
+  body.admin-portal main.admin-main-content,
+  body.admin-portal main.content-area,
+  body.admin-portal main:not(.admin-main-content),
+  body.admin-portal .audit-page {
+    box-sizing: border-box !important;
+    display: block !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 22px 18px !important;
+  }
+  body.admin-portal main.admin-main-content > *,
+  body.admin-portal main.content-area > *,
+  body.admin-portal .admin-main-content .container,
+  body.admin-portal .admin-main-content .container-fluid {
+    min-width: 0 !important;
+    max-width: 100% !important;
+  }
+  body.admin-portal .row {
+    --bs-gutter-x: 1rem;
+    min-width: 0 !important;
+  }
+  body.admin-portal .card,
+  body.admin-portal .stat-card,
+  body.admin-portal .admin-panel,
+  body.admin-portal .audit-intro,
+  body.admin-portal .audit-panel {
+    min-width: 0 !important;
+    max-width: 100% !important;
+  }
+  body.admin-portal .table-responsive {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+    overscroll-behavior-x: contain !important;
+  }
+  body.admin-portal .table-responsive > table {
+    width: max-content;
+    min-width: 100%;
+  }
+  body.admin-portal .admin-page-heading,
+  body.admin-portal .admin-section-heading {
+    align-items: flex-start !important;
+    flex-wrap: wrap !important;
+    gap: 12px !important;
+  }
+  body.admin-portal .admin-page-heading h1,
+  body.admin-portal .admin-section-heading h1 {
+    max-width: 100% !important;
+    overflow-wrap: anywhere !important;
+  }
+  body.admin-portal input,
+  body.admin-portal select,
+  body.admin-portal textarea,
+  body.admin-portal .form-control,
+  body.admin-portal .form-select {
+    max-width: 100%;
+  }
+  body.admin-portal .modal-dialog {
+    width: calc(100% - 24px) !important;
+    max-width: calc(100% - 24px) !important;
+    margin: 12px auto !important;
+  }
+  body.admin-portal .modal-content {
+    max-height: calc(100dvh - 24px) !important;
+    overflow-y: auto !important;
+  }
+  body.admin-portal .fc {
+    max-width: 100% !important;
+  }
+  body.admin-portal .fc .fc-toolbar {
+    flex-wrap: wrap !important;
+    gap: 8px !important;
+  }
+  body.admin-portal .fc .fc-toolbar-title {
+    font-size: clamp(1rem, 4vw, 1.35rem) !important;
+    white-space: normal !important;
+  }
+}
+@media (max-width: 600px) {
+  body.admin-portal .admin-mobile-topbar {
+    min-height: 60px !important;
+    padding: 8px 12px !important;
+  }
+  body.admin-portal .admin-mobile-brand .admin-brand-mark {
+    width: 36px !important;
+    height: 36px !important;
+    flex-basis: 36px !important;
+    border-radius: 11px !important;
+    font-size: 16px !important;
+  }
+  body.admin-portal .admin-mobile-brand .admin-brand-copy strong {
+    font-size: 14px !important;
+  }
+  body.admin-portal .admin-mobile-brand .admin-brand-copy small {
+    font-size: 10px !important;
+  }
+  body.admin-portal main.admin-main-content,
+  body.admin-portal main.content-area,
+  body.admin-portal main:not(.admin-main-content),
+  body.admin-portal .audit-page {
+    padding: 16px 12px !important;
+  }
+  body.admin-portal .admin-mobile-menu-panel,
+  body.admin-portal .admin-mobile-settings .admin-settings-panel {
+    position: fixed !important;
+    top: 68px !important;
+    right: 12px !important;
+    left: auto !important;
+    bottom: auto !important;
+    width: min(300px, calc(100vw - 24px)) !important;
+    max-width: calc(100vw - 24px) !important;
+    max-height: calc(100dvh - 84px) !important;
+    overflow-y: auto !important;
+  }
+  body.admin-portal .users-stats {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  body.admin-portal .users-toolbar,
+  body.admin-portal .admin-toolbar,
+  body.admin-portal .page-actions {
+    align-items: stretch !important;
+    flex-direction: column !important;
+  }
+  body.admin-portal .users-toolbar > *,
+  body.admin-portal .admin-toolbar > *,
+  body.admin-portal .page-actions > * {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+  body.admin-portal .users-confirm-actions {
+    flex-direction: column-reverse !important;
+  }
+  body.admin-portal .users-confirm-actions button {
+    width: 100% !important;
+  }
+}
+@media (max-width: 380px) {
+  body.admin-portal .admin-mobile-topbar {
+    padding-inline: 9px !important;
+  }
+  body.admin-portal .admin-mobile-actions {
+    gap: 5px !important;
+  }
+  body.admin-portal .admin-mobile-actions > details > summary {
+    width: 36px !important;
+    height: 36px !important;
+  }
+  body.admin-portal main.admin-main-content,
+  body.admin-portal main.content-area,
+  body.admin-portal main:not(.admin-main-content),
+  body.admin-portal .audit-page {
+    padding: 14px 10px !important;
+  }
+}
