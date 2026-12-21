@@ -102,11 +102,11 @@ foreach ($allEvents as $event) {
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#0d0916">
     <title>Browse Events - Zentrix</title>
-    <link rel="stylesheet" href="../css/style.css?v=20261117-5">
+    <link rel="stylesheet" href="../css/style.css?v=20261221-participant-graphite">
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
-<link rel="stylesheet" href="../css/participant-system.css?v=20261221-design-audit">
-<link rel="stylesheet" href="../css/participant-unified.css?v=20261215-calendar-design-fix">
+<link rel="stylesheet" href="../css/participant-system.css?v=20261221-graphite">
+<link rel="stylesheet" href="../css/participant-unified.css?v=20261221-graphite">
 </head>
 <body class="participant-page browse-events-page">
 <?php include '../includes/participant-nav.php'; ?>
@@ -240,25 +240,25 @@ foreach ($allEvents as $event) {
 </div>
 <style>
 .browse-event-status-registered { display:inline-flex!important; align-items:center; gap:6px; background:rgba(34,197,94,.16)!important; color:#86efac!important; }
-.browse-event-map-button { display:inline-flex; align-items:center; gap:5px; margin-left:8px; padding:4px 9px; border:1px solid #72509a; border-radius:7px; background:#251a32; color:#d9b9ff; font-size:11px; font-weight:700; cursor:pointer; }
-.browse-event-map-button:hover { background:#39244d; color:#fff; }
+.browse-event-map-button { display:inline-flex; align-items:center; gap:5px; margin-left:8px; padding:4px 9px; border:1px solid #5d5d5d; border-radius:7px; background:#1e1e1e; color:#c5c5c5; font-size:11px; font-weight:700; cursor:pointer; }
+.browse-event-map-button:hover { background:#2b2b2b; color:#fff; }
 .browse-already-registered { display:inline-flex; align-items:center; justify-content:center; gap:7px; width:100%; padding:12px 15px; border:1px solid rgba(34,197,94,.35); border-radius:10px; background:rgba(34,197,94,.1); color:#86efac; font-size:12px; font-weight:750; }
-.browse-map-overlay { position:fixed; inset:0; z-index:2000; display:none; align-items:center; justify-content:center; padding:20px; background:rgba(8,5,14,.78); backdrop-filter:blur(5px); }
+.browse-map-overlay { position:fixed; inset:0; z-index:2000; display:none; align-items:center; justify-content:center; padding:20px; background:rgba(6,6,6,.78); backdrop-filter:blur(5px); }
 .browse-map-overlay.is-open { display:flex; }
-.browse-map-dialog { width:min(100%,760px); overflow:hidden; border:1px solid #49345f; border-radius:17px; background:#171222; box-shadow:0 24px 80px rgba(0,0,0,.45); }
-.browse-map-header { display:flex; align-items:center; justify-content:space-between; gap:15px; padding:18px 21px; border-bottom:1px solid #382846; }
-.browse-map-header span { color:#c4a5fd; font-size:9px; font-weight:800; letter-spacing:.16em; }
-.browse-map-header h2 { margin:5px 0 0; color:#f7f0ff; font-size:19px; font-weight:750; }
-.browse-map-close { width:34px; height:34px; border:1px solid #59436d; border-radius:9px; background:#261b32; color:#e8d8f8; cursor:pointer; }
+.browse-map-dialog { width:min(100%,760px); overflow:hidden; border:1px solid #3c3c3c; border-radius:17px; background:#141414; box-shadow:0 24px 80px rgba(0,0,0,.45); }
+.browse-map-header { display:flex; align-items:center; justify-content:space-between; gap:15px; padding:18px 21px; border-bottom:1px solid #2e2e2e; }
+.browse-map-header span { color:#b2b2b2; font-size:9px; font-weight:800; letter-spacing:.16em; }
+.browse-map-header h2 { margin:5px 0 0; color:#f3f3f3; font-size:19px; font-weight:750; }
+.browse-map-close { width:34px; height:34px; border:1px solid #4b4b4b; border-radius:9px; background:#1f1f1f; color:#dedede; cursor:pointer; }
 .browse-map-body { padding:18px; }
-.participant-venue-map { display:block; width:100%; height:min(55vh,430px); min-height:260px; border:0; border-radius:11px; background:#21172e; z-index:1; }
-.participant-map-legend { display:flex; flex-wrap:wrap; gap:14px; padding-top:12px; color:#cbbbdc; font-size:11px; }
+.participant-venue-map { display:block; width:100%; height:min(55vh,430px); min-height:260px; border:0; border-radius:11px; background:#1b1b1b; z-index:1; }
+.participant-map-legend { display:flex; flex-wrap:wrap; gap:14px; padding-top:12px; color:#c1c1c1; font-size:11px; }
 .participant-map-legend span { display:inline-flex; align-items:center; gap:6px; }
 .participant-map-legend i { display:inline-block; width:10px; height:10px; border-radius:3px; }
-.legend-venue { background:#4ade80; } .legend-buffer { background:#a78bfa; } .legend-pin { background:#ef4444; }
-.browse-map-actions { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; padding-top:14px; color:#bbaecb; font-size:11px; }
-.browse-map-actions a { display:inline-flex; align-items:center; gap:7px; padding:9px 12px; border:1px solid #76519a; border-radius:8px; color:#dfc5ff; text-decoration:none; font-weight:700; }
-.browse-map-actions a:hover { background:#30203f; color:#fff; }
+.legend-venue { background:#4ade80; } .legend-buffer { background:#999999; } .legend-pin { background:#ef4444; }
+.browse-map-actions { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; padding-top:14px; color:#b3b3b3; font-size:11px; }
+.browse-map-actions a { display:inline-flex; align-items:center; gap:7px; padding:9px 12px; border:1px solid #5e5e5e; border-radius:8px; color:#cfcfcf; text-decoration:none; font-weight:700; }
+.browse-map-actions a:hover { background:#262626; color:#fff; }
 @media(max-width:600px) { .browse-map-overlay { padding:10px; } .browse-map-body { padding:12px; } .participant-venue-map { min-height:230px; } }
 </style>
 

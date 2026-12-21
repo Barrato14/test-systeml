@@ -1,13 +1,13 @@
 /* Zentrix unified participant workspace layout.
    This is the single final layout layer for dashboard, events and equipment. */
 body.participant-page{
-  --workspace-bg:#0b0912;
-  --workspace-surface:#171421;
-  --workspace-surface-raised:#1d1929;
-  --workspace-border:rgba(191,176,224,.15);
-  --workspace-text:#f5f1fb;
-  --workspace-muted:#aaa1b8;
-  --workspace-accent:#a78bfa;
+  --workspace-bg:var(--p-bg);
+  --workspace-surface:var(--p-surface);
+  --workspace-surface-raised:var(--p-raised);
+  --workspace-border:var(--p-border);
+  --workspace-text:var(--p-text);
+  --workspace-muted:var(--p-muted);
+  --workspace-accent:var(--p-accent);
   background:var(--workspace-bg)!important;
   color:var(--workspace-text);
 }
@@ -15,7 +15,7 @@ body.participant-page .participant-page-topbar{
   min-height:88px!important;
   padding:18px clamp(24px,3vw,52px)!important;
   border-bottom:1px solid var(--workspace-border)!important;
-  background:rgba(15,12,22,.94)!important;
+  background:rgba(13,13,13,.94)!important;
 }
 body.participant-page .participant-page-topbar h1{font-size:clamp(24px,2vw,32px)!important;letter-spacing:-.035em!important}
 body.participant-page .participant-page-topbar p{font-size:14px!important}
@@ -132,8 +132,8 @@ body.participant-page .participant-router-progress{z-index:3000!important}
 
 /* Dashboard is deliberately brought onto the same scale and surface system as the other participant pages. */
 body.participant-page.zentrix-dashboard{
-  background:#0b0912!important;
-  color:#f5f1fb!important;
+  background:var(--p-bg)!important;
+  color:var(--p-text)!important;
   font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif!important;
 }
 body.participant-page.zentrix-dashboard .participant-dashboard-shell{
@@ -143,8 +143,8 @@ body.participant-page.zentrix-dashboard .zpx-topbar{
   min-height:92px!important;
   margin:0 calc(clamp(28px,3.2vw,60px)*-1) 32px!important;
   padding:0 clamp(28px,3.2vw,60px)!important;
-  background:#15111e!important;
-  border-bottom:1px solid rgba(191,176,224,.15)!important;
+  background:var(--p-surface)!important;
+  border-bottom:1px solid rgba(183,183,183,.15)!important;
 }
 body.participant-page.zentrix-dashboard .zpx-dashboard-grid{
   grid-template-columns:minmax(0,1fr) minmax(340px,390px)!important;
@@ -160,13 +160,13 @@ body.participant-page.zentrix-dashboard .zpx-stat-card{
   padding:25px!important;
   border:1px solid var(--workspace-border)!important;
   border-radius:18px!important;
-  background:#171421!important;
+  background:var(--p-surface)!important;
   box-shadow:0 12px 30px rgba(0,0,0,.18)!important;
 }
 body.participant-page.zentrix-dashboard .zpx-stat-heading{
   font-size:14px!important;
   line-height:1.4!important;
-  color:#c6bdd2!important;
+  color:var(--p-muted)!important;
 }
 body.participant-page.zentrix-dashboard .zpx-stat-heading i{font-size:19px!important}
 body.participant-page.zentrix-dashboard .zpx-stat-card>strong{
@@ -178,7 +178,7 @@ body.participant-page.zentrix-dashboard .zpx-stat-card>strong small{font-size:13
 body.participant-page.zentrix-dashboard .zpx-stat-foot{
   font-size:12px!important;
   line-height:1.5!important;
-  color:#aaa1b8!important;
+  color:var(--p-muted)!important;
 }
 body.participant-page.zentrix-dashboard .zpx-stat-track{width:54px!important;height:6px!important}
 body.participant-page.zentrix-dashboard .zpx-section{margin-bottom:36px!important}
@@ -205,7 +205,7 @@ body.participant-page.zentrix-dashboard .zpx-panel{
   padding:25px!important;
   border:1px solid var(--workspace-border)!important;
   border-radius:18px!important;
-  background:#171421!important;
+  background:var(--p-surface)!important;
   box-shadow:0 12px 30px rgba(0,0,0,.16)!important;
 }
 body.participant-page.zentrix-dashboard .zpx-panel-heading{margin-bottom:20px!important}
@@ -242,7 +242,7 @@ body.participant-page.zentrix-dashboard .zpx-empty a{font-size:12px!important}
 body.participant-page.zentrix-dashboard .zpx-activity-grid{gap:18px!important}
 body.participant-page.zentrix-dashboard .zpx-activity-card{
   min-height:190px!important;padding:22px!important;border-radius:18px!important;
-  background:#171421!important;border:1px solid var(--workspace-border)!important;
+  background:var(--p-surface)!important;border:1px solid var(--workspace-border)!important;
 }
 body.participant-page.zentrix-dashboard .zpx-activity-top{margin-bottom:18px!important}
 body.participant-page.zentrix-dashboard .zpx-activity-icon{width:40px!important;height:40px!important;font-size:16px!important}
@@ -252,7 +252,7 @@ body.participant-page.zentrix-dashboard .zpx-activity-card p{font-size:12px!impo
 body.participant-page.zentrix-dashboard .zpx-activity-card>small{font-size:11px!important}
 body.participant-page.zentrix-dashboard .zpx-quick-links{gap:12px!important;margin-bottom:30px!important}
 body.participant-page.zentrix-dashboard .zpx-quick-links a{
-  padding:15px!important;border-radius:12px!important;font-size:12px!important;background:#171421!important;
+  padding:15px!important;border-radius:12px!important;font-size:12px!important;background:var(--p-surface)!important;
 }
 body.participant-page.zentrix-dashboard .zpx-right-rail{gap:22px!important;position:sticky!important;top:24px!important}
 body.participant-page.zentrix-dashboard .zpx-calendar-panel{padding:25px!important}
@@ -281,30 +281,30 @@ body.participant-page.zentrix-dashboard #participantCalendarModal .modal-dialog{
 }
 body.participant-page.zentrix-dashboard #participantCalendarModal .modal-content{
   min-height:min(88vh,900px)!important;max-height:94vh!important;overflow:hidden!important;
-  background:#171421!important;border:1px solid var(--workspace-border)!important;border-radius:20px!important;
+  background:var(--p-surface)!important;border:1px solid var(--workspace-border)!important;border-radius:20px!important;
 }
 body.participant-page.zentrix-dashboard #participantCalendarModal .modal-header{
-  padding:24px 28px!important;background:#171421!important;border-bottom:1px solid var(--workspace-border)!important;
+  padding:24px 28px!important;background:var(--p-surface)!important;border-bottom:1px solid var(--workspace-border)!important;
 }
 body.participant-page.zentrix-dashboard #participantCalendarModal .modal-title{font-size:20px!important}
-body.participant-page.zentrix-dashboard #participantCalendarModal .modal-body{padding:24px 28px!important;background:#171421!important;min-height:0;overflow:auto;}
-body.participant-page.zentrix-dashboard #participantCalendar{min-height:640px!important;padding:18px!important;background:#100d1a!important;border:1px solid var(--workspace-border)!important;border-radius:14px!important}
+body.participant-page.zentrix-dashboard #participantCalendarModal .modal-body{padding:24px 28px!important;background:var(--p-surface)!important;min-height:0;overflow:auto;}
+body.participant-page.zentrix-dashboard #participantCalendar{min-height:640px!important;padding:18px!important;background:var(--p-surface)!important;border:1px solid var(--workspace-border)!important;border-radius:14px!important}
 body.participant-page.zentrix-dashboard #participantCalendar .fc-toolbar-title{font-size:23px!important}
 body.participant-page.zentrix-dashboard #participantCalendar .fc-daygrid-day-frame{min-height:112px!important}
 body.participant-page.zentrix-dashboard #participantCalendar .fc-daygrid-day-number{padding:10px!important;font-size:14px!important}
 body.participant-page.zentrix-dashboard #participantCalendar .fc-daygrid-event{margin:3px 5px!important;padding:3px 5px!important;font-size:12px!important}
 body.participant-page.zentrix-dashboard #participantCalendar .fc-list-day-cushion{
-  background:#211c2e!important;color:#e7def3!important;
+  background:var(--p-raised)!important;color:var(--p-text)!important;
 }
 body.participant-page.zentrix-dashboard #participantCalendar .fc-list-day-cushion a{
   color:inherit!important;
 }
 body.participant-page.zentrix-dashboard #participantCalendar .fc-list-event:hover td,
 body.participant-page.zentrix-dashboard #participantCalendar .fc-list-empty{
-  background:#211c2e!important;color:#e7def3!important;
+  background:var(--p-raised)!important;color:var(--p-text)!important;
 }
 body.participant-page.zentrix-dashboard #participantCalendar .fc-list{
-  border-color:#352a45!important;
+  border-color:var(--p-border)!important;
 }
 body.participant-page.zentrix-dashboard #participantCalendar .fc-button{padding:9px 13px!important;font-size:13px!important}
 body.participant-page.zentrix-dashboard .modal-backdrop{z-index:2050!important}

@@ -50,37 +50,37 @@ $faceRegistrationRequired = empty($faceProfileCheck['data']);
     <style>
         body { background-color: #f8f9fa; }
         .checkin-main { padding-top: 54px; padding-bottom: 70px; }
-        .checkin-prerequisite-card { width: min(100%, 620px); margin: 0 auto; padding: 38px; border: 1px solid #49345f; border-radius: 20px; background: #171222; box-shadow: 0 18px 50px rgba(0,0,0,.2); text-align: center; }
-        .checkin-prerequisite-icon { display: grid; place-items: center; width: 72px; height: 72px; margin: 0 auto 20px; border: 1px solid #694b8b; border-radius: 20px; background: #2a1b3c; color: #d5b8fa; font-size: 30px; }
-        .checkin-eyebrow { display: block; margin-bottom: 10px; color: #c4a5fd; font-size: 10px; font-weight: 800; letter-spacing: .16em; }
-        .checkin-prerequisite-card h1 { margin: 0 0 12px; color: #f7f0ff; font-size: clamp(24px,4vw,30px); font-weight: 800; letter-spacing: -.035em; }
-        .checkin-prerequisite-message { max-width: 470px; margin: 0 auto 22px; color: #b9adc9; font-size: 13px; line-height: 1.8; }
-        .checkin-prerequisite-note { display: flex; align-items: flex-start; gap: 11px; margin: 0 0 22px; padding: 14px; border: 1px solid #3e304f; border-radius: 12px; background: #21182d; color: #c9bdd7; font-size: 11px; line-height: 1.65; text-align: left; }
-        .checkin-prerequisite-note i { flex: 0 0 auto; color: #c4a5fd; font-size: 17px; }
-        .checkin-register-button { display: inline-flex; align-items: center; justify-content: center; gap: 10px; width: 100%; min-height: 48px; padding: 12px 18px; border: 1px solid #8b5bc0; border-radius: 10px; background: #6d3c98; color: #fff!important; font-size: 13px; font-weight: 750; text-decoration: none; transition: background .18s ease,border-color .18s ease; }
-        .checkin-register-button:hover { border-color: #b58be0; background: #7b49a8; }
-        .checkin-back-link { display: inline-flex; align-items: center; gap: 7px; margin-top: 18px; color: #c8b3df!important; font-size: 11px; font-weight: 650; text-decoration: none; }
+        .checkin-prerequisite-card { width: min(100%, 620px); margin: 0 auto; padding: 38px; border: 1px solid #3c3c3c; border-radius: 20px; background: #141414; box-shadow: 0 18px 50px rgba(0,0,0,.2); text-align: center; }
+        .checkin-prerequisite-icon { display: grid; place-items: center; width: 72px; height: 72px; margin: 0 auto 20px; border: 1px solid #565656; border-radius: 20px; background: #212121; color: #c3c3c3; font-size: 30px; }
+        .checkin-eyebrow { display: block; margin-bottom: 10px; color: #b2b2b2; font-size: 10px; font-weight: 800; letter-spacing: .16em; }
+        .checkin-prerequisite-card h1 { margin: 0 0 12px; color: #f3f3f3; font-size: clamp(24px,4vw,30px); font-weight: 800; letter-spacing: -.035em; }
+        .checkin-prerequisite-message { max-width: 470px; margin: 0 auto 22px; color: #b2b2b2; font-size: 13px; line-height: 1.8; }
+        .checkin-prerequisite-note { display: flex; align-items: flex-start; gap: 11px; margin: 0 0 22px; padding: 14px; border: 1px solid #353535; border-radius: 12px; background: #1b1b1b; color: #c1c1c1; font-size: 11px; line-height: 1.65; text-align: left; }
+        .checkin-prerequisite-note i { flex: 0 0 auto; color: #b2b2b2; font-size: 17px; }
+        .checkin-register-button { display: inline-flex; align-items: center; justify-content: center; gap: 10px; width: 100%; min-height: 48px; padding: 12px 18px; border: 1px solid #6c6c6c; border-radius: 10px; background: #4d4d4d; color: #fff!important; font-size: 13px; font-weight: 750; text-decoration: none; transition: background .18s ease,border-color .18s ease; }
+        .checkin-register-button:hover { border-color: #9a9a9a; background: #5a5a5a; }
+        .checkin-back-link { display: inline-flex; align-items: center; gap: 7px; margin-top: 18px; color: #bbbbbb!important; font-size: 11px; font-weight: 650; text-decoration: none; }
         .checkin-back-link:hover { color: #fff!important; }
         @media(max-width:600px) { .checkin-main { padding-top: 28px; padding-bottom: 45px; } .checkin-prerequisite-card { padding: 27px 20px; border-radius: 16px; } }
-        html[data-participant-theme="light"] .checkin-prerequisite-card { border-color: #e3d9ec; background: #fff; box-shadow: 0 12px 35px rgba(40,20,60,.07); }
-        html[data-participant-theme="light"] .checkin-prerequisite-card h1 { color: #30243b; }
-        html[data-participant-theme="light"] .checkin-prerequisite-message { color: #71677d; }
-        html[data-participant-theme="light"] .checkin-prerequisite-note { border-color: #e9e0ef; background: #faf7fd; color: #665a70; }
-        html[data-participant-theme="light"] .checkin-back-link { color: #704795!important; }
+        html[data-participant-theme="light"] .checkin-prerequisite-card { border-color: #dcdcdc; background: #fff; box-shadow: 0 12px 35px rgba(27,27,27,.07); }
+        html[data-participant-theme="light"] .checkin-prerequisite-card h1 { color: #282828; }
+        html[data-participant-theme="light"] .checkin-prerequisite-message { color: #6b6b6b; }
+        html[data-participant-theme="light"] .checkin-prerequisite-note { border-color: #e3e3e3; background: #f8f8f8; color: #5e5e5e; }
+        html[data-participant-theme="light"] .checkin-back-link { color: #555555!important; }
         .scanner-container { max-width: 600px; margin: 40px auto; background: white; padding: 30px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
         #videoElement { width: 100%; border-radius: 8px; background: #000; transform: scaleX(-1); }
         .attendance-scan-frame { position:absolute; inset:0; overflow:hidden; border-radius:8px; pointer-events:none; }
-        .attendance-scan-frame:before { content:""; position:absolute; width:min(58%,250px); aspect-ratio:.78; left:50%; top:50%; transform:translate(-50%,-50%); border:2px solid rgba(167,139,250,.9); border-radius:48% 48% 43% 43%; box-shadow:0 0 0 999px rgba(10,5,20,.13),0 0 22px rgba(167,139,250,.4); }
-        .attendance-scan-line { position:absolute; left:18%; right:18%; top:20%; height:2px; opacity:0; background:#a78bfa; box-shadow:0 0 12px 3px rgba(167,139,250,.8); }
+        .attendance-scan-frame:before { content:""; position:absolute; width:min(58%,250px); aspect-ratio:.78; left:50%; top:50%; transform:translate(-50%,-50%); border:2px solid rgba(153,153,153,.9); border-radius:48% 48% 43% 43%; box-shadow:0 0 0 999px rgba(7,7,7,.13),0 0 22px rgba(153,153,153,.4); }
+        .attendance-scan-line { position:absolute; left:18%; right:18%; top:20%; height:2px; opacity:0; background:#999999; box-shadow:0 0 12px 3px rgba(153,153,153,.8); }
         .attendance-scan-frame.scanning .attendance-scan-line { opacity:1; animation:attendanceScanSweep 1.5s ease-in-out infinite alternate; }
         @keyframes attendanceScanSweep { from { top:20%; } to { top:80%; } }
-        .attendance-scan-percent { position:absolute; right:12px; bottom:12px; padding:6px 10px; border-radius:20px; background:rgba(12,8,22,.8); color:#fff; font-size:12px; font-weight:700; }
+        .attendance-scan-percent { position:absolute; right:12px; bottom:12px; padding:6px 10px; border-radius:20px; background:rgba(10,10,10,.8); color:#fff; font-size:12px; font-weight:700; }
         #canvas { display: none; }
         @media (max-width: 600px) { .scanner-container { margin: 18px auto; padding: 18px; } #videoElement { max-height: 58vh; object-fit: cover; } }
         @media (max-width: 360px) { .scanner-container { margin: 12px auto; padding: 13px; } .scanner-container h3 { font-size: 1.15rem; } .scanner-container .alert { overflow-wrap: anywhere; } }
     </style>
-<link rel="stylesheet" href="../css/style.css?v=20261117-5">
-<link rel="stylesheet" href="../css/participant-system.css?v=20261221-design-audit">
+<link rel="stylesheet" href="../css/style.css?v=20261221-participant-graphite">
+<link rel="stylesheet" href="../css/participant-system.css?v=20261221-graphite">
 </head>
 <body class="participant-page">
 <?php include '../includes/participant-nav.php'; ?>

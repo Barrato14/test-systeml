@@ -92,17 +92,17 @@ if (empty($faceProfileCheck['data'])) {
         .scanner-container { max-width: 600px; margin: 40px auto; background: white; padding: 30px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
         #videoElement { width: 100%; border-radius: 8px; background: #000; transform: scaleX(-1); }
         .attendance-scan-frame { position:absolute; inset:0; overflow:hidden; border-radius:8px; pointer-events:none; }
-        .attendance-scan-frame:before { content:""; position:absolute; width:min(58%,250px); aspect-ratio:.78; left:50%; top:50%; transform:translate(-50%,-50%); border:2px solid rgba(167,139,250,.9); border-radius:48% 48% 43% 43%; box-shadow:0 0 0 999px rgba(10,5,20,.13),0 0 22px rgba(167,139,250,.4); }
-        .attendance-scan-line { position:absolute; left:18%; right:18%; top:20%; height:2px; opacity:0; background:#a78bfa; box-shadow:0 0 12px 3px rgba(167,139,250,.8); }
+        .attendance-scan-frame:before { content:""; position:absolute; width:min(58%,250px); aspect-ratio:.78; left:50%; top:50%; transform:translate(-50%,-50%); border:2px solid rgba(153,153,153,.9); border-radius:48% 48% 43% 43%; box-shadow:0 0 0 999px rgba(7,7,7,.13),0 0 22px rgba(153,153,153,.4); }
+        .attendance-scan-line { position:absolute; left:18%; right:18%; top:20%; height:2px; opacity:0; background:#999999; box-shadow:0 0 12px 3px rgba(153,153,153,.8); }
         .attendance-scan-frame.scanning .attendance-scan-line { opacity:1; animation:attendanceScanSweep 1.5s ease-in-out infinite alternate; }
         @keyframes attendanceScanSweep { from { top:20%; } to { top:80%; } }
-        .attendance-scan-percent { position:absolute; right:12px; bottom:12px; padding:6px 10px; border-radius:20px; background:rgba(12,8,22,.8); color:#fff; font-size:12px; font-weight:700; }
+        .attendance-scan-percent { position:absolute; right:12px; bottom:12px; padding:6px 10px; border-radius:20px; background:rgba(10,10,10,.8); color:#fff; font-size:12px; font-weight:700; }
         #canvas { display: none; }
         @media (max-width: 600px) { .scanner-container { margin: 18px auto; padding: 18px; } #videoElement { max-height: 58vh; object-fit: cover; } }
         @media (max-width: 360px) { .scanner-container { margin: 12px auto; padding: 13px; } .scanner-container h3 { font-size: 1.15rem; } .scanner-container .alert { overflow-wrap: anywhere; } }
     </style>
-<link rel="stylesheet" href="../css/style.css?v=20261117-5">
-<link rel="stylesheet" href="../css/participant-system.css?v=20261221-design-audit">
+<link rel="stylesheet" href="../css/style.css?v=20261221-participant-graphite">
+<link rel="stylesheet" href="../css/participant-system.css?v=20261221-graphite">
 </head>
 <body class="participant-page">
 <?php include '../includes/participant-nav.php'; ?>
