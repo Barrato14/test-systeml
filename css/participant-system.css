@@ -1721,3 +1721,67 @@ body.participant-page.zentrix-dashboard.participant-sidebar-expanded{
   body.participant-page,
   body.participant-page.zentrix-dashboard{padding-left:0!important}
 }
+
+
+/* Final visual audit: retain Zentrix's muted lavender identity without decorative gradients. */
+body.participant-page,
+body.participant-page.zentrix-dashboard{
+  --p-bg:#0b0712;--p-surface:#15101f;--p-raised:#1d1729;--p-soft:#261d35;
+  --p-text:#f4eff9;--p-muted:#aaa1b7;--p-border:#352a45;
+  --p-accent:#9678c2;--p-accent-strong:#76579f;--p-accent-soft:rgba(150,120,194,.16);
+  background:var(--p-bg)!important;background-image:none!important;
+  color:var(--p-text)!important;
+  font-family:Aptos,"Segoe UI",system-ui,sans-serif!important;
+}
+body.participant-page .participant-sidebar{
+  background:#151020!important;background-image:none!important;
+  border-right:1px solid #302440!important;box-shadow:8px 0 24px rgba(0,0,0,.16)!important;
+}
+body.participant-page .participant-brand-mark{
+  background:#241735!important;background-image:none!important;
+  border-color:#493263!important;box-shadow:none!important;
+}
+body.participant-page main .card,
+body.participant-page main article,
+body.participant-page main .modal-content,
+body.participant-page main .list-group-item,
+body.participant-page .browse-events-summary,
+body.participant-page .browse-event-card,
+body.participant-page .my-event-card,
+body.participant-page .borrowing-card,
+body.participant-page .attendance-event,
+body.participant-page .attendance-summary,
+body.participant-page .attendance-guide,
+body.participant-page .face-registration-card,
+body.participant-page .scanner-container,
+body.participant-page .equipment-card{
+  background:var(--p-surface)!important;background-image:none!important;
+  border-color:var(--p-border)!important;
+  box-shadow:0 8px 24px rgba(0,0,0,.12)!important;
+}
+body.participant-page main .card-header,
+body.participant-page main .card-footer,
+body.participant-page main .modal-header,
+body.participant-page main .modal-footer{
+  background:var(--p-raised)!important;background-image:none!important;
+  border-color:var(--p-border)!important;
+}
+body.participant-page .face-registration-card .progress-bar,
+body.participant-page .scanner-container .progress-bar{
+  background:var(--p-accent-strong)!important;
+}
+html[data-participant-theme="light"] body.participant-page{
+  background:#f5f2f8!important;background-image:none!important;
+  --p-bg:#f5f2f8;--p-surface:#fff;--p-raised:#fbf9fd;--p-soft:#f0ebf6;
+  --p-text:#30283b;--p-muted:#746b80;--p-border:#e4ddea;
+  --p-accent:#8064ad;--p-accent-strong:#674b91;--p-accent-soft:#f0eaf7;
+}
+html[data-participant-theme="light"] body.participant-page .participant-sidebar{
+  background:#fff!important;background-image:none!important;
+}
+@media(prefers-reduced-motion:reduce){
+  body.participant-page .participant-sidebar,
+  body.participant-page .participant-sidebar-toggle,
+  body.participant-page .participant-sidebar-link,
+  body.participant-page .participant-brand-copy{transition:none!important}
+}
