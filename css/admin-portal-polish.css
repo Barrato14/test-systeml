@@ -362,3 +362,40 @@ html[data-admin-theme="light"] body.admin-portal .admin-sidebar-toggle{
 html[data-admin-theme="light"] body.admin-portal .admin-sidebar-toggle:hover{
   background:#f1eafa!important;color:#4c2d70!important;
 }
+
+
+/* Keep admin surfaces on the exact participant palette; no purple gradient fills. */
+body.admin-portal{
+  --admin-bg:#0b0712;--admin-surface:#15101f;--admin-surface-raised:#1d1729;
+  --admin-border:#352a45;--admin-text:#f4eff9;--admin-muted:#aaa1b7;
+  --admin-accent:#9678c2;--admin-accent-strong:#76579f;
+  background:#0b0712!important;background-image:none!important;
+  font-family:Aptos,"Segoe UI",system-ui,sans-serif!important;
+}
+body.admin-portal .admin-sidebar,
+body.admin-portal .admin-mobile-topbar{
+  background:#151020!important;background-image:none!important;
+}
+body.admin-portal .admin-brand-mark{
+  background:#241735!important;background-image:none!important;
+}
+body.admin-portal .card,
+body.admin-portal .stat-card,
+body.admin-portal .audit-panel,
+body.admin-portal .audit-intro{
+  background:var(--admin-surface)!important;background-image:none!important;
+  border-color:var(--admin-border)!important;
+}
+body.admin-portal .card-header,
+body.admin-portal .card-footer{
+  background:var(--admin-surface-raised)!important;background-image:none!important;
+}
+body.admin-portal .event-modal-header{
+  background:var(--admin-surface-raised)!important;background-image:none!important;
+}
+html[data-admin-theme="light"] body.admin-portal{
+  --admin-bg:#f5f2f8;--admin-surface:#fff;--admin-surface-raised:#fbf9fd;
+  --admin-border:#e4ddea;--admin-text:#30283b;--admin-muted:#746b80;
+  --admin-accent:#8064ad;--admin-accent-strong:#674b91;
+  background:#f5f2f8!important;background-image:none!important;
+}
