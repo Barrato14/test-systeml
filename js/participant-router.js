@@ -8,8 +8,8 @@
   var safeRoutes = new Set(['dashboard.php', 'attendance.php', 'my-borrowings.php', 'browse-events.php', 'my-events.php', 'equipment.php']);
   var softNavigationSources = new Set(['dashboard.php', 'attendance.php', 'my-borrowings.php', 'browse-events.php', 'my-events.php', 'equipment.php']);
   var routeExtras = ['browseEventMapOverlay', 'myEventMapOverlay', 'borrowModal', 'participantCalendarModal', 'participantEventDetailsModal'];
-  var activeRouteStyles = [];
-  var systemStylesheet = '../css/participant-system.css';
+  var managedStyles = null;
+  var styleAnchor = null;
 
   function routeName(url) {
     return url.pathname.split('/').pop() || '';
@@ -51,38 +51,42 @@
     }
   }
 
+  // Match the stylesheet order of a full page load during soft navigation.
+  // Styles inside the swapped view travel with that view.
+  function pageStyleNodes(doc) {
+    return Array.from(doc.querySelectorAll('link[rel~="stylesheet"], style')).filter(function (node) {
+      return !node.closest('main, .participant-dashboard-shell');
+    });
+  }
+
   function addPageStyles(doc, baseUrl) {
-    activeRouteStyles.forEach(function (node) { node.remove(); });
-    activeRouteStyles = [];
+    if (!managedStyles) {
+      managedStyles = pageStyleNodes(document);
+      styleAnchor = document.createElement('meta');
+      styleAnchor.dataset.zentrixStyleAnchor = 'true';
+      document.head.appendChild(styleAnchor);
+    }
 
-    var systemLink = Array.from(document.querySelectorAll('link[rel="stylesheet"]')).find(function (link) {
-      return link.getAttribute('href') && link.getAttribute('href').indexOf(systemStylesheet) !== -1;
-    });
-
-    doc.head.querySelectorAll('link[rel="stylesheet"]').forEach(function (incoming) {
-      var absolute = new URL(incoming.getAttribute('href'), baseUrl.href).href;
-      var exists = Array.from(document.querySelectorAll('link[rel="stylesheet"]')).some(function (link) {
-        return link.href === absolute;
+    var available = managedStyles.slice();
+    var next = pageStyleNodes(doc).map(function (incoming) {
+      var href = incoming.tagName === 'LINK'
+        ? new URL(incoming.getAttribute('href'), baseUrl.href).href
+        : null;
+      var index = available.findIndex(function (node) {
+        return node.tagName === incoming.tagName &&
+          (href ? node.href === href && node.media === incoming.media
+                : node.textContent === incoming.textContent && node.media === incoming.media);
       });
-      if (!exists) {
-        var copy = document.createElement('link');
-        copy.rel = 'stylesheet';
-        copy.href = absolute;
-        copy.dataset.zentrixRouteStyle = 'true';
-        if (systemLink) document.head.insertBefore(copy, systemLink);
-        else document.head.appendChild(copy);
-        activeRouteStyles.push(copy);
-      }
+      if (index !== -1) return available.splice(index, 1)[0];
+
+      var copy = document.importNode(incoming, true);
+      if (href) copy.href = href;
+      return copy;
     });
 
-    doc.querySelectorAll('style').forEach(function (incoming) {
-      var copy = document.createElement('style');
-      copy.dataset.zentrixRouteStyle = 'true';
-      copy.textContent = incoming.textContent;
-      if (systemLink) document.head.insertBefore(copy, systemLink);
-      else document.head.appendChild(copy);
-      activeRouteStyles.push(copy);
-    });
+    available.forEach(function (node) { node.remove(); });
+    next.forEach(function (node) { document.head.insertBefore(node, styleAnchor); });
+    managedStyles = next;
   }
 
   async function loadPageScripts(doc, baseUrl) {

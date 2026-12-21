@@ -70,7 +70,6 @@ body.participant-page .participant-dashboard-shell{
   padding:0 clamp(24px,2.8vw,54px) 64px!important;
 }
 body.participant-page.zentrix-dashboard .zpx-topbar{
-  min-height:88px!important;
   margin:0 calc(clamp(24px,2.8vw,54px)*-1) 26px!important;
   padding:0 clamp(24px,2.8vw,54px)!important;
 }
@@ -89,33 +88,21 @@ body.participant-page.zentrix-dashboard .zpx-dashboard-grid{
 body.participant-page.zentrix-dashboard .zpx-main-column{min-width:0!important}
 body.participant-page.zentrix-dashboard .zpx-stat-grid{
   grid-template-columns:repeat(4,minmax(0,1fr))!important;
-  gap:18px!important;
   margin:0 0 34px!important;
 }
 body.participant-page.zentrix-dashboard .zpx-stat-card{
   min-width:0!important;
-  min-height:190px!important;
-  padding:24px!important;
-  border-radius:18px!important;
 }
-body.participant-page.zentrix-dashboard .zpx-stat-heading{font-size:14px!important;gap:12px!important}
-body.participant-page.zentrix-dashboard .zpx-stat-card>strong{font-size:34px!important;margin:16px 0!important}
-body.participant-page.zentrix-dashboard .zpx-stat-foot{font-size:12px!important;line-height:1.5!important}
-body.participant-page.zentrix-dashboard .zpx-right-rail{min-width:0!important;gap:20px!important}
+body.participant-page.zentrix-dashboard .zpx-stat-heading{gap:12px!important}
+body.participant-page.zentrix-dashboard .zpx-stat-card>strong{margin:16px 0!important}
+body.participant-page.zentrix-dashboard .zpx-right-rail{min-width:0!important}
 body.participant-page.zentrix-dashboard .zpx-calendar-panel{
   width:100%!important;
-  padding:24px!important;
   border-radius:20px!important;
 }
-body.participant-page.zentrix-dashboard .zpx-calendar-heading{margin-bottom:20px!important}
 body.participant-page.zentrix-dashboard .zpx-calendar-heading h2{font-size:17px!important}
-body.participant-page.zentrix-dashboard .zpx-calendar-heading button{width:36px!important;height:36px!important}
-body.participant-page.zentrix-dashboard .zpx-weekdays{font-size:12px!important;padding-bottom:14px!important}
-body.participant-page.zentrix-dashboard .zpx-calendar-days{row-gap:10px!important;padding:12px 0!important}
-body.participant-page.zentrix-dashboard .zpx-day{min-height:38px!important;font-size:13px!important}
-body.participant-page.zentrix-dashboard .zpx-calendar-legend{font-size:11px!important;padding:14px 0!important}
-body.participant-page.zentrix-dashboard .zpx-calendar-open{padding:13px!important;font-size:12px!important}
-body.participant-page.zentrix-dashboard .zpx-feature-grid{gap:22px!important}
+body.participant-page.zentrix-dashboard .zpx-calendar-days{padding:12px 0!important}
+body.participant-page.zentrix-dashboard .zpx-day{min-height:38px!important}
 body.participant-page.zentrix-dashboard .zpx-feature-card{padding:24px!important;border-radius:18px!important}
 body.participant-page.zentrix-dashboard .zpx-section-heading h2{font-size:23px!important}
 body.participant-page.zentrix-dashboard .zpx-section-heading p{font-size:13px!important}
@@ -144,11 +131,7 @@ body.participant-page .participant-router-progress{z-index:3000!important}
   body.participant-page main.container{width:calc(100% - 32px)!important;padding:24px 0 42px!important}
   body.participant-page .participant-page-topbar{padding:14px 18px!important}
   body.participant-page .participant-dashboard-shell{padding:0 16px 40px!important}
-  body.participant-page.zentrix-dashboard .zpx-topbar{margin:0 -16px 20px!important;padding:0 16px!important}
-  body.participant-page.zentrix-dashboard .zpx-stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}
-  body.participant-page.zentrix-dashboard .zpx-stat-card{min-height:160px!important;padding:17px!important}
-  body.participant-page.zentrix-dashboard .zpx-stat-card>strong{font-size:29px!important}
-  body.participant-page.zentrix-dashboard .zpx-right-rail{grid-template-columns:1fr!important}
+  body.participant-page.zentrix-dashboard .zpx-topbar{margin:0 -16px 20px!important}
 }
 @media(max-width:430px){
   body.participant-page.zentrix-dashboard .zpx-stat-grid{grid-template-columns:1fr!important}
