@@ -100,7 +100,7 @@ usort($myEvents, function($a, $b) {
     <title>My Events - Zentrix</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
-<link rel="stylesheet" href="../css/style.css?v=20261117-5">
+<link rel="stylesheet" href="../css/style.css?v=20261221-events-layout">
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <link rel="stylesheet" href="../css/participant-system.css?v=20261221-design-audit">
 <link rel="stylesheet" href="../css/participant-unified.css?v=20261215-calendar-design-fix">
@@ -194,13 +194,13 @@ usort($myEvents, function($a, $b) {
 .my-event-map-link:hover { background:#39244d; color:#fff; }
 .my-event-map-overlay { position:fixed; inset:0; z-index:2000; display:none; align-items:center; justify-content:center; padding:20px; background:rgba(8,5,14,.78); backdrop-filter:blur(5px); }
 .my-event-map-overlay.is-open { display:flex; }
-.my-event-map-dialog { width:min(100%,760px); overflow:hidden; border:1px solid #49345f; border-radius:17px; background:#171222; box-shadow:0 24px 80px rgba(0,0,0,.45); }
+.my-event-map-dialog { width:min(100%,760px); max-height:calc(100dvh - 20px); display:flex; flex-direction:column; overflow:hidden; border:1px solid #49345f; border-radius:17px; background:#171222; box-shadow:0 24px 80px rgba(0,0,0,.45); }
 .my-event-map-header { display:flex; align-items:center; justify-content:space-between; gap:15px; padding:18px 21px; border-bottom:1px solid #382846; }
 .my-event-map-header span { color:#c4a5fd; font-size:9px; font-weight:800; letter-spacing:.16em; }
 .my-event-map-header h2 { margin:5px 0 0; color:#f7f0ff; font-size:19px; font-weight:750; }
 .my-event-map-close { width:34px; height:34px; border:1px solid #59436d; border-radius:9px; background:#261b32; color:#e8d8f8; cursor:pointer; }
-.my-event-map-body { padding:18px; }
-.participant-venue-map { display:block; width:100%; height:min(55vh,430px); min-height:260px; border:0; border-radius:11px; background:#21172e; z-index:1; }
+.my-event-map-body { padding:18px; min-height:0; overflow:auto; }
+.participant-venue-map { display:block; width:100%; height:min(55vh,430px); min-height:min(260px,45dvh); border:0; border-radius:11px; background:#21172e; z-index:1; }
 .participant-map-legend { display:flex; flex-wrap:wrap; gap:14px; padding-top:12px; color:#cbbbdc; font-size:11px; }
 .participant-map-legend span { display:inline-flex; align-items:center; gap:6px; }
 .participant-map-legend i { display:inline-block; width:10px; height:10px; border-radius:3px; }
@@ -208,7 +208,7 @@ usort($myEvents, function($a, $b) {
 .my-event-map-actions { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; padding-top:14px; color:#bbaecb; font-size:11px; }
 .my-event-map-actions a { display:inline-flex; align-items:center; gap:7px; padding:9px 12px; border:1px solid #76519a; border-radius:8px; color:#dfc5ff; text-decoration:none; font-weight:700; }
 .my-event-map-actions a:hover { background:#30203f; color:#fff; }
-@media(max-width:600px) { .my-event-map-overlay { padding:10px; } .my-event-map-body { padding:12px; } .participant-venue-map { min-height:230px; } }
+@media(max-width:600px) { .my-event-map-overlay { padding:10px; } .my-event-map-body { padding:12px; } .participant-venue-map { min-height:min(230px,45dvh); } }
 </style>
 </body>
 </html>
