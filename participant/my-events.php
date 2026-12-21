@@ -102,8 +102,8 @@ usort($myEvents, function($a, $b) {
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
 <link rel="stylesheet" href="../css/style.css?v=20261221-participant-graphite">
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-<link rel="stylesheet" href="../css/participant-system.css?v=20261221-graphite">
-<link rel="stylesheet" href="../css/participant-unified.css?v=20261221-graphite">
+<link rel="stylesheet" href="../css/participant-system.css?v=20261221-refinement">
+<link rel="stylesheet" href="../css/participant-unified.css?v=20261221-refinement">
 </head>
 <body class="bg-light participant-page">
 <?php include '../includes/participant-nav.php'; ?>

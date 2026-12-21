@@ -171,8 +171,8 @@ try {
         .equipment-placeholder { height:210px; display:flex; align-items:center; justify-content:center; background:#edf1f6; color:#94a3b8; font-size:3rem; }
     </style>
 <link rel="stylesheet" href="../css/style.css?v=20261221-participant-graphite">
-<link rel="stylesheet" href="../css/participant-system.css?v=20261221-graphite">
-<link rel="stylesheet" href="../css/participant-unified.css?v=20261221-graphite">
+<link rel="stylesheet" href="../css/participant-system.css?v=20261221-refinement">
+<link rel="stylesheet" href="../css/participant-unified.css?v=20261221-refinement">
 </head>
 <body class="participant-page">
 <?php include '../includes/participant-nav.php'; ?>
