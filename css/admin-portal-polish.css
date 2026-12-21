@@ -1,16 +1,16 @@
 /* Zentrix admin portal — shared visual consistency and overflow safeguards.
    Presentation-only overrides. Does not change PHP workflows, permissions, or data. */
 body.admin-portal{
- --admin-bg:#111318;--admin-surface:#1b1e26;--admin-surface-raised:#222631;
- --admin-border:rgba(206,213,229,.12);--admin-text:#f3f5fa;--admin-muted:#929bad;
- --admin-accent:#999999;--admin-accent-strong:#7e7e7e;
+ --admin-bg:var(--zx-bg);--admin-surface:var(--zx-surface);--admin-surface-raised:var(--zx-raised);
+ --admin-border:var(--zx-border);--admin-text:var(--zx-text);--admin-muted:var(--zx-muted);
+ --admin-accent:var(--zx-accent);--admin-accent-strong:var(--zx-accent-strong);
  background:var(--admin-bg)!important;color:var(--admin-text)!important;
- font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+ font-family:var(--zx-font);
 }
 html[data-admin-theme="light"] body.admin-portal{
- --admin-bg:#f4f5f8;--admin-surface-raised:#f7f8fb;
- --admin-border:rgba(38,45,61,.12);--admin-text:#202532;--admin-muted:#778092;
- --admin-accent:#666666;--admin-accent-strong:#535353;background:var(--admin-bg)!important;
+ --admin-bg:var(--zx-bg);--admin-surface-raised:var(--zx-raised);
+ --admin-border:var(--zx-border);--admin-text:var(--zx-text);--admin-muted:var(--zx-muted);
+ --admin-accent:var(--zx-accent);--admin-accent-strong:var(--zx-accent-strong);background:var(--admin-bg)!important;
 }
 body.admin-portal .admin-sidebar{
  z-index:1030;border-right:1px solid rgba(206,213,229,.1)!important;
@@ -68,8 +68,8 @@ body.admin-portal label{max-width:100%;color:var(--admin-muted);font-size:12px;f
 body.admin-portal .form-control:focus,body.admin-portal .form-select:focus{border-color:var(--admin-accent)!important;box-shadow:0 0 0 3px rgba(153,153,153,.14)!important}
 body.admin-portal .table-responsive{width:100%;max-width:100%;overflow-x:auto!important;overscroll-behavior-inline:contain;border:1px solid var(--admin-border);border-radius:12px}
 body.admin-portal table{width:100%;min-width:720px;margin:0;color:var(--admin-text)!important;border-color:var(--admin-border)!important}
-body.admin-portal table th{padding:13px 15px!important;background:var(--admin-surface-raised)!important;color:var(--admin-muted)!important;font-size:10px;font-weight:750;letter-spacing:.07em;text-transform:uppercase;white-space:nowrap}
-body.admin-portal table td{padding:13px 15px!important;color:var(--admin-text)!important;font-size:12px;line-height:1.5;vertical-align:middle;overflow-wrap:anywhere}
+body.admin-portal table th{padding:12px 16px!important;background:var(--admin-surface-raised)!important;color:var(--admin-muted)!important;font-size:12px;font-weight:650;letter-spacing:.02em;text-transform:none;white-space:nowrap}
+body.admin-portal table td{padding:14px 16px!important;color:var(--admin-text)!important;font-size:13px;line-height:1.5;vertical-align:middle;overflow-wrap:anywhere}
 body.admin-portal table tr{border-color:var(--admin-border)!important}
 body.admin-portal .modal{z-index:1090}
 body.admin-portal .modal-dialog{width:calc(100% - 28px);max-width:min(760px,calc(100% - 28px));margin:14px auto}
@@ -131,8 +131,8 @@ body.admin-portal :focus-visible{outline:2px solid var(--admin-accent);outline-o
 
 /* ADMIN NAVIGATION MATCH — mirror participant sidebar proportions, behavior and palette. */
 body.admin-portal{
- --admin-bg:#0b0b0b;--admin-surface:#161616;--admin-surface-raised:#1c1c1c;
- --admin-border:#2c2c2c;--admin-accent-strong:#595959;
+ --admin-bg:var(--zx-bg);--admin-surface:var(--zx-surface);--admin-surface-raised:var(--zx-raised);
+ --admin-border:var(--zx-border);--admin-accent-strong:var(--zx-accent-strong);
 }
 body.admin-portal .admin-sidebar{
  display:block!important;position:fixed!important;inset:0 auto 0 0!important;height:100dvh!important;
@@ -348,7 +348,7 @@ html[data-admin-theme="light"] body.admin-portal .admin-sidebar-toggle:hover{
 
 /* Keep admin surfaces on the exact participant palette; no purple gradient fills. */
 body.admin-portal{
-  font-family:Aptos,"Segoe UI",system-ui,sans-serif!important;
+  font-family:var(--zx-font)!important;
 }
 body.admin-portal .card,
 body.admin-portal .stat-card,
@@ -584,15 +584,15 @@ body.admin-portal .event-modal-header{
 /* FINAL THEME NORMALIZATION — use the participant portal's muted Zentrix palette.
    Remove legacy saturated purple/blue-purple gradients and glow treatments. */
 body.admin-portal{
-  --admin-bg:#090909;
-  --admin-surface:#121212;
-  --admin-surface-raised:#1a1a1a;
-  --admin-border:#2e2e2e;
-  --admin-text:#f1f1f1;
-  --admin-muted:#a5a5a5;
-  --admin-accent:#848484;
-  --admin-accent-strong:#636363;
-  --admin-accent-soft:rgba(132,132,132,.16);
+  --admin-bg:var(--zx-bg);
+  --admin-surface:var(--zx-surface);
+  --admin-surface-raised:var(--zx-raised);
+  --admin-border:var(--zx-border);
+  --admin-text:var(--zx-text);
+  --admin-muted:var(--zx-muted);
+  --admin-accent:var(--zx-accent);
+  --admin-accent-strong:var(--zx-accent-strong);
+  --admin-accent-soft:var(--zx-accent-soft);
   background:#090909!important;
   background-image:none!important;
   color:#f1f1f1!important;
@@ -734,14 +734,14 @@ body.admin-portal .status-badge{
   box-shadow:none!important;
 }
 html[data-admin-theme="light"] body.admin-portal{
-  --admin-bg:#f3f3f3;
-  --admin-surface:#fff;
-  --admin-surface-raised:#fafafa;
-  --admin-border:#dfdfdf;
-  --admin-text:#2b2b2b;
-  --admin-muted:#6e6e6e;
-  --admin-accent:#6f6f6f;
-  --admin-accent-strong:#565656;
+  --admin-bg:var(--zx-bg);
+  --admin-surface:var(--zx-surface);
+  --admin-surface-raised:var(--zx-raised);
+  --admin-border:var(--zx-border);
+  --admin-text:var(--zx-text);
+  --admin-muted:var(--zx-muted);
+  --admin-accent:var(--zx-accent);
+  --admin-accent-strong:var(--zx-accent-strong);
   background:#f3f3f3!important;
   background-image:none!important;
   color:#2b2b2b!important;

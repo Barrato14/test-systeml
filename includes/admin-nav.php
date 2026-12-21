@@ -36,6 +36,7 @@ if ($adminRole === 'event organizer') {
    <span class="admin-brand-mark"><i class="bi bi-calendar2-check"></i></span>
    <span class="admin-brand-copy"><strong>Zentrix</strong><small><?= htmlspecialchars($adminWorkspaceLabel) ?></small></span>
   </a>
+  <button type="button" class="zx-command-trigger" data-zx-commands aria-label="Quick navigation"><i class="bi bi-search" aria-hidden="true"></i><span>Quick navigation</span><kbd>Ctrl K</kbd></button>
   <span class="admin-sidebar-caption">WORKSPACE</span>
   <nav class="admin-sidebar-nav" aria-label="Admin navigation">
    <?php foreach ($adminNavItems as [$href, $label, $icon]): ?>
@@ -62,6 +63,7 @@ if ($adminRole === 'event organizer') {
 <header id="emis-admin-mobile-topbar" class="admin-mobile-topbar">
  <a class="admin-mobile-brand" href="<?= htmlspecialchars($adminHomePage) ?>"><span class="admin-brand-mark"><i class="bi bi-calendar2-check"></i></span><span class="admin-brand-copy"><strong>Zentrix</strong><small><?= htmlspecialchars($adminWorkspaceLabel) ?></small></span></a>
  <div class="admin-mobile-actions">
+  <button type="button" class="zx-command-trigger" data-zx-commands aria-label="Quick navigation"><i class="bi bi-search" aria-hidden="true"></i><span>Quick navigation</span><kbd>Ctrl K</kbd></button>
   <details class="admin-mobile-settings">
    <summary aria-label="Open settings"><i class="bi bi-gear"></i></summary>
    <div class="admin-settings-panel">

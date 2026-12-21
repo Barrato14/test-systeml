@@ -542,8 +542,11 @@ if (!in_array($activeTab, ['inventory', 'requests', 'history'], true)) {
             .content-area { width:100%; padding:14px; }
         }
     </style>
-    <link rel="stylesheet" href="../css/portal-theme.css?v=20261221-graphite">
-    <link rel="stylesheet" href="../css/admin-portal-polish.css?v=20261221-graphite">
+    <link rel="stylesheet" href="../css/portal-theme.css?v=20261221-system">
+    <link rel="stylesheet" href="../css/admin-portal-polish.css?v=20261221-system">
+<link rel="stylesheet" href="../css/zentrix-design.css?v=20261221-system">
+<script defer src="../js/zentrix-commands.js?v=20261221-system"></script>
+<script defer src="../js/zentrix-resource-matrix.js?v=20261221-system"></script>
 </head>
 <body class="admin-portal">
 <?php require_once __DIR__ . '/../includes/admin-nav.php'; ?>
@@ -593,7 +596,14 @@ if (!in_array($activeTab, ['inventory', 'requests', 'history'], true)) {
                     <div class="col-md-8"><input type="search" id="equipmentSearch" class="form-control" placeholder="Search equipment by name, category, or description..."></div>
                     <div class="col-md-4"><select id="availabilityFilter" class="form-select"><option value="">All availability</option><option value="Available">Available</option><option value="Borrowed">Borrowed</option><option value="Maintenance">Under maintenance</option><option value="Unavailable">Unavailable</option></select></div>
                 </div>
-                <div class="equipment-card-grid" id="equipmentTable">
+                <div class="zx-resource-switch" data-zx-resource-switch hidden>
+  <span>Inventory view</span><div role="group" aria-label="Inventory view">
+    <button type="button" data-zx-resource-view="cards" aria-pressed="true">Cards</button>
+    <button type="button" data-zx-resource-view="matrix" aria-pressed="false">Availability matrix</button>
+  </div>
+</div>
+<div class="zx-resource-matrix" data-zx-resource-matrix hidden><table><caption>Equipment availability</caption><thead><tr><th scope="col">Equipment</th><th scope="col">Category</th><th scope="col">Status</th><th scope="col">Available</th><th scope="col">Borrowed</th><th scope="col">Details</th></tr></thead><tbody></tbody></table><p data-zx-resource-empty hidden>No matching equipment.</p></div>
+<div class="equipment-card-grid" id="equipmentTable">
                     <?php if (!$equipment): ?>
                         <div class="equipment-empty-state">
                             <i class="bi bi-box-seam"></i>

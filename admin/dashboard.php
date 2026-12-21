@@ -567,15 +567,17 @@ if (!$isEventOrganizer) {
         href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css"
     >
 
-    <link rel="stylesheet" href="../css/portal-theme.css?v=20261221-graphite">
-    <link rel="stylesheet" href="../css/admin-dashboard-redesign.css?v=20261221-graphite">
+    <link rel="stylesheet" href="../css/portal-theme.css?v=20261221-system">
+    <link rel="stylesheet" href="../css/admin-dashboard-redesign.css?v=20261221-system">
 
     <link
         rel="stylesheet"
         href="../css/weather-widget.css?v=20261113-2"
     >
 
-    <link rel="stylesheet" href="../css/admin-portal-polish.css?v=20261221-graphite">
+    <link rel="stylesheet" href="../css/admin-portal-polish.css?v=20261221-system">
+<link rel="stylesheet" href="../css/zentrix-design.css?v=20261221-system">
+<script defer src="../js/zentrix-commands.js?v=20261221-system"></script>
 </head>
 
 <body class="admin-portal admin-dashboard-page">
@@ -1435,7 +1437,6 @@ if (!$isEventOrganizer) {
 <?php endif; ?>
 
 
-<script src="../js/admin-dashboard-motion.js?v=20261118-1" defer></script>
 
 </body>
 </html>

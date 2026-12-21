@@ -391,8 +391,10 @@ $calendarJson = json_encode(
 <link rel="stylesheet" href="../css/style.css?v=20261221-participant-graphite">
 <link rel="stylesheet" href="../css/weather-widget.css?v=20261113-2">
 <link rel="stylesheet" href="../css/participant-dashboard.css?v=20261221-canvas">
-<link rel="stylesheet" href="../css/participant-system.css?v=20261221-refinement">
-<link rel="stylesheet" href="../css/participant-unified.css?v=20261221-refinement">
+<link rel="stylesheet" href="../css/participant-system.css?v=20261221-system">
+<link rel="stylesheet" href="../css/participant-unified.css?v=20261221-system">
+<link rel="stylesheet" href="../css/zentrix-design.css?v=20261221-system">
+<script defer src="../js/zentrix-commands.js?v=20261221-system"></script>
 </head>
 <body class="participant-page zentrix-dashboard">
 

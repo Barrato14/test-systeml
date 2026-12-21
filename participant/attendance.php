@@ -70,8 +70,10 @@ $totalRecordedRemainder = $totalRecordedMinutes % 60;
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
 <link rel="stylesheet" href="../css/style.css?v=20261221-participant-graphite">
 
-<link rel="stylesheet" href="../css/participant-system.css?v=20261221-refinement">
-<link rel="stylesheet" href="../css/participant-unified.css?v=20261221-refinement">
+<link rel="stylesheet" href="../css/participant-system.css?v=20261221-system">
+<link rel="stylesheet" href="../css/participant-unified.css?v=20261221-system">
+<link rel="stylesheet" href="../css/zentrix-design.css?v=20261221-system">
+<script defer src="../js/zentrix-commands.js?v=20261221-system"></script>
 </head>
 <body class="participant-page">
 <?php include '../includes/participant-nav.php'; ?>
