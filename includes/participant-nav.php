@@ -34,6 +34,7 @@ $participantNavItems = [
    <span class="participant-brand-mark"><i class="bi bi-calendar2-check"></i></span>
    <span class="participant-brand-copy"><strong>Zentrix</strong><small>Participant Portal</small></span>
   </a>
+  <button type="button" class="zx-command-trigger" data-zx-commands aria-label="Quick navigation"><i class="bi bi-search" aria-hidden="true"></i><span>Quick navigation</span><kbd>Ctrl K</kbd></button>
   <span class="participant-sidebar-caption">WORKSPACE</span>
   <nav class="participant-sidebar-nav" aria-label="Participant navigation">
    <?php foreach ($participantNavItems as [$href, $label, $icon]): ?>
@@ -93,6 +94,7 @@ $participantPageDescription = $participantPageMeta[$currentParticipantPage][1] ?
   <span class="participant-brand-copy"><strong>Zentrix</strong><small>Participant Portal</small></span>
  </a>
  <div class="participant-topbar-actions">
+  <button type="button" class="zx-command-trigger" data-zx-commands aria-label="Quick navigation"><i class="bi bi-search" aria-hidden="true"></i><span>Quick navigation</span><kbd>Ctrl K</kbd></button>
   <button type="button" class="participant-icon-button position-relative" data-open-notifications aria-label="Open notifications"><i class="bi bi-bell"></i><span class="participant-notification-count" data-unread-count hidden></span></button>
   <details class="participant-settings participant-mobile-settings">
    <summary aria-label="Open settings"><i class="bi bi-gear"></i></summary>

@@ -102,10 +102,13 @@ usort($myEvents, function($a, $b) {
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
 <link rel="stylesheet" href="../css/style.css?v=20261221-participant-graphite">
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-<link rel="stylesheet" href="../css/participant-system.css?v=20261221-refinement">
-<link rel="stylesheet" href="../css/participant-unified.css?v=20261221-refinement">
+<link rel="stylesheet" href="../css/participant-system.css?v=20261221-system">
+<link rel="stylesheet" href="../css/participant-unified.css?v=20261221-system">
+<link rel="stylesheet" href="../css/zentrix-design.css?v=20261221-system">
+<script defer src="../js/zentrix-commands.js?v=20261221-system"></script>
+<script defer src="../js/zentrix-event-lists.js?v=20261221-system"></script>
 </head>
-<body class="bg-light participant-page">
+<body class="participant-page">
 <?php include '../includes/participant-nav.php'; ?>
 
 <main class="my-events-main">
@@ -113,7 +116,14 @@ usort($myEvents, function($a, $b) {
  <?php if(empty($myEvents)): ?>
   <section class="my-events-empty"><div><i class="bi bi-calendar2-plus"></i></div><h2>No registered events yet</h2><p>When you register for an event, it will show up here.</p><a href="browse-events.php">Browse events <i class="bi bi-arrow-right"></i></a></section>
  <?php else: ?>
-  <section class="my-events-list">
+  <div class="zx-list-tools" data-zx-list-tools="mine" role="search" aria-label="Filter events">
+  <label class="zx-list-search"><i class="bi bi-search" aria-hidden="true"></i><span class="visually-hidden">Search events</span><input type="search" data-zx-list-search placeholder="Search events"></label>
+  <label><span class="visually-hidden">Filter events</span><select data-zx-list-filter><option value="all">All statuses</option><option value="approved">Approved</option><option value="pending">Pending</option><option value="rejected">Rejected</option></select></label>
+  <label><span class="visually-hidden">Sort events</span><select data-zx-list-sort><option value="original">Default order</option><option value="title">Title A–Z</option><option value="date">Date</option></select></label>
+  <span class="zx-list-count" data-zx-list-count aria-live="polite"></span>
+</div>
+<p class="zx-list-empty" data-zx-list-empty hidden>No events match your filters.</p>
+<section class="my-events-list">
   <?php foreach($myEvents as $event):
    $status=strtolower($event['registration_status']);
    $statusClass=$status==='pending'?'pending':($status==='rejected'?'rejected':'approved');

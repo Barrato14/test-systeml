@@ -105,8 +105,11 @@ foreach ($allEvents as $event) {
     <link rel="stylesheet" href="../css/style.css?v=20261221-participant-graphite">
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
-<link rel="stylesheet" href="../css/participant-system.css?v=20261221-refinement">
-<link rel="stylesheet" href="../css/participant-unified.css?v=20261221-refinement">
+<link rel="stylesheet" href="../css/participant-system.css?v=20261221-system">
+<link rel="stylesheet" href="../css/participant-unified.css?v=20261221-system">
+<link rel="stylesheet" href="../css/zentrix-design.css?v=20261221-system">
+<script defer src="../js/zentrix-commands.js?v=20261221-system"></script>
+<script defer src="../js/zentrix-event-lists.js?v=20261221-system"></script>
 </head>
 <body class="participant-page browse-events-page">
 <?php include '../includes/participant-nav.php'; ?>
@@ -149,7 +152,14 @@ foreach ($allEvents as $event) {
                 
             </div>
         <?php else: ?>
-            <div class="browse-event-grid">
+            <div class="zx-list-tools" data-zx-list-tools="browse" role="search" aria-label="Filter events">
+  <label class="zx-list-search"><i class="bi bi-search" aria-hidden="true"></i><span class="visually-hidden">Search events</span><input type="search" data-zx-list-search placeholder="Search events"></label>
+  <label><span class="visually-hidden">Filter events</span><select data-zx-list-filter><option value="all">All availability</option><option value="available">Available</option><option value="registered">Registered</option></select></label>
+  <label><span class="visually-hidden">Sort events</span><select data-zx-list-sort><option value="original">Default order</option><option value="title">Title A–Z</option><option value="date">Date</option></select></label>
+  <span class="zx-list-count" data-zx-list-count aria-live="polite"></span>
+</div>
+<p class="zx-list-empty" data-zx-list-empty hidden>No events match your filters.</p>
+<div class="browse-event-grid">
                 <?php foreach ($events as $event):
                     $eventTitle = $event['title'] ?? 'Untitled Event';
                     $eventVenue = $event['venue'] ?? 'Venue to be announced';

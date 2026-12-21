@@ -74,7 +74,7 @@ $filteredCount = count($filteredLogs);
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Audit Log - Zentrix</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
-<link rel="stylesheet" href="../css/portal-theme.css?v=20261221-graphite">
+<link rel="stylesheet" href="../css/portal-theme.css?v=20261221-system">
 <style>
 .audit-page{padding:30px;min-height:100vh;background:var(--admin-bg,#0d0d0d);color:var(--admin-text,#f1f1f1)}
 .audit-intro,.audit-panel{background:var(--admin-surface,#161616);border:1px solid var(--admin-border,#3e3e3e);border-radius:16px}
@@ -92,7 +92,9 @@ $filteredCount = count($filteredLogs);
 .audit-empty{padding:45px 20px;text-align:center;color:var(--admin-muted,#b1b1b1)}
 @media(max-width:767px){.audit-page{padding:18px 12px}.audit-intro{padding:18px}}
 </style>
-    <link rel="stylesheet" href="../css/admin-portal-polish.css?v=20261221-graphite">
+    <link rel="stylesheet" href="../css/admin-portal-polish.css?v=20261221-system">
+<link rel="stylesheet" href="../css/zentrix-design.css?v=20261221-system">
+<script defer src="../js/zentrix-commands.js?v=20261221-system"></script>
 </head>
 <body class="admin-portal">
 <?php require_once __DIR__ . '/../includes/admin-nav.php'; ?>

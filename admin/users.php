@@ -823,7 +823,7 @@ $totalUsers = count($allUsers);
         href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css"
     >
 
-    <link rel="stylesheet" href="../css/portal-theme.css?v=20261221-graphite">
+    <link rel="stylesheet" href="../css/portal-theme.css?v=20261221-system">
 
     <style>
 
@@ -1427,7 +1427,9 @@ $totalUsers = count($allUsers);
 
     </style>
 
-    <link rel="stylesheet" href="../css/admin-portal-polish.css?v=20261221-graphite">
+    <link rel="stylesheet" href="../css/admin-portal-polish.css?v=20261221-system">
+<link rel="stylesheet" href="../css/zentrix-design.css?v=20261221-system">
+<script defer src="../js/zentrix-commands.js?v=20261221-system"></script>
 </head>
 
 <body class="admin-portal">

@@ -2,40 +2,38 @@
    Presentation layer only. Existing PHP data, permissions and navigation remain intact. */
 
 body.admin-portal.admin-dashboard-page {
-    --dash-bg: #111318;
-    --dash-panel: rgba(27, 30, 38, .88);
-    --dash-panel-solid: #1b1e26;
-    --dash-panel-raised: #222631;
-    --dash-line: rgba(206, 213, 229, .10);
-    --dash-line-strong: rgba(206, 213, 229, .16);
-    --dash-ink: #f3f5fa;
-    --dash-muted: #929bad;
-    --dash-soft: #c0c7d4;
-    --dash-accent: #999999;
-    --dash-accent-strong: #7e7e7e;
-    --dash-accent-wash: rgba(153,153,153, .12);
-    --dash-shadow: 0 18px 50px rgba(0, 0, 0, .22);
+    --dash-bg: var(--zx-bg);
+    --dash-panel: var(--zx-surface);
+    --dash-panel-solid: var(--zx-surface);
+    --dash-panel-raised: var(--zx-raised);
+    --dash-line: var(--zx-border);
+    --dash-line-strong: var(--zx-accent);
+    --dash-ink: var(--zx-text);
+    --dash-muted: var(--zx-muted);
+    --dash-soft: var(--zx-muted);
+    --dash-accent: var(--zx-accent);
+    --dash-accent-strong: var(--zx-accent-strong);
+    --dash-accent-wash: var(--zx-accent-soft);
+    --dash-shadow: 0 4px 16px rgba(0, 0, 0, .08);
     min-height: 100vh;
-    background:
-        radial-gradient(ellipse at 72% 0%, rgba(101,101,101, .13), transparent 38%),
-        #111318 !important;
+    background: var(--zx-bg) !important;
     color: var(--dash-ink) !important;
 }
 html[data-admin-theme="light"] body.admin-portal.admin-dashboard-page {
-    --dash-bg: #f4f5f8;
-    --dash-panel: rgba(255,255,255,.92);
-    --dash-panel-solid: #fff;
-    --dash-panel-raised: #f7f8fb;
-    --dash-line: rgba(38, 45, 61, .10);
-    --dash-line-strong: rgba(38, 45, 61, .16);
-    --dash-ink: #202532;
-    --dash-muted: #778092;
-    --dash-soft: #515b6d;
-    --dash-accent: #666666;
-    --dash-accent-strong: #535353;
-    --dash-accent-wash: rgba(102,102,102, .09);
-    --dash-shadow: 0 14px 38px rgba(31, 37, 51, .07);
-    background: #f4f5f8 !important;
+    --dash-bg: var(--zx-bg);
+    --dash-panel: var(--zx-surface);
+    --dash-panel-solid: var(--zx-surface);
+    --dash-panel-raised: var(--zx-raised);
+    --dash-line: var(--zx-border);
+    --dash-line-strong: var(--zx-accent);
+    --dash-ink: var(--zx-text);
+    --dash-muted: var(--zx-muted);
+    --dash-soft: var(--zx-muted);
+    --dash-accent: var(--zx-accent);
+    --dash-accent-strong: var(--zx-accent-strong);
+    --dash-accent-wash: var(--zx-accent-soft);
+    --dash-shadow: 0 4px 16px rgba(0, 0, 0, .08);
+    background: var(--zx-bg) !important;
 }
 body.admin-dashboard-page > main.admin-main-content {
     max-width: 1720px;
@@ -88,73 +86,51 @@ body.admin-dashboard-page .admin-metrics-grid {
 body.admin-dashboard-page .admin-metric-card {
     position: relative;
     isolation: isolate;
-    min-height: 148px;
+    min-height: 132px;
     overflow: hidden;
     border: 1px solid var(--dash-line) !important;
-    border-radius: 17px !important;
+    border-radius: 12px !important;
     background: var(--dash-panel) !important;
     box-shadow: var(--dash-shadow) !important;
-    backdrop-filter: blur(16px);
-    transition: transform .22s ease, border-color .22s ease, background .22s ease;
-}
-body.admin-dashboard-page .admin-metric-card::after {
-    position: absolute;
-    z-index: -1;
-    top: -46px;
-    right: -36px;
-    width: 128px;
-    height: 128px;
-    border: 1px solid var(--dash-line);
-    border-radius: 50%;
-    background: var(--dash-accent-wash);
-    content: "";
-    opacity: .5;
-}
-body.admin-dashboard-page .admin-metric-card:hover {
-    transform: translateY(-3px);
-    border-color: var(--dash-line-strong) !important;
-    background: var(--dash-panel-solid) !important;
+    transition: border-color .18s ease;
 }
 body.admin-dashboard-page .admin-metric-card .card-body {
     display: grid;
-    grid-template-columns: 42px minmax(0, 1fr);
-    grid-template-rows: auto auto auto;
+    grid-template-columns: minmax(0, 1fr) auto;
     align-content: center;
     align-items: center;
-    gap: 4px 13px;
-    padding: 22px !important;
+    gap: 6px 10px;
+    padding: 18px !important;
 }
 body.admin-dashboard-page .admin-metric-icon {
-    grid-column: 1;
-    grid-row: 1 / 4;
-    width: 42px;
-    height: 42px;
-    border: 1px solid var(--dash-line);
-    border-radius: 13px;
-    background: var(--dash-accent-wash);
-    color: var(--dash-accent);
-    font-size: 17px;
+    grid-column: 2;
+    grid-row: 1;
+    width: 26px;
+    height: 26px;
+    display: grid;
+    place-items: center;
+    background: transparent;
+    color: var(--dash-muted);
+    font-size: 16px;
 }
-body.admin-dashboard-page .admin-metric-icon.violet { color: #adadad; background: rgba(153,153,153,.13); }
-body.admin-dashboard-page .admin-metric-icon.green { color: #66d6a2; background: rgba(54,190,129,.12); }
-body.admin-dashboard-page .admin-metric-icon.amber { color: #efbd70; background: rgba(229,166,75,.12); }
-body.admin-dashboard-page .admin-metric-icon.blue { color: #75b9ef; background: rgba(81,157,220,.12); }
 body.admin-dashboard-page .admin-metric-label {
     color: var(--dash-muted);
     font-size: 11px;
     font-weight: 650;
     line-height: 1.4;
+    grid-column: 1;
 }
 body.admin-dashboard-page .admin-metric-value {
     margin: 2px 0 0;
     color: var(--dash-ink);
     font-size: clamp(27px, 2.4vw, 34px);
     font-weight: 760;
-    letter-spacing: -.065em;
+    letter-spacing: -.04em;
     line-height: 1.05;
     font-variant-numeric: tabular-nums;
+    grid-column: 1 / -1;
 }
-body.admin-dashboard-page .admin-metric-foot { color: var(--dash-muted); font-size: 10px; }
+body.admin-dashboard-page .admin-metric-foot { color: var(--dash-muted); font-size: 10px; grid-column: 1 / -1; }
 
 /* Secondary callout and main bento workspace */
 body.admin-dashboard-page .admin-main-content > .card,
@@ -173,6 +149,8 @@ body.admin-dashboard-page .admin-main-content > .row {
 body.admin-dashboard-page .admin-main-content > .row > .col-lg-8,
 body.admin-dashboard-page .admin-main-content > .row > .col-lg-4 {
     display: flex;
+    flex-direction: column;
+    gap: 16px;
     min-width: 0;
 }
 body.admin-dashboard-page .admin-activity-card,
@@ -379,14 +357,26 @@ body.admin-dashboard-page [data-dashboard-reveal].is-visible {
 @media (max-width: 560px) {
     body.admin-dashboard-page > main.admin-main-content { padding: 20px 13px 30px !important; }
     body.admin-dashboard-page .admin-metrics-grid { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 9px; }
-    body.admin-dashboard-page .admin-metric-card { min-height: 126px; }
+    body.admin-dashboard-page .admin-metric-card { min-height: 132px; }
     body.admin-dashboard-page .admin-metric-card .card-body {
-        grid-template-columns: 34px minmax(0,1fr);
-        gap: 5px 9px;
-        padding: 15px !important;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-content: center;
+        align-items: center;
+        gap: 6px 10px;
+        padding: 18px !important;
     }
-    body.admin-dashboard-page .admin-metric-icon { width: 34px; height: 34px; border-radius: 10px; font-size: 14px; }
-    body.admin-dashboard-page .admin-metric-value { font-size: 25px; }
+    body.admin-dashboard-page .admin-metric-icon {
+        grid-column: 2;
+        grid-row: 1;
+        width: 26px;
+        height: 26px;
+        display: grid;
+        place-items: center;
+        background: transparent;
+        color: var(--dash-muted);
+        font-size: 16px; }
+    body.admin-dashboard-page .admin-metric-value { font-size: 25px; grid-column: 1 / -1; }
     body.admin-dashboard-page .admin-activity-card > .card-header { align-items: flex-start; flex-direction: column; }
     body.admin-dashboard-page .admin-activity-tabs { width: 100%; }
     body.admin-dashboard-page .admin-activity-tab { flex: 1; padding-inline: 7px !important; }
