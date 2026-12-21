@@ -388,11 +388,11 @@ $calendarJson = json_encode(
     <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.19/index.global.min.js"></script>
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@turf/turf@6/turf.min.js"></script>
-<link rel="stylesheet" href="../css/style.css?v=20261117-5">
+<link rel="stylesheet" href="../css/style.css?v=20261221-participant-graphite">
 <link rel="stylesheet" href="../css/weather-widget.css?v=20261113-2">
-<link rel="stylesheet" href="../css/participant-dashboard.css?v=20261221-responsive-calendar">
-<link rel="stylesheet" href="../css/participant-system.css?v=20261221-design-audit">
-<link rel="stylesheet" href="../css/participant-unified.css?v=20261221-responsive-calendar">
+<link rel="stylesheet" href="../css/participant-dashboard.css?v=20261221-graphite">
+<link rel="stylesheet" href="../css/participant-system.css?v=20261221-graphite">
+<link rel="stylesheet" href="../css/participant-unified.css?v=20261221-graphite">
 </head>
 <body class="bg-light participant-page zentrix-dashboard">
 
@@ -567,7 +567,7 @@ $calendarJson = json_encode(
                 </div>
                 <div class="modal-body p-3 p-md-4">
                     <div class="calendar-legend">
-                        <span><i style="background:#4f46e5"></i> Upcoming</span>
+                        <span><i style="background:#535353"></i> Upcoming</span>
                         <span><i style="background:#0f9d75"></i> Ongoing</span>
                     </div>
                     <div id="participantCalendar" data-calendar-events="<?= htmlspecialchars($calendarJson ?: '[]', ENT_QUOTES, 'UTF-8') ?>"></div>

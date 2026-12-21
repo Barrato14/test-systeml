@@ -34,21 +34,21 @@ $lastUpdated = $hasRegisteredFace ? ($existingProfile['updated_at'] ?? '') : '';
     <title>Face Registration - Zentrix</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
-    <link rel="stylesheet" href="../css/style.css?v=20261117-5">
+    <link rel="stylesheet" href="../css/style.css?v=20261221-participant-graphite">
     <style>
         .face-registration-card { max-width: 720px; margin: 35px auto; padding: 28px; background: #fff; border-radius: 14px; box-shadow: 0 4px 18px rgba(15,23,42,.07); }
         #faceRegistrationVideo { width: 100%; max-height: 420px; background: #111827; border-radius: 12px; object-fit: cover; transform: scaleX(-1); }
         .face-scan-frame { position: absolute; inset: 0; overflow: hidden; border-radius: 12px; pointer-events: none; }
-        .face-scan-frame:before { content: ""; position: absolute; width: min(58%, 250px); aspect-ratio: .78; left: 50%; top: 50%; transform: translate(-50%,-50%); border: 2px solid rgba(167,139,250,.9); border-radius: 48% 48% 43% 43%; box-shadow: 0 0 0 999px rgba(10,5,20,.13),0 0 22px rgba(167,139,250,.4); }
-        .face-scan-line { position: absolute; left: 18%; right: 18%; top: 20%; height: 2px; opacity: 0; background: #a78bfa; box-shadow: 0 0 12px 3px rgba(167,139,250,.8); }
+        .face-scan-frame:before { content: ""; position: absolute; width: min(58%, 250px); aspect-ratio: .78; left: 50%; top: 50%; transform: translate(-50%,-50%); border: 2px solid rgba(153,153,153,.9); border-radius: 48% 48% 43% 43%; box-shadow: 0 0 0 999px rgba(7,7,7,.13),0 0 22px rgba(153,153,153,.4); }
+        .face-scan-line { position: absolute; left: 18%; right: 18%; top: 20%; height: 2px; opacity: 0; background: #999999; box-shadow: 0 0 12px 3px rgba(153,153,153,.8); }
         .face-scan-frame.scanning .face-scan-line { opacity: 1; animation: faceScanSweep 1.5s ease-in-out infinite alternate; }
         @keyframes faceScanSweep { from { top: 20%; } to { top: 80%; } }
-        .face-scan-percent { position: absolute; right: 12px; bottom: 12px; padding: 6px 10px; border-radius: 20px; background: rgba(12,8,22,.8); color: #fff; font-size: 12px; font-weight: 700; }
+        .face-scan-percent { position: absolute; right: 12px; bottom: 12px; padding: 6px 10px; border-radius: 20px; background: rgba(10,10,10,.8); color: #fff; font-size: 12px; font-weight: 700; }
         .face-privacy-note { font-size: .9rem; color: #64748b; }
         @media (max-width: 600px) { .face-registration-card { margin: 18px auto; padding: 18px; } #faceRegistrationVideo { max-height: 58vh; } }
         @media (max-width: 360px) { .face-registration-card { margin: 12px auto; padding: 13px; border-radius: 11px; } .face-registration-card .d-flex.align-items-center { align-items: flex-start !important; gap: 10px !important; } .face-registration-card .btn { width: 100%; white-space: normal; } }
     </style>
-<link rel="stylesheet" href="../css/participant-system.css?v=20261221-design-audit">
+<link rel="stylesheet" href="../css/participant-system.css?v=20261221-graphite">
 </head>
 <body class="participant-page">
 <?php include '../includes/participant-nav.php'; ?>
